@@ -15,7 +15,7 @@
    COLOUR light: white, ink #060a0f, brand teal #55d6f9 on fills, a deeper teal for lines and small text; dark: the nooma.engineering navy with the same teal
    TYPE Inter only, set as on nooma.engineering: 600 weight display with very tight tracking
    LAYOUT top bar with the appearance toggle; title left, figures right; full-width canvas; up next beside how it works; phones stack with a vertical path */
-:root{color-scheme:light;--bg:#fff;--ink:#060a0f;--ink2:#1b2733;--mut:#586779;--ln:#e1e8ef;--ln2:#c6d1dc;--cyan:#55d6f9;--teal:#0e9ac4;--deep:#087391;--stage:#f5f9fc;--node:#fff;--navy:#062b3a;--dot:rgba(14,60,90,.13);--path:#3cc4f4;--tint:rgba(85,214,249,.16);--scrim:rgba(6,10,15,.42);--bx:clamp(44px,3.75vw,54px)}
+:root{color-scheme:light;--here:#0b8fb8;--bg:#fff;--ink:#060a0f;--ink2:#1b2733;--mut:#586779;--ln:#e1e8ef;--ln2:#c6d1dc;--cyan:#55d6f9;--teal:#0e9ac4;--deep:#087391;--stage:#f5f9fc;--node:#fff;--navy:#062b3a;--dot:rgba(14,60,90,.13);--path:#3cc4f4;--tint:rgba(85,214,249,.16);--scrim:rgba(6,10,15,.42);--bx:clamp(44px,3.75vw,54px)}
 :root[data-mode=dark]{color-scheme:dark;--bg:#060a0f;--ink:#f5f8fc;--ink2:#dbe5ee;--mut:#a6b4c6;--ln:rgba(163,194,221,.15);--ln2:rgba(163,194,221,.32);--teal:#55d6f9;--deep:#7be7fc;--stage:#0a121b;--node:#0e1924;--dot:rgba(163,194,221,.13);--path:#39c5f7;--tint:rgba(85,214,249,.1);--scrim:rgba(0,0,0,.68)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
@@ -131,7 +131,8 @@ symbol *{vector-effect:non-scaling-stroke}
 .k-exam .box .ic{transform:rotate(-45deg)}
 .done .box{background:linear-gradient(145deg,#7be7fc,#44cbf8);border-color:transparent;color:var(--navy)}
 .done .box:hover{filter:brightness(1.07)}
-.cur .box{border:2px solid var(--teal);color:var(--ink)}
+.cur .box{background:var(--here);border:2px solid var(--here);color:#fff}
+.jn.k-start.cur .box{border:3px solid var(--here)}
 .cur .box::before,.cur .box::after{content:"";position:absolute;border:1px solid var(--teal);pointer-events:none}
 .cur .box::before{inset:-8px;opacity:.55;border-radius:22px}
 .cur .box::after{inset:-15px;opacity:.22;border-radius:28px}

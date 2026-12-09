@@ -1,304 +1,389 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Helix × Cordova — Partner Training Portal</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helix × Cordova Partner Training Portal</title>
+<script>try{var m=localStorage.getItem("hx-mode")}catch(e){}if(m!=="dark"&&m!=="light")m=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.mode=m</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
-:root{--purple:#6B2FA0;--purple-light:#F3ECFA;--purple-bright:#8B5CF6;--dark:#1A1A1A;--gray:#666;--light-gray:#F5F5F5;--border:#E0E0E0;--green:#2ECC71;--green-light:#E8F8F0;--white:#FFF}
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;color:var(--dark);background:var(--light-gray);line-height:1.6}
-.header{background:var(--white);border-bottom:3px solid var(--purple);padding:16px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.header h1{font-size:17px;font-weight:700;color:var(--purple)}.header .sub{font-size:11px;color:var(--gray);margin-top:2px}
-.hr{text-align:right}.deadline{font-size:12px;color:var(--purple);font-weight:600}
-.pbar{width:160px;height:6px;background:var(--border);border-radius:3px;margin-top:4px;overflow:hidden}.pfill{height:100%;background:var(--purple);border-radius:3px;transition:width .5s}.ptxt{font-size:10px;color:var(--gray);margin-top:2px}
-.container{max-width:960px;margin:0 auto;padding:20px 14px}
-.tabs{display:flex;gap:5px;margin-bottom:20px;background:var(--white);border-radius:10px;padding:5px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
-.tab{flex:1;padding:10px 8px;border-radius:7px;text-align:center;cursor:pointer;border:none;background:0;font-family:inherit;font-size:11px;font-weight:600;color:var(--gray);transition:.2s}
-.tab:hover{background:var(--purple-light);color:var(--purple)}.tab.active{background:var(--purple);color:var(--white)}
-.tab .ts{display:block;font-size:9px;font-weight:400;margin-top:2px;opacity:.8}
-.mod{display:none}.mod.active{display:block}
-.hero{background:var(--white);border-radius:10px;padding:24px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.04);display:flex;gap:24px;align-items:center;border-top:3px solid var(--purple)}
-.hero-vid{width:280px;min-width:280px;aspect-ratio:3/4;border-radius:10px;overflow:hidden;box-shadow:0 4px 16px rgba(107,47,160,.2)}.hero-vid iframe{width:100%;height:100%;border:none}
-.hero-txt h2{font-size:18px;font-weight:700;color:var(--purple);margin-bottom:6px}.hero-txt p{font-size:12px;color:var(--gray);line-height:1.7;margin-bottom:12px}
-.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{background:var(--purple-light);padding:5px 12px;border-radius:5px;font-size:11px;color:var(--purple)}.stat b{font-weight:700}
-.ogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
-.ocard{background:var(--white);border-radius:9px;padding:18px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.04);border-top:3px solid var(--purple)}
-.ocard h3{font-size:26px;color:var(--purple);font-weight:700}.ocard p{font-size:11px;color:var(--gray);margin-top:3px}
-.tl{background:var(--white);border-radius:9px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.04)}.tl h3{font-size:15px;font-weight:700;margin-bottom:14px}
-.tr{display:flex;gap:10px;margin-bottom:10px}.td{width:9px;height:9px;border-radius:50%;background:var(--purple);flex-shrink:0;margin-top:5px}.td.f{background:var(--border)}
-.tc h4{font-size:12px;font-weight:600}.tc p{font-size:11px;color:var(--gray)}
-.mh{background:var(--white);border-radius:9px;padding:20px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.04);border-left:3px solid var(--purple)}
-.mh h2{font-size:18px;font-weight:700;color:var(--purple);margin-bottom:3px}.mh>p{font-size:12px;color:var(--gray)}
-.mp{margin-top:10px;display:flex;align-items:center;gap:8px}.mpb{flex:1;height:7px;background:var(--border);border-radius:4px;overflow:hidden}.mpf{height:100%;background:var(--purple);border-radius:4px;transition:width .5s}.mpt{font-size:11px;font-weight:600;color:var(--purple)}
-.les{background:var(--white);border-radius:9px;margin-bottom:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04);transition:box-shadow .2s}.les:hover{box-shadow:0 3px 10px rgba(0,0,0,.07)}
-.lh{padding:14px 18px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:background .2s}.lh:hover{background:var(--purple-light)}
-.ln{width:30px;height:30px;border-radius:50%;background:var(--purple-light);color:var(--purple);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
-.ln.done{background:var(--green);color:var(--white)}.li{flex:1}.lt{font-size:14px;font-weight:600}.lm{font-size:10px;color:var(--gray);margin-top:1px}
-.lc{font-size:14px;color:var(--gray);transition:transform .3s;flex-shrink:0}.les.open .lc{transform:rotate(180deg)}
-.lb{max-height:0;overflow:hidden;transition:max-height .4s}.les.open .lb{max-height:9000px}.lbc{padding:0 18px 18px;border-top:1px solid var(--border)}
-.blk{margin-top:16px}.bl{font-size:10px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}.blk p{font-size:12px;color:var(--dark);line-height:1.7;margin-bottom:6px}
-.vl{display:flex;align-items:center;gap:7px;margin-bottom:6px}
-.vb{font-size:9px;font-weight:600;padding:2px 7px;border-radius:3px}.vb.m{background:#E8E1F4;color:#6B2FA0}.vb.c{background:var(--purple-light);color:var(--purple)}
-.vn{font-size:12px;font-weight:600}.vd{font-size:10px;color:var(--gray);margin-left:auto}
-.ve{margin:8px 0;border-radius:8px;overflow:hidden;background:#000;position:relative;width:100%;max-width:100%;border:1px solid rgba(107,47,160,.15)}.ve iframe{width:100%;aspect-ratio:16/9;border:none;display:block;max-width:100%}
-.nb{background:linear-gradient(135deg,#1A1A24,#22222F);border-radius:9px;padding:16px;margin:10px 0;color:#E8E8F0}
-.nbh{display:flex;align-items:center;gap:8px;margin-bottom:10px}.nbi{width:24px;height:24px;border-radius:5px;background:rgba(139,92,246,.2);color:var(--purple-bright);display:flex;align-items:center;justify-content:center;font-size:12px}
-.nbt{font-size:13px;font-weight:600;color:#E8E8F0}.nbb{font-size:9px;background:rgba(139,92,246,.2);color:var(--purple-bright);padding:2px 6px;border-radius:3px;margin-left:auto}
-.nb p{font-size:12px;color:#9494A8;line-height:1.7;margin-bottom:6px}
-.ap{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px;background:rgba(255,255,255,.05);border-radius:6px}
-.pbtn{width:32px;height:32px;border-radius:50%;background:var(--purple-bright);color:#FFF;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}.pbtn:hover{background:#7C4FE0}
-.rwbtn{background:none;border:1px solid rgba(255,255,255,.1);color:#9494A8;border-radius:5px;padding:3px 6px;font-size:9px;cursor:pointer;font-family:inherit}.rwbtn:hover{border-color:var(--purple-bright);color:var(--purple-bright)}
-.abar{flex:1;height:3px;background:rgba(255,255,255,.1);border-radius:2px}.afill{height:100%;background:var(--purple-bright);border-radius:2px;width:0%}
-.atime{font-size:10px;color:#666;font-family:'JetBrains Mono',monospace}
-.kp{background:var(--purple-light);border-left:3px solid var(--purple);border-radius:0 7px 7px 0;padding:10px 14px;margin:8px 0;font-size:12px;line-height:1.6}.kp strong{color:var(--purple)}
-.cp{background:var(--green-light);border:2px solid #A8E6CF;border-radius:9px;padding:16px;margin:14px 0;text-align:center}
-.cpic{font-size:20px;margin-bottom:6px}.cp h4{font-size:13px;font-weight:700;color:#1E8449;margin-bottom:4px}.cp>p{font-size:11px;color:#27AE60;margin-bottom:10px}
-.cpts{text-align:left;max-width:480px;margin:0 auto}
-.cpt{display:flex;align-items:flex-start;gap:7px;padding:5px 0;font-size:12px;cursor:pointer}
-.cpck{width:16px;height:16px;border:2px solid var(--green);border-radius:3px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:.2s}
-.cpt.done .cpck{background:var(--green)}.cpt.done .cpck::after{content:'✓';color:var(--white);font-size:10px;font-weight:700}.cpt.done span{text-decoration:line-through;color:var(--gray)}
-.qz{margin-top:14px;background:#FFF8E7;border:1px solid #F0D98C;border-radius:8px;padding:14px}.qz h4{font-size:10px;font-weight:700;color:#B8860B;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
-.qq{font-size:13px;font-weight:600;margin-bottom:8px}
-.qo{padding:7px 10px;border-radius:5px;margin-bottom:3px;cursor:pointer;background:var(--white);border:2px solid transparent;font-size:11px;transition:.2s}
-.qo:hover{border-color:var(--purple-light)}.qo.sel{border-color:var(--purple)}.qo.ok{border-color:var(--green);background:var(--green-light)}.qo.no{border-color:#E74C3C;background:#FDEDEC}
-.qfb{margin-top:6px;padding:6px 10px;border-radius:5px;font-size:11px;display:none}
-.qfb.sg{display:block;background:var(--green-light);color:#1E8449}.qfb.sn{display:block;background:#FDEDEC;color:#E74C3C}
-.qbtn{margin-top:8px;padding:6px 16px;border:none;background:#D4A017;color:var(--white);border-radius:5px;font-weight:600;font-size:11px;cursor:pointer;font-family:inherit}.qbtn:hover{background:#B8860B}
-/* Instruction Banner */
-.instruct{background:linear-gradient(135deg,#1A0A2E,#0E0E14);border:1px solid rgba(139,92,246,.2);border-radius:10px;padding:16px 20px;margin-bottom:16px;display:flex;align-items:flex-start;gap:12px}
-.instruct-icon{font-size:22px;flex-shrink:0;margin-top:2px}
-.instruct h4{font-size:13px;font-weight:700;color:#A78BFA;margin-bottom:3px}
-.instruct p{font-size:11px;color:#8888A0;line-height:1.6}
-.instruct .steps{display:flex;gap:16px;margin-top:8px;flex-wrap:wrap}
-.instruct .step{display:flex;align-items:center;gap:5px;font-size:10px;color:#A78BFA;font-weight:600}
-.instruct .step .sn{width:18px;height:18px;border-radius:50%;background:rgba(139,92,246,.2);display:flex;align-items:center;justify-content:center;font-size:9px}
-/* Glow on active lesson */
-.les.open{box-shadow:0 0 20px rgba(107,47,160,.08);border-left:3px solid var(--purple)}
-/* Smoother transitions */
-.les{transition:box-shadow .3s,border .3s}
-.tab{transition:all .25s ease}
-/* Progress bar animation */
-.mpf,.pfill{transition:width .6s cubic-bezier(.4,0,.2,1)}
-/* Certificate badge */
-.cert-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#FFD700,#FFA500);color:#1A1A1A;padding:8px 16px;border-radius:20px;font-size:12px;font-weight:700;margin-top:12px;opacity:0;transition:opacity .5s}
-.cert-badge.show{opacity:1}
-@media(max-width:768px){.header{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px}.tabs{flex-direction:column}.ogrid{grid-template-columns:1fr}.hero{flex-direction:column}.hero-vid{width:240px;min-width:240px}.ve iframe{max-width:100%!important}.nb iframe{max-width:100%!important;height:350px!important}.instruct .steps{flex-direction:column;gap:6px}}
+/* VOICE everyday learning tool for implementation consultants: calm, exact, confident
+   IDEA the home page borrows Meridian Journey's own canvas: the course is one journey you travel
+   PICTURE 11 lesson nodes on a dotted canvas band, joined by one path that fills teal up to where you are
+   COLOUR light: white, ink #060a0f, brand teal #55d6f9 on fills, a deeper teal for lines and small text; dark: the nooma.engineering navy with the same teal
+   TYPE Inter only, set as on nooma.engineering: 600 weight display with very tight tracking
+   LAYOUT top bar with the appearance toggle; title left, figures right; full-width canvas; up next beside how it works; phones stack with a vertical path */
+:root{color-scheme:light;--bg:#fff;--ink:#060a0f;--ink2:#1b2733;--mut:#586779;--ln:#e1e8ef;--ln2:#c6d1dc;--cyan:#55d6f9;--teal:#0e9ac4;--deep:#087391;--stage:#f5f9fc;--node:#fff;--navy:#062b3a;--dot:rgba(14,60,90,.13);--path:#3cc4f4;--tint:rgba(85,214,249,.16);--scrim:rgba(6,10,15,.42);--bx:clamp(44px,3.75vw,54px)}
+:root[data-mode=dark]{color-scheme:dark;--bg:#060a0f;--ink:#f5f8fc;--ink2:#dbe5ee;--mut:#a6b4c6;--ln:rgba(163,194,221,.15);--ln2:rgba(163,194,221,.32);--teal:#55d6f9;--deep:#7be7fc;--stage:#0a121b;--node:#0e1924;--dot:rgba(163,194,221,.13);--path:#39c5f7;--tint:rgba(85,214,249,.1);--scrim:rgba(0,0,0,.68)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Inter Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.lock{overflow:hidden}
+h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+.band{padding-inline:max(5.5vw,18px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.mut{color:var(--mut)}.sm{font-size:13px;line-height:1.45}.num{font-variant-numeric:tabular-nums}.nw{white-space:nowrap}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+symbol *{vector-effect:non-scaling-stroke}
+@keyframes gx{from{transform:scaleX(0)}}
+@keyframes gy{from{transform:scaleY(0)}}
+@media (prefers-reduced-motion:no-preference){.theming,.theming *,.theming *::before,.theming *::after{transition:background-color .35s ease,color .35s ease,border-color .35s ease!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="header"><div><h1>Helix × Cordova: Meridian Implementation Training</h1><div class="sub">Helix Partner Training — Cordova Implementation Program</div></div><div class="hr"><div class="deadline">Deadline: March 20, 2026</div><div class="pbar"><div class="pfill" id="oF" style="width:0%"></div></div><div class="ptxt" id="oT">0% Complete</div></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="g-welcome" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10.3 8.7v6.6l5.4-3.3z"/></symbol>
+<symbol id="g-schema" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="4.2" rx="1.2"/><rect x="4" y="10" width="16" height="4.2" rx="1.2"/><rect x="4" y="16" width="10" height="4.2" rx="1.2"/></symbol>
+<symbol id="g-identity" viewBox="0 0 24 24"><circle cx="5.5" cy="6" r="2"/><circle cx="18.5" cy="6" r="2"/><circle cx="12" cy="12.5" r="2.2"/><circle cx="6.5" cy="19" r="2"/><circle cx="17.5" cy="19" r="2"/><path d="M7 7.4l3.4 3.6M17 7.4l-3.4 3.6M10.6 14.2l-2.7 3.2M13.4 14.2l2.7 3.2"/></symbol>
+<symbol id="g-ingest" viewBox="0 0 24 24"><ellipse cx="16" cy="6.5" rx="5" ry="2"/><path d="M11 6.5v11c0 1.1 2.2 2 5 2s5-.9 5-2v-11M11 12c0 1.1 2.2 2 5 2s5-.9 5-2M2.5 9h5.5M6 7l2 2-2 2M2.5 15h5.5M6 13l2 2-2 2"/></symbol>
+<symbol id="g-segment" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6.2"/><circle cx="15" cy="12" r="6.2"/></symbol>
+<symbol id="g-journey" viewBox="0 0 24 24"><circle cx="4" cy="12" r="2"/><rect x="9" y="9.5" width="5" height="5" rx="1.2"/><path d="M6 12h3M14 12h2M18.5 9.5l2.5 2.5-2.5 2.5-2.5-2.5zM18.5 9.5l3-3M18.5 14.5l3 3"/></symbol>
+<symbol id="g-email" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+<symbol id="g-entry" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.2V18l-3.6 1.8v-7.6z"/></symbol>
+<symbol id="g-migrate" viewBox="0 0 24 24"><rect x="2.5" y="7" width="6" height="10" rx="1.2"/><rect x="15.5" y="7" width="6" height="10" rx="1.2"/><path d="M9.5 12h5M12.5 10l2 2-2 2"/></symbol>
+<symbol id="g-group" viewBox="0 0 24 24"><circle cx="12" cy="7" r="2.6"/><circle cx="5.5" cy="9.5" r="2.1"/><circle cx="18.5" cy="9.5" r="2.1"/><path d="M7 19.5c0-3 2.2-5.2 5-5.2s5 2.2 5 5.2M2 18.5c0-2.2 1.5-3.9 3.5-3.9 1 0 1.8.3 2.5.9M22 18.5c0-2.2-1.5-3.9-3.5-3.9-1 0-1.8.3-2.5.9"/></symbol>
+<symbol id="g-stages" viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></symbol>
+<symbol id="g-decide" viewBox="0 0 24 24"><path d="M3 20.5h18"/><rect x="4.5" y="11" width="4" height="9.5" rx="1"/><rect x="10" y="5" width="4" height="15.5" rx="1"/><rect x="15.5" y="14" width="4" height="6.5" rx="1"/></symbol>
+<symbol id="g-quiz" viewBox="0 0 24 24"><path d="M9.3 9.2a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2.9-1.2 1.7v.8M12 17.6v.1"/></symbol>
+<symbol id="g-seal" viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="5.5"/><path d="M9 14.3L7.5 21l4.5-2 4.5 2-1.5-6.7"/></symbol>
+<symbol id="g-play" viewBox="0 0 24 24"><path d="M9 6.8v10.4l8.2-5.2z"/></symbol>
+<symbol id="g-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="g-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+<symbol id="g-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+<symbol id="g-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+<symbol id="g-out" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5L11 13M18 14v4.5a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1H10"/></symbol>
+<symbol id="g-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+<symbol id="g-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9-1.9 5.6-1.9-5.6-5.6-1.9 5.6-1.9z"/></symbol>
+<symbol id="g-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="g-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
+<symbol id="g-collapse" viewBox="0 0 24 24"><path d="M21 9h-6V3M15 9l6-6M3 15h6v6M9 15l-6 6"/></symbol>
+<symbol id="g-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
+<symbol id="g-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></symbol>
+</defs></svg>
 
-<div class="container">
-<div class="tabs">
-<button class="tab active" onclick="sM('ov')">Overview<span class="ts">Dashboard</span></button>
-<button class="tab" onclick="sM('aep')">Meridian Data Platform<span class="ts" id="aep-tp">0/4</span></button>
-<button class="tab" onclick="sM('ajo')">Meridian Journey<span class="ts" id="ajo-tp">0/4</span></button>
-<button class="tab" onclick="sM('b2b')">Journey B2B<span class="ts" id="b2b-tp">0/3</span></button>
-<button class="tab" onclick="sM('cert')" style="background:linear-gradient(135deg,rgba(255,215,0,.1),rgba(255,165,0,.1));border:1px solid rgba(255,215,0,.2)">◆ Accreditation<span class="ts" id="cert-tp">—</span></button>
+<style>
+.top{border-bottom:1px solid var(--ln)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px}
+.wm{font-size:17px;letter-spacing:-.025em;font-weight:450;color:var(--mut)}
+.wm b{font-weight:650;color:var(--ink)}
+.tr{display:flex;align-items:center;gap:22px}
+.due{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--mut)}
+.due b{font-weight:550;color:var(--ink)}
+.due .ic{width:17px;height:17px;color:var(--teal)}
+.tg{display:flex;gap:2px;padding:3px;border:1px solid var(--ln2);border-radius:999px}
+.tg button{width:42px;height:36px;border-radius:999px;display:grid;place-items:center;color:var(--mut);transition:color .2s}
+.tg button:hover{color:var(--ink)}
+.tg button[aria-pressed=true]{background:var(--cyan);color:var(--navy)}
+.tg .ic{width:18px;height:18px}
+@media (max-width:640px){.top .due{display:none}}
+</style>
+<header class="top band"><div class="wrap">
+<p class="wm"><b>Helix</b> partner training</p>
+<div class="tr">
+<p class="due"><svg class="ic" aria-hidden="true"><use href="#g-cal"/></svg><span>Due <b>March 20, 2026</b></span></p>
+<div class="tg" role="group" aria-label="Appearance"><button type="button" data-set-mode="light" aria-pressed="false" aria-label="Light mode" title="Light"><svg class="ic" aria-hidden="true"><use href="#g-sun"/></svg></button><button type="button" data-set-mode="dark" aria-pressed="false" aria-label="Dark mode" title="Dark"><svg class="ic" aria-hidden="true"><use href="#g-moon"/></svg></button></div>
 </div>
+</div></header>
 
-<!-- OVERVIEW -->
-<div class="mod active" id="m-ov">
-<div class="hero"><div class="hero-vid"><iframe src="https://app.heygen.com/embeds/660af7bae21f41d29cf2a129864708da" title="Welcome" allow="encrypted-media;fullscreen;" allowfullscreen></iframe></div>
-<div class="hero-txt"><h2>Welcome, Helix Team</h2><p>This training portal was built specifically for the Helix team supporting the Cordova &amp; Co. implementation. It combines Meridian's official product tutorials with custom strategy content tailored to your engagement — including the Sendwave migration, multi-brand identity architecture, and buying group evaluation for Cordova's trade account segment. Watch, pause, build in your sandbox, repeat.</p>
-<div class="stats"><div class="stat"><b>11</b> Lessons</div><div class="stat"><b>47</b> Tasks</div><div class="stat"><b>11</b> Quizzes</div><div class="stat"><b>20</b> Exam Qs</div><div class="stat"><b>~25 hrs</b></div></div></div></div>
-<div class="ogrid"><div class="ocard"><h3 id="sT">0</h3><p>Tasks Done</p></div><div class="ocard"><h3 id="sQ">0/7</h3><p>Quizzes Passed</p></div><div class="ocard"><h3 id="sL">0/11</h3><p>Lessons Done</p></div></div>
-<div class="tl"><h3>Training Roadmap</h3>
-<div class="tr"><div class="td"></div><div class="tc"><h4>Days 1–2: MDP Foundation for Cordova</h4><p>XDM schemas for multi-brand, B2B+B2C identity architecture, data ingestion, segment builder</p></div></div>
-<div class="tr"><div class="td f"></div><div class="tc"><h4>Days 3–4: Meridian Journey + Sendwave Migration</h4><p>Journey canvas, email config, audience entry, complete Sendwave-to-Meridian Journey migration framework</p></div></div>
-<div class="tr"><div class="td f"></div><div class="tc"><h4>Day 5: Meridian Journey B2B for Cordova Trade</h4><p>Buying group orchestration, account journeys, Cordova trade account architecture decision</p></div></div>
-<div class="tr"><div class="td f"></div><div class="tc"><h4>Mar 20: Validation</h4><p>Review all exercises, finalize Cordova architecture recommendation, confirm readiness for client kickoff</p></div></div>
-</div></div>
-
-<!-- MDP -->
-<div class="mod" id="m-aep">
-<div class="instruct"><div class="instruct-icon" style="font-size:18px;color:#A78BFA">◉</div><div><h4>How This Training Works</h4><p>Each lesson has Meridian videos and custom walkthroughs. Watch them, then open your sandbox and complete the green checkpoints. Finish the knowledge check before moving on.</p><div class="steps"><div class="step"><div class="sn">1</div>Watch videos</div><div class="step"><div class="sn">2</div>Pause &amp; build in sandbox</div><div class="step"><div class="sn">3</div>Check off tasks</div><div class="step"><div class="sn">4</div>Pass knowledge check</div></div></div></div>
-<div class="mh"><h2>Meridian Data Platform</h2><p>The foundational data layer for the Cordova implementation. Schemas, identity, ingestion, and segmentation.</p><div class="mp"><div class="mpb"><div class="mpf" id="aep-f" style="width:0%"></div></div><div class="mpt" id="aep-p">0%</div></div></div>
-
-<div class="les" id="L-aep-1"><div class="lh" onclick="tL('aep-1')"><div class="ln" id="n-aep-1">1</div><div class="li"><div class="lt">XDM Schema Design</div><div class="lm">3 Meridian videos + 1 custom • 5 tasks • 1 quiz</div></div><div class="lc">▼</div></div><div class="lb"><div class="lbc">
-<div class="blk"><div class="bl">Watch: Meridian Videos</div>
-<div class="vl"><span class="vb m">MERIDIAN</span><span class="vn">Schema Building Blocks</span><span class="vd">8 min</span></div>
-<div class="ve"><iframe src="mdp-schema-building-blocks.html" loading="lazy" allow="autoplay;encrypted-media"></iframe></div>
-<div class="vl"><span class="vb m">MERIDIAN</span><span class="vn">Create a Schema in the UI</span><span class="vd">10 min</span></div>
-<div class="ve"><iframe src="mdp-schema-creation.html" loading="lazy" allow="autoplay;encrypted-media"></iframe></div>
-<div class="vl"><span class="vb m">MERIDIAN</span><span class="vn">Create Custom Field Groups</span><span class="vd">6 min</span></div>
-<div class="ve"><iframe src="mdp-custom-field-groups.html" loading="lazy" allow="autoplay;encrypted-media"></iframe></div>
+<style>
+.hero{padding-block:clamp(34px,4.2vw,58px) clamp(30px,3.6vw,50px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 40px;align-items:end}
+.t0{font-size:clamp(44px,5vw,78px);line-height:1;letter-spacing:-.056em;font-weight:600}
+.sub{margin-top:14px;font-size:clamp(22px,2.2vw,31px);line-height:1.2;letter-spacing:-.036em;font-weight:400;color:var(--teal)}
+.lede{margin-top:18px;max-width:54ch;line-height:1.75;color:var(--mut);text-wrap:pretty}
+.duem{display:none;margin-top:12px;font-size:14px;font-weight:550}
+.figs{display:flex;padding-bottom:6px}
+.fg{display:flex;align-items:center;gap:13px;padding-inline:clamp(16px,1.9vw,30px);border-left:1px solid var(--ln)}
+.fg:first-child{border-left:0;padding-left:0}
+.fg:last-child{padding-right:0}
+.fg b{font-size:clamp(38px,3.4vw,50px);line-height:1;letter-spacing:-.055em;font-weight:500;white-space:nowrap}
+.fg b i{font-style:normal;color:var(--teal);font-weight:450;margin-left:.05em}
+.fg span{font-size:13px;line-height:1.4;color:var(--mut)}
+@media (max-width:1240px){.hero .wrap{grid-template-columns:1fr}}
+@media (max-width:640px){.duem{display:block}.fg{flex-direction:column;align-items:flex-start;gap:8px;padding-inline:14px}}
+</style>
+<main>
+<section class="hero band"><div class="wrap">
+<div>
+<h1 class="t0">Helix × Cordova</h1>
+<p class="sub">Meridian implementation training.</p>
+<p class="lede">Built for the Helix team supporting Cordova &amp; Co. 11 lessons, 47 sandbox tasks and a 20-question accreditation exam. About 25 hours.</p>
+<p class="duem">Due March 20, 2026</p>
 </div>
-<div class="nb"><div class="nbh"><div class="nbi">▶</div><div class="nbt">Multi-Brand Schema Architecture</div><div class="nbb">Custom — Your Engagement</div></div><p>Meridian's tutorials show single-schema creation. For Cordova's B2B + B2C hybrid with 50K profiles across three brands, you need an architecture strategy.</p><div style="border-radius:8px;overflow:hidden;margin:10px 0;border:1px solid rgba(139,92,246,.2)"><iframe src="multibrand-architecture.html" allow="autoplay *; encrypted-media" style="width:100%;height:420px;border:none"></iframe></div></div>
-<div class="cp"><div class="cpic" style="font-size:16px">‖</div><h4>Sandbox Checkpoint: Build Your Schema</h4><p>Watch the Meridian videos above, then open your sandbox and complete these steps.</p><div class="cpts">
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Create schema with Meridian Individual Profile, name "Loyalty Members Schema"</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Add Demographic Details, Personal Contact Details, Loyalty Details field groups</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Create custom "Brand Affiliation" field group with brandAffiliation field</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Set personalEmail.address as Primary Identity (Email namespace)</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Enable for Real-Time Customer Profile and save</span></div>
-</div></div>
-<div class="qz"><h4>Knowledge Check</h4><div class="qq">Which Meridian class models time-series data like page views?</div><div class="qo" onclick="sQ(this)">Meridian Individual Profile</div><div class="qo" onclick="sQ(this)" data-c="1">Meridian ExperienceEvent</div><div class="qo" onclick="sQ(this)">Meridian Business Account</div><div class="qfb" id="q-aep-1"></div><button class="qbtn" onclick="cQ(this,'q-aep-1','aep')">Check</button></div>
-</div></div></div>
+<div class="figs" id="figs"></div>
+</div></section>
 
-<div class="les" id="L-aep-2"><div class="lh" onclick="tL('aep-2')"><div class="ln" id="n-aep-2">2</div><div class="li"><div class="lt">Identity Graph Configuration</div><div class="lm">1 Meridian video + 1 custom • 5 tasks • 1 quiz</div></div><div class="lc">▼</div></div><div class="lb"><div class="lbc">
-<div class="blk"><div class="bl">Watch: Meridian Video</div>
-<div class="vl"><span class="vb m">MERIDIAN</span><span class="vn">Identity and Identity Graphs Overview</span><span class="vd">7 min</span></div>
-<div class="ve"><iframe src="mdp-identity-overview.html" loading="lazy" allow="autoplay;encrypted-media"></iframe></div></div>
-<div class="nb"><div class="nbh"><div class="nbi">▶</div><div class="nbt">B2B + B2C Hybrid Identity Strategy</div><div class="nbb">Custom</div></div><p>Two identity resolution paths that must coexist. This walkthrough covers the three-part solution.</p><div style="border-radius:8px;overflow:hidden;margin:10px 0;border:1px solid rgba(139,92,246,.2)"><iframe src="hybrid-identity.html" allow="autoplay *; encrypted-media" style="width:100%;height:420px;border:none"></iframe></div></div>
-<div class="cp"><div class="cpic" style="font-size:16px">‖</div><h4>Sandbox Checkpoint: Configure Identity</h4><div class="cpts">
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Create custom namespaces: CRM ID, Loyalty ID, Trade Account ID</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Configure identity graph linking rules with correct priority</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Mark person-level namespaces as unique per graph</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Test in Graph Simulator with shared device scenario</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Verify identity graph shows correct stitching</span></div>
-</div></div>
-<div class="qz"><h4>Knowledge Check</h4><div class="qq">What does "unique per graph" prevent?</div><div class="qo" onclick="sQ(this)">Slow query performance</div><div class="qo" onclick="sQ(this)" data-c="1">Unrelated profiles merging (graph collapse)</div><div class="qo" onclick="sQ(this)">Namespace duplication across sandboxes</div><div class="qfb" id="q-aep-2"></div><button class="qbtn" onclick="cQ(this,'q-aep-2','aep')">Check</button></div>
-</div></div></div>
-
-<div class="les" id="L-aep-3"><div class="lh" onclick="tL('aep-3')"><div class="ln" id="n-aep-3">3</div><div class="li"><div class="lt">Data Ingestion Pipeline Development</div><div class="lm">1 custom narration • 5 tasks • 1 quiz</div></div><div class="lc">▼</div></div><div class="lb"><div class="lbc">
-<div class="nb"><div class="nbh"><div class="nbi">▶</div><div class="nbt">Multi-Source Ingestion Architecture</div><div class="nbb">Custom</div></div><p>Three ingestion methods, each for a different use case.</p><div style="border-radius:8px;overflow:hidden;margin:8px 0;border:1px solid rgba(139,92,246,.2)"><iframe src="data-ingestion.html" allow="autoplay *; encrypted-media" style="width:100%;height:420px;border:none" loading="lazy"></iframe></div></div>
-<div class="cp"><div class="cpic" style="font-size:16px">‖</div><h4>Sandbox Checkpoint: Ingest Data</h4><div class="cpts">
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Ingest batch dataset of sample profiles, verify in dataset UI</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Configure Web SDK streaming and verify ExperienceEvent arrival</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Set up one source connector with recurring schedule</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Verify profile-enabled datasets populate Real-Time Profile</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Monitor ingestion dashboard for errors</span></div>
-</div></div>
-<div class="qz"><h4>Knowledge Check</h4><div class="qq">How fast does streaming data reach Real-Time Profile?</div><div class="qo" onclick="sQ(this)" data-c="1">Immediately; batched to data lake every 15 min</div><div class="qo" onclick="sQ(this)">Within 15 minutes for both</div><div class="qo" onclick="sQ(this)">After scheduled batch job</div><div class="qfb" id="q-aep-3"></div><button class="qbtn" onclick="cQ(this,'q-aep-3','aep')">Check</button></div>
-</div></div></div>
-
-<div class="les" id="L-aep-4"><div class="lh" onclick="tL('aep-4')"><div class="ln" id="n-aep-4">4</div><div class="li"><div class="lt">Segment Builder Practice</div><div class="lm">1 Meridian video + 1 custom • 5 tasks • 1 quiz</div></div><div class="lc">▼</div></div><div class="lb"><div class="lbc">
-<div class="blk"><div class="vl"><span class="vb m">MERIDIAN</span><span class="vn">Create Segments in MDP</span><span class="vd">8 min</span></div>
-<div class="ve"><iframe src="mdp-segments.html" loading="lazy" allow="autoplay;encrypted-media"></iframe></div></div>
-<div class="nb"><div class="nbh"><div class="nbi">▶</div><div class="nbt">B2B Trade vs B2C Consumer Audience Strategy</div><div class="nbb">Custom</div></div><p>Design distinct audience families for both B2C consumers and B2B trade accounts.</p><div style="border-radius:8px;overflow:hidden;margin:10px 0;border:1px solid rgba(139,92,246,.2)"><iframe src="audience-strategy.html" allow="autoplay *; encrypted-media" style="width:100%;height:420px;border:none"></iframe></div></div>
-<div class="cp"><div class="cpic" style="font-size:16px">‖</div><h4>Sandbox Checkpoint: Build Segments</h4><div class="cpts">
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Build profile attribute segment (loyalty = Platinum + region)</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Build behavioral event segment (purchased in last 30 days)</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Build sequential segment (browse → cart → no purchase)</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Create streaming segment, verify real-time qualification</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('aep')"><div class="cpck"></div><span>Estimate audience size and review trends</span></div>
-</div></div>
-<div class="qz"><h4>Knowledge Check</h4><div class="qq">What captures an ordered event chain (browse → cart → abandon)?</div><div class="qo" onclick="sQ(this)">Dynamic segmentation</div><div class="qo" onclick="sQ(this)" data-c="1">Sequential segmentation</div><div class="qo" onclick="sQ(this)">Edge segmentation</div><div class="qfb" id="q-aep-4"></div><button class="qbtn" onclick="cQ(this,'q-aep-4','aep')">Check</button></div>
-</div></div></div>
+<style>
+.stage{background-color:var(--stage);background-image:radial-gradient(circle,var(--dot) 1px,transparent 1.3px);background-size:24px 24px;background-position:center 12px;border-block:1px solid var(--ln);padding-block:26px 34px}
+.jn,.jhd{position:relative}
+.box{width:var(--bx);height:var(--bx);border:1.5px solid var(--ln2);border-radius:15px;background:var(--node);color:var(--ink2);display:grid;place-items:center;z-index:1;flex:none;transition:border-color .2s,filter .2s}
+.box:hover{border-color:var(--teal)}
+.k-start .box,.k-end .box{border-radius:50%}
+.k-exam .box{transform:rotate(45deg) scale(.84);border-radius:10px}
+.k-exam .box .ic{transform:rotate(-45deg)}
+.done .box{background:linear-gradient(145deg,#7be7fc,#44cbf8);border-color:transparent;color:var(--navy)}
+.done .box:hover{filter:brightness(1.07)}
+.cur .box{border:2px solid var(--teal);color:var(--ink)}
+.cur .box::before,.cur .box::after{content:"";position:absolute;border:1px solid var(--teal);pointer-events:none}
+.cur .box::before{inset:-8px;opacity:.55;border-radius:22px}
+.cur .box::after{inset:-15px;opacity:.22;border-radius:28px}
+.k-start.cur .box::before,.k-start.cur .box::after,.k-end.cur .box::before,.k-end.cur .box::after{border-radius:50%}
+.k-exam.cur .box::before{border-radius:15px}
+.k-exam.cur .box::after{border-radius:20px}
+.tk{background:var(--ln2)}
+.tv{background:var(--path)}
+.lab b{display:block;font-size:15px;line-height:1.25;font-weight:550;letter-spacing:-.015em}
+.lab span{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--mut)}
+.lab .here{color:var(--deep);font-weight:600}
+.todo .lab b{color:var(--ink2)}
+.bar i{display:block;height:100%;width:var(--p);background:var(--teal);transition:width .45s}
+.zones{display:none}
+@media (min-width:960px){
+.jc{display:grid;grid-template-columns:repeat(14,minmax(0,1fr))}
+.jhd{display:none}
+.jn{height:calc(var(--bx) + 178px)}
+.jn .box{position:absolute;left:calc(50% - var(--bx)/2);top:84px}
+.tk,.tv{position:absolute;left:-50%;width:100%}
+.tk{height:2px;top:calc(84px + var(--bx)/2 - 1px)}
+.tv{height:3px;top:calc(84px + var(--bx)/2 - 1.5px);transform-origin:left;transform:scaleX(var(--in));animation:gx .6s ease-out calc(var(--i)*70ms) backwards;transition:transform .45s}
+.first .tk,.first .tv{display:none}
+.lab{position:absolute;left:50%;width:calc(200% - 16px);transform:translateX(-50%);text-align:center}
+.up .lab{bottom:calc(100% - 68px)}
+.dn .lab{top:calc(84px + var(--bx) + 24px)}
+.first .lab{left:0;transform:none;text-align:left}
+.last .lab{left:auto;right:0;transform:none;text-align:right}
+.jn .bar{position:absolute;left:calc(50% - var(--bx)/2);top:calc(84px + var(--bx) + 10px);width:var(--bx);height:3px;border-radius:2px;background:var(--ln2);overflow:hidden}
+.k-start .bar,.k-exam .bar,.k-end .bar{display:none}
+.zones{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));margin-top:14px}
+.zn{position:relative;margin-inline:12px;padding-top:13px;border-top:1px solid var(--ln2)}
+.zn::before,.zn::after{content:"";position:absolute;top:-6px;width:1px;height:11px;background:var(--ln2)}
+.zn::before{left:0}.zn::after{right:0}
+.zn b{display:block;font-size:15px;font-weight:600;letter-spacing:-.02em}
+.zn span{font-size:13px;color:var(--mut)}
+.zn p{margin-top:6px;font-size:13px;line-height:1.45;color:var(--mut)}
+}
+@media (max-width:959px){
+.stage{padding-block:14px 22px}
+.jn{display:flex;align-items:center;gap:16px;min-height:76px;padding-block:6px}
+.jhd{padding:22px 0 10px calc(var(--bx) + 16px)}
+.jhd b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.jhd span{font-size:13px;color:var(--mut)}
+.jhd .jd{display:block;margin-top:4px;max-width:48ch;line-height:1.45}
+.tk,.tv{position:absolute;top:0;height:100%}
+.tk{width:2px;left:calc(var(--bx)/2 - 1px)}
+.tv{width:3px;left:calc(var(--bx)/2 - 1.5px);top:calc((1 - var(--in))*50%);height:calc((var(--in) + var(--out))*50%);transform-origin:top;animation:gy .5s ease-out calc(var(--i,0)*60ms) backwards;transition:top .4s,height .4s}
+.first .tk{top:50%;height:50%}
+.last .tk{height:50%}
+.last .tv{height:calc(var(--in)*50%)}
+.jn .box{position:relative}
+.cur .box::after{display:none}
+.jn .bar{display:none}
+}
+</style>
+<section class="stage band" aria-label="Training journey"><div class="wrap">
+<ol class="jc" id="jc"></ol>
+<div class="zones" aria-hidden="true">
+<div class="zn" style="grid-column:2 / span 4"><b>Data Platform</b><span data-zt="mdp"></span><p>The foundational data layer for the Cordova implementation. Schemas, identity, ingestion, and segmentation.</p></div>
+<div class="zn" style="grid-column:6 / span 4"><b>Journey</b><span data-zt="mj"></span><p>Orchestrate personalized journeys for Cordova. Includes the Sendwave-to-Meridian Journey migration framework.</p></div>
+<div class="zn" style="grid-column:10 / span 3"><b>Journey B2B</b><span data-zt="b2b"></span><p>Evaluate buying groups and account journeys for Cordova's B2B trade portal segment.</p></div>
+<div class="zn" style="grid-column:13 / span 2"><b>Accreditation</b><span>By March 20</span></div>
 </div>
+</div></section>
 
-<!-- MERIDIAN JOURNEY -->
-<div class="mod" id="m-ajo">
-<div class="instruct"><div class="instruct-icon" style="font-size:18px;color:#A78BFA">◉</div><div><h4>How This Training Works</h4><p>Watch the walkthroughs, pause at each checkpoint, and build in your sandbox. Complete all tasks and knowledge checks before moving to the next lesson.</p><div class="steps"><div class="step"><div class="sn">1</div>Watch videos</div><div class="step"><div class="sn">2</div>Pause &amp; build in sandbox</div><div class="step"><div class="sn">3</div>Check off tasks</div><div class="step"><div class="sn">4</div>Pass knowledge check</div></div></div></div>
-<div class="mh"><h2>Meridian Journey</h2><p>Orchestrate personalized journeys for Cordova. Includes the Sendwave-to-Meridian Journey migration framework.</p><div class="mp"><div class="mpb"><div class="mpf" id="ajo-f" style="width:0%"></div></div><div class="mpt" id="ajo-p">0%</div></div></div>
-
-<div class="les" id="L-ajo-1"><div class="lh" onclick="tL('ajo-1')"><div class="ln" id="n-ajo-1">1</div><div class="li"><div class="lt">Journey Canvas Design</div><div class="lm">1 Meridian video + 1 custom • 4 tasks • 1 quiz</div></div><div class="lc">▼</div></div><div class="lb"><div class="lbc">
-<div class="blk"><div class="vl"><span class="vb m">MERIDIAN</span><span class="vn">Introduction to Building a Journey</span><span class="vd">8 min</span></div>
-<div class="ve"><iframe src="mj-journey-intro.html" loading="lazy" allow="autoplay;encrypted-media"></iframe></div></div>
-<div class="nb"><div class="nbh"><div class="nbi">▶</div><div class="nbt">Mapping Sendwave Flows to Meridian Journey Types</div><div class="nbb">Custom</div></div><div style="border-radius:8px;overflow:hidden;margin:8px 0;border:1px solid rgba(139,92,246,.2)"><iframe src="flow-mapping.html" allow="autoplay *; encrypted-media" style="width:100%;height:420px;border:none" loading="lazy"></iframe></div><p style="display:none">Welcome series → unitary event journey. Abandoned cart → unitary event journey. Promotional campaigns → read audience journey. Win-back → audience qualification journey. Complete mapping logic for every common Sendwave flow type.</p></div>
-<div class="cp"><div class="cpic" style="font-size:16px">‖</div><h4>Sandbox Checkpoint</h4><div class="cpts">
-<div class="cpt" onclick="this.classList.toggle('done');rc('ajo')"><div class="cpck"></div><span>Create unitary welcome journey with email action</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('ajo')"><div class="cpck"></div><span>Build read audience journey with condition split</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('ajo')"><div class="cpck"></div><span>Configure wait nodes and test timing</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('ajo')"><div class="cpck"></div><span>Test with test profiles, review execution report</span></div>
-</div></div>
-<div class="qz"><h4>Knowledge Check</h4><div class="qq">Which journey type for a scheduled weekly newsletter?</div><div class="qo" onclick="sQ(this)">Unitary journey</div><div class="qo" onclick="sQ(this)" data-c="1">Read audience journey</div><div class="qo" onclick="sQ(this)">Audience qualification journey</div><div class="qfb" id="q-ajo-1"></div><button class="qbtn" onclick="cQ(this,'q-ajo-1','ajo')">Check</button></div>
-</div></div></div>
-
-<div class="les" id="L-ajo-2"><div class="lh" onclick="tL('ajo-2')"><div class="ln" id="n-ajo-2">2</div><div class="li"><div class="lt">Email Channel Configuration</div><div class="lm">3 tasks</div></div><div class="lc">▼</div></div><div class="lb"><div class="lbc">
-<div class="blk"><div class="bl">Watch: Visual Walkthrough</div>
-<div style="border-radius:8px;overflow:hidden;margin:8px 0;border:1px solid rgba(139,92,246,.2)"><iframe src="email-config.html" allow="autoplay *; encrypted-media" style="width:100%;height:420px;border:none" loading="lazy"></iframe></div></div>
-<div class="cp"><div class="cpic" style="font-size:16px">‖</div><h4>Sandbox Checkpoint</h4><div class="cpts">
-<div class="cpt" onclick="this.classList.toggle('done');rc('ajo')"><div class="cpck"></div><span>Review subdomain delegation, document DNS requirements</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('ajo')"><div class="cpck"></div><span>Create email channel configuration with from name / reply-to</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('ajo')"><div class="cpck"></div><span>Design email with Email Designer, send test proof</span></div>
-</div></div>
-<div class="qz"><h4>Knowledge Check</h4><div class="qq">What must be configured before Meridian Journey can send emails?</div><div class="qo" onclick="sQ(this)">Only an email template</div><div class="qo" onclick="sQ(this)" data-c="1">Subdomain delegation and a channel configuration (surface)</div><div class="qo" onclick="sQ(this)">A connection to Convoy Engine</div><div class="qfb" id="q-ajo-2"></div><button class="qbtn" onclick="cQ(this,'q-ajo-2','ajo')">Check</button></div>
-</div></div></div>
-
-<div class="les" id="L-ajo-3"><div class="lh" onclick="tL('ajo-3')"><div class="ln" id="n-ajo-3">3</div><div class="li"><div class="lt">Audience Entry Conditions</div><div class="lm">3 tasks • 1 quiz</div></div><div class="lc">▼</div></div><div class="lb"><div class="lbc">
-<div class="blk"><div class="bl">Watch: Visual Walkthrough</div>
-<div style="border-radius:8px;overflow:hidden;margin:8px 0;border:1px solid rgba(139,92,246,.2)"><iframe src="audience-entry.html" allow="autoplay *; encrypted-media" style="width:100%;height:420px;border:none" loading="lazy"></iframe></div></div>
-<div class="cp"><div class="cpic" style="font-size:16px">‖</div><h4>Sandbox Checkpoint</h4><div class="cpts">
-<div class="cpt" onclick="this.classList.toggle('done');rc('ajo')"><div class="cpck"></div><span>Configure read audience journey, observe batch entry</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('ajo')"><div class="cpck"></div><span>Create audience qualification journey for segment change</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('ajo')"><div class="cpck"></div><span>Document full Sendwave → Meridian Journey type mapping</span></div>
-</div></div>
-<div class="qz"><h4>Knowledge Check</h4><div class="qq">Which journey type triggers when a profile enters or exits a segment in real time?</div><div class="qo" onclick="sQ(this)">Unitary event journey</div><div class="qo" onclick="sQ(this)">Read audience journey</div><div class="qo" onclick="sQ(this)" data-c="1">Audience qualification journey</div><div class="qfb" id="q-ajo-3"></div><button class="qbtn" onclick="cQ(this,'q-ajo-3','ajo')">Check</button></div></div></div></div>
-
-<div class="les" id="L-ajo-4"><div class="lh" onclick="tL('ajo-4')"><div class="ln" id="n-ajo-4">4</div><div class="li"><div class="lt">Sendwave-to-Meridian Migration Workflow</div><div class="lm">1 custom video • 5 tasks • 1 quiz — Meridian has NO content for this</div></div><div class="lc">▼</div></div><div class="lb"><div class="lbc">
-<div class="kp"><strong>100% Custom Training:</strong> Meridian has no Sendwave migration content. This entire lesson is built specifically for your engagement.</div>
-<div class="nb"><div class="nbh"><div class="nbi">▶</div><div class="nbt">Complete Sendwave-to-Meridian Journey Migration Framework</div><div class="nbb">Custom — Meridian has nothing here</div></div><div style="border-radius:8px;overflow:hidden;margin:10px 0;border:1px solid rgba(139,92,246,.2)"><iframe src="sendwave-migration-training.html" allow="autoplay *; encrypted-media" style="width:100%;height:460px;border:none"></iframe></div><p style="font-size:11px;color:#666;margin:4px 0 10px;text-align:center"><a href='/sendwave-migration-training' style='color:#A78BFA' target='_blank'>Open full screen ↗</a></p><p><b style="color:#E8E8F0">Phase 1: Audit</b> — Catalog every Sendwave flow/campaign. Classify: migrate, improve, or retire.<br><b style="color:#E8E8F0">Phase 2: Data Migration</b> — Export profiles + engagement history + consent + suppressions. Map to XDM. Batch ingest.<br><b style="color:#E8E8F0">Phase 3: Infrastructure</b> — Subdomain delegation, DKIM/SPF/DMARC, IP warming (2-4 weeks).<br><b style="color:#E8E8F0">Phase 4: Rebuild</b> — Recreate flows as Meridian Journey journeys using correct journey types.<br><b style="color:#E8E8F0">Phase 5: Parallel Run</b> — Dual systems, progressive volume shift, cutover when metrics match.</p></div>
-<div class="cp"><div class="cpic" style="font-size:16px">‖</div><h4>Sandbox Checkpoint: Migration Planning</h4><div class="cpts">
-<div class="cpt" onclick="this.classList.toggle('done');rc('ajo')"><div class="cpck"></div><span>Create complete Sendwave flow inventory with classification</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('ajo')"><div class="cpck"></div><span>Map Sendwave profile fields to MDP XDM schema fields</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('ajo')"><div class="cpck"></div><span>Document IP warming plan with weekly volume ramp</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('ajo')"><div class="cpck"></div><span>Rebuild welcome series as Meridian Journey unitary journey</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('ajo')"><div class="cpck"></div><span>Design parallel run strategy with audience splitting</span></div>
-</div></div>
-<div class="qz"><h4>Knowledge Check</h4><div class="qq">Best approach for first weeks sending from Meridian Journey after Sendwave migration?</div><div class="qo" onclick="sQ(this)">Send to full list immediately</div><div class="qo" onclick="sQ(this)" data-c="1">Gradually ramp during IP warming, start with most engaged</div><div class="qo" onclick="sQ(this)">Only transactional until Sendwave deactivated</div><div class="qfb" id="q-ajo-4"></div><button class="qbtn" onclick="cQ(this,'q-ajo-4','ajo')">Check</button></div>
-</div></div></div>
+<style>
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 20px;border:1px solid var(--ln2);border-radius:8px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-decoration:none;transition:border-color .2s,filter .2s}
+.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--cyan);border-color:transparent;color:var(--navy)}
+.btn.pri:hover{filter:brightness(1.07)}
+.btn .ic{width:17px;height:17px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.low{padding-block:clamp(36px,4vw,54px) clamp(48px,5.5vw,76px)}
+.low .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:44px 72px;align-items:start}
+.h2{font-size:15px;font-weight:600;letter-spacing:-.015em;color:var(--deep)}
+.howp{margin-top:10px;max-width:60ch;font-size:15px;color:var(--mut)}
+.next{display:grid;grid-template-columns:minmax(0,216px) minmax(0,1fr);gap:22px 30px;align-items:center;margin-top:18px}
+.vf{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/10;border:1px solid var(--ln2);border-radius:14px;background:var(--stage);color:var(--ink);transition:border-color .2s}
+button.vf:hover{border-color:var(--teal)}
+.vf .big{width:34%;height:auto;aspect-ratio:1;stroke-width:1.5}
+.pl{position:absolute;left:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:var(--cyan);color:var(--navy);display:grid;place-items:center}
+.pl .ic{width:15px;height:15px;margin-left:2px;fill:currentColor;stroke:none}
+.nx{font-size:clamp(28px,2.7vw,38px);line-height:1.04;letter-spacing:-.05em;font-weight:600;text-wrap:balance}
+.next .mut{margin-top:10px;font-size:15px}
+.next .row{margin-top:20px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:22px}
+.steps li{position:relative;display:grid;gap:14px;align-content:start;font-size:15px;line-height:1.4;font-weight:450;letter-spacing:-.01em}
+.stc{width:46px;height:46px;border:1.5px solid var(--ln2);border-radius:50%;display:grid;place-items:center;color:var(--ink2)}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:23px;left:58px;right:-10px;height:1px;background:var(--ln2)}
+@media (max-width:900px){.low .wrap{grid-template-columns:1fr}}
+@media (max-width:520px){.next{grid-template-columns:1fr}.next .vf{max-width:260px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li::after{display:none}}
+</style>
+<section class="low band"><div class="wrap">
+<div id="next"></div>
+<div>
+<h2 class="h2">How each lesson works</h2>
+<p class="howp">Each lesson has Meridian videos and custom walkthroughs. Watch them, then open your sandbox and complete the checkpoint tasks. Finish the knowledge check before moving on.</p>
+<ol class="steps">
+<li><span class="stc"><svg class="ic" aria-hidden="true"><use href="#g-welcome"/></svg></span>Watch the videos</li>
+<li><span class="stc"><svg class="ic" aria-hidden="true"><use href="#g-cube"/></svg></span>Pause and build in your sandbox</li>
+<li><span class="stc"><svg class="ic" aria-hidden="true"><use href="#g-check"/></svg></span>Check off the tasks</li>
+<li><span class="stc"><svg class="ic" aria-hidden="true"><use href="#g-quiz"/></svg></span>Pass the knowledge check</li>
+</ol>
 </div>
+</div></section>
+</main>
 
-<!-- JOURNEY B2B -->
-<div class="mod" id="m-b2b">
-<div class="instruct"><div class="instruct-icon" style="font-size:18px;color:#A78BFA">◉</div><div><h4>How This Training Works</h4><p>These lessons cover Meridian Journey B2B — watch the custom walkthroughs, build in your sandbox, and complete the knowledge checks. The final lesson includes your architecture recommendation deliverable.</p><div class="steps"><div class="step"><div class="sn">1</div>Watch videos</div><div class="step"><div class="sn">2</div>Pause &amp; build in sandbox</div><div class="step"><div class="sn">3</div>Check off tasks</div><div class="step"><div class="sn">4</div>Pass knowledge check</div></div></div></div>
-<div class="mh"><h2>Meridian Journey B2B</h2><p>Evaluate buying groups and account journeys for Cordova's B2B trade portal segment.</p><div class="mp"><div class="mpb"><div class="mpf" id="b2b-f" style="width:0%"></div></div><div class="mpt" id="b2b-p">0%</div></div></div>
-
-<div class="les" id="L-b2b-1"><div class="lh" onclick="tL('b2b-1')"><div class="ln" id="n-b2b-1">1</div><div class="li"><div class="lt">Buying Group Orchestration</div><div class="lm">1 custom video • 4 tasks • 1 quiz</div></div><div class="lc">▼</div></div><div class="lb"><div class="lbc">
-<div class="nb"><div class="nbh"><div class="nbi">▶</div><div class="nbt">Buying Groups for Cordova Trade Accounts</div><div class="nbb">Custom</div></div><p>Four components for buying group orchestration, plus the critical Convoy Engine dependency.</p><div style="border-radius:8px;overflow:hidden;margin:10px 0;border:1px solid rgba(139,92,246,.2)"><iframe src="cordova-buyinggroups.html" allow="autoplay *; encrypted-media" style="width:100%;height:420px;border:none"></iframe></div></div>
-<div class="cp"><div class="cpic" style="font-size:16px">‖</div><h4>Sandbox Checkpoint: Build Buying Groups</h4><div class="cpts">
-<div class="cpt" onclick="this.classList.toggle('done');rc('b2b')"><div class="cpck"></div><span>Define two solution interests for the Cordova engagement</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('b2b')"><div class="cpck"></div><span>Create roles template: decision maker, influencer, end user</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('b2b')"><div class="cpck"></div><span>Build account audience from MDP segments</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('b2b')"><div class="cpck"></div><span>Create buying group, review AI member assignment</span></div>
-</div></div>
-<div class="qz"><h4>Knowledge Check</h4><div class="qq">Four components of a buying group in Meridian Journey B2B?</div><div class="qo" onclick="sQ(this)">Accounts, contacts, leads, opportunities</div><div class="qo" onclick="sQ(this)" data-c="1">Solution interests, roles templates, account audiences, stages model</div><div class="qo" onclick="sQ(this)">Segments, journeys, campaigns, offers</div><div class="qfb" id="q-b2b-1"></div><button class="qbtn" onclick="cQ(this,'q-b2b-1','b2b')">Check</button></div>
-</div></div></div>
-
-<div class="les" id="L-b2b-2"><div class="lh" onclick="tL('b2b-2')"><div class="ln" id="n-b2b-2">2</div><div class="li"><div class="lt">Account Journey Model</div><div class="lm">3 tasks</div></div><div class="lc">▼</div></div><div class="lb"><div class="lbc">
-<div class="blk"><div class="bl">Watch: Visual Walkthrough</div>
-<div style="border-radius:8px;overflow:hidden;margin:8px 0;border:1px solid rgba(139,92,246,.2)"><iframe src="account-journey.html" allow="autoplay *; encrypted-media" style="width:100%;height:420px;border:none" loading="lazy"></iframe></div></div>
-<div class="cp"><div class="cpic" style="font-size:16px">‖</div><h4>Sandbox Checkpoint</h4><div class="cpts">
-<div class="cpt" onclick="this.classList.toggle('done');rc('b2b')"><div class="cpck"></div><span>Design account journey: awareness → evaluation → purchase</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('b2b')"><div class="cpck"></div><span>Send different content to different buying group roles</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('b2b')"><div class="cpck"></div><span>Review engagement dashboard for account insights</span></div>
-</div></div>
-<div class="qz"><h4>Knowledge Check</h4><div class="qq">In Meridian Journey B2B, what determines when an account progresses from one journey stage to the next?</div><div class="qo" onclick="sQ(this)">A single contact clicking an email link</div><div class="qo" onclick="sQ(this)" data-c="1">Aggregate buying group engagement across multiple members</div><div class="qo" onclick="sQ(this)">Manual sales rep advancement in CRM</div><div class="qfb" id="q-b2b-2"></div><button class="qbtn" onclick="cQ(this,'q-b2b-2','b2b')">Check</button></div>
-</div></div></div>
-
-<div class="les" id="L-b2b-3"><div class="lh" onclick="tL('b2b-3')"><div class="ln" id="n-b2b-3">3</div><div class="li"><div class="lt">Cordova Trade Account Architecture Decision</div><div class="lm">1 custom video • 5 tasks • 1 quiz — Engagement-Specific</div></div><div class="lc">▼</div></div><div class="lb"><div class="lbc">
-<div class="kp"><strong>100% Custom:</strong> Evaluate Meridian Journey B2B vs standard Meridian Journey vs MDP account audiences for the Cordova trade segment. Decision matrix: buying process complexity, account volume, CRM integration, Convoy Engine dependency.</div>
-<div class="nb"><div class="nbh"><div class="nbi">▶</div><div class="nbt">Cordova Architecture Decision Framework</div><div class="nbb">Engagement-Specific</div></div><p>Three architecture options scored against four evaluation criteria.</p><div style="border-radius:8px;overflow:hidden;margin:10px 0;border:1px solid rgba(139,92,246,.2)"><iframe src="cordova-architecture.html" allow="autoplay *; encrypted-media" style="width:100%;height:420px;border:none"></iframe></div></div>
-<div class="cp"><div class="cpic" style="font-size:16px">‖</div><h4>Final Checkpoint: Architecture Evaluation</h4><div class="cpts">
-<div class="cpt" onclick="this.classList.toggle('done');rc('b2b')"><div class="cpck"></div><span>Model 3-5 Cordova trade accounts with buying groups</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('b2b')"><div class="cpck"></div><span>Build account journey: awareness → evaluation → purchase</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('b2b')"><div class="cpck"></div><span>Test role-based email orchestration</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('b2b')"><div class="cpck"></div><span>Evaluate reporting dashboards</span></div>
-<div class="cpt" onclick="this.classList.toggle('done');rc('b2b')"><div class="cpck"></div><span>Write architecture recommendation memo</span></div>
-</div></div>
-<div class="qz"><h4>Knowledge Check</h4><div class="qq">What is the critical infrastructure dependency for using Meridian Journey B2B?</div><div class="qo" onclick="sQ(this)">Meridian Analytics must be deployed</div><div class="qo" onclick="sQ(this)">A dedicated MDP sandbox for B2B only</div><div class="qo" onclick="sQ(this)" data-c="1">A connected Convoy Engine instance</div><div class="qfb" id="q-b2b-3"></div><button class="qbtn" onclick="cQ(this,'q-b2b-3','b2b')">Check</button></div>
-</div></div></div>
-</div>
-</div>
-
-<!-- CERTIFICATION -->
-<div class="mod" id="m-cert">
-<div class="instruct"><div class="instruct-icon" style="font-size:18px;color:#D4A017">◆</div><div><h4>Batch 1 Accreditation Exam</h4><p>Complete all modules before attempting. 20 questions covering Meridian Data Platform, Meridian Journey, and Meridian Journey B2B. You need <strong style="color:#A78BFA">16/20 (80%)</strong> to earn your accreditation. One question at a time — take your time.</p></div></div>
-
-<div style="background:#fff;border-radius:9px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.04);border-top:3px solid #D4A017" id="examBox">
-<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-<div><h2 style="font-size:18px;font-weight:700;color:#1A1A1A">Accreditation Exam</h2><p style="font-size:11px;color:#666">One question at a time · 80% to pass · All modules</p></div>
-<div id="examProgress" style="font-size:13px;font-weight:600;color:var(--purple)">Question 1 of 20</div>
-</div>
-<div style="margin-bottom:16px"><div style="height:6px;background:var(--border);border-radius:3px;overflow:hidden"><div id="examBar" style="height:100%;width:5%;background:var(--purple);border-radius:3px;transition:width .4s"></div></div></div>
-
-<div id="examArea"></div>
-<div id="examResult" style="display:none"></div>
-</div>
-</div>
+<style>
+.scrim{position:fixed;inset:0;background:var(--scrim);opacity:0;transition:opacity .3s;z-index:20}
+.scrim.on{opacity:1}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(max(680px,66vw),1100px,100%);background:var(--bg);border-left:1px solid var(--ln2);z-index:21;transform:translateX(100%);transition:transform .38s cubic-bezier(.3,.7,.2,1),width .32s cubic-bezier(.3,.7,.2,1);display:flex;flex-direction:column}
+.sheet.on{transform:none}
+.sheet.full{width:100%;border-left-color:transparent}
+.shbar{display:flex;justify-content:flex-end;gap:10px;padding:10px 14px;border-bottom:1px solid var(--ln)}
+.shbar .btn{min-height:42px}
+@media (max-width:720px){.shbar [data-full]{display:none}}
+.shb{overflow-y:auto;padding:34px clamp(20px,4vw,46px) 56px;flex:1}
+.lesson{display:grid;gap:44px;max-width:1040px;margin-inline:auto}
+#ttl:focus-visible{outline:none}
+.lhd>p,.ls>p{max-width:68ch}
+.t1{font-size:clamp(30px,3.2vw,42px);line-height:1.04;letter-spacing:-.05em;font-weight:600;text-wrap:balance}
+.t2{font-size:20px;line-height:1.25;letter-spacing:-.03em;font-weight:600}
+.lhd>p{margin-top:12px}
+.lprog{display:flex;align-items:center;gap:14px;margin-top:18px}
+.pb{flex:1;max-width:260px;height:4px;border-radius:2px;background:var(--ln2);overflow:hidden}
+.pb i{display:block;height:100%;width:var(--p);background:var(--teal);transition:width .45s}
+.note{display:flex;gap:12px;align-items:flex-start;max-width:62ch}
+.note .ic{color:var(--teal)}
+.ls{display:grid;gap:16px}
+.frm{display:grid;gap:10px}
+.frm{container-type:inline-size}
+.pf{position:relative;height:max(420px,56.25cqi);border:1px solid var(--ln2);border-radius:14px;overflow:hidden;background:#000}
+.pf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pf.port{height:auto;aspect-ratio:3/4}
+.cap{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 20px;flex-wrap:wrap}
+.cap>span{display:grid;gap:2px}
+.cap b{font-weight:550;letter-spacing:-.01em}
+.lk{display:inline-flex;align-items:center;gap:6px;padding-block:3px;color:var(--deep);font-weight:550;text-decoration:none}
+.lk:hover{text-decoration:underline}
+.lk .ic{width:15px;height:15px}
+.vlist{display:grid;border-top:1px solid var(--ln)}
+.vli{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:8px 4px;border-bottom:1px solid var(--ln)}
+.vli .pl{position:static;width:30px;height:30px}
+.vli .pl .ic{width:13px;height:13px}
+.vlt{flex:1;font-weight:550;letter-spacing:-.01em}
+.vli:hover .vlt,.vli[aria-pressed=true] .vlt{color:var(--deep)}
+.vli[aria-pressed=true] .sm{color:var(--deep);font-weight:600}
+.tag{display:inline-block;padding:8px 14px;border:1px solid var(--teal);border-radius:999px;font-size:14px;font-weight:600;letter-spacing:-.01em}
+.ph{display:grid;gap:14px}
+.ph li{display:grid;grid-template-columns:24px minmax(0,150px) minmax(0,1fr);gap:4px 12px}
+.ph b{font-weight:600}
+@media (max-width:600px){.ph li{grid-template-columns:24px minmax(0,1fr)}.ph li>span:last-child{grid-column:2}}
+.task{display:flex;gap:14px;align-items:flex-start;padding:11px 0;min-height:44px;cursor:pointer}
+.sr{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.cb{width:22px;height:22px;flex:none;border:1.5px solid var(--ln2);border-radius:6px;display:grid;place-items:center;margin-top:2px;transition:border-color .2s,background-color .2s}
+.cb .ic{width:15px;height:15px;color:var(--navy);stroke-width:2.6;opacity:0;transform:scale(.5);transition:opacity .2s,transform .2s}
+input:checked+.cb{border-color:transparent;background:var(--cyan)}
+input:checked+.cb .ic{opacity:1;transform:none}
+input:focus-visible+.cb,input:focus-visible+.ob{outline:2px solid var(--teal);outline-offset:3px}
+input:checked~.tx{color:var(--mut)}
+.qq,.eq{font-size:19px;font-weight:550;line-height:1.4;letter-spacing:-.015em;max-width:60ch}
+.eq{font-size:clamp(21px,2.2vw,26px);letter-spacing:-.03em;line-height:1.25}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;min-height:54px;padding:12px 16px;border:1px solid var(--ln2);border-radius:12px;cursor:pointer;transition:border-color .2s,opacity .2s,background-color .2s}
+.opt:hover{border-color:var(--teal)}
+.opt:has(input:checked){border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.ob{width:20px;height:20px;flex:none;border:1.5px solid var(--ln2);border-radius:50%;transition:border .2s}
+input:checked+.ob{border:6px solid var(--teal)}
+.ot{flex:1}
+.om{width:20px;height:20px;flex:none}
+.om .ic{width:20px;height:20px}
+.opt.ok{border-color:var(--teal);background:var(--tint)}
+.opt.ok .om{color:var(--deep)}
+.opt.no{border-style:dashed;border-color:var(--mut);box-shadow:none}
+.locked .opt{cursor:default}
+.locked .opt:not(.ok):not(.no){opacity:.55}
+.qrow{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.qfb{min-height:1.5em}
+.lnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--ln)}
+.ticks{display:flex;gap:4px}
+.ticks i{flex:1;height:4px;border-radius:2px;background:var(--ln2)}
+.ticks .ok{background:var(--teal)}.ticks .no{background:var(--mut)}.ticks .now{background:var(--ink)}
+.cred{display:grid;gap:14px;justify-items:start}
+.cred .huge{width:72px;height:72px;color:var(--teal)}
+.score{font-size:clamp(28px,3vw,40px);font-weight:500;letter-spacing:-.05em;line-height:1}
+.road{display:grid;gap:14px;margin-top:16px}
+.road li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px}
+.road b{font-weight:600}
+.road .rt{display:block;font-weight:550}
+.wel{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px 32px;align-items:start}
+@media (max-width:640px){.wel{grid-template-columns:1fr}.wel .pf{max-width:280px}}
+</style>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="ttl" hidden>
+<div class="shbar"><button type="button" class="btn" data-full aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#g-expand"/></svg><span>Full screen</span></button><button type="button" class="btn" data-close aria-label="Close lesson"><svg class="ic" aria-hidden="true"><use href="#g-x"/></svg>Close</button></div>
+<div class="shb" id="shb"></div>
+</aside>
 
 <script>
-const T={aep:20,ajo:15,b2b:12},LC={aep:4,ajo:4,b2b:3};let QZ={aep:0,ajo:0,b2b:0};
-function sM(id){document.querySelectorAll('.mod').forEach(m=>m.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('m-'+id).classList.add('active');event.currentTarget.classList.add('active')}
-function tL(id){document.getElementById('L-'+id).classList.toggle('open')}
-function rc(m){const el=document.getElementById('m-'+m);const d=el.querySelectorAll('.cpt.done').length;const p=Math.round(d/T[m]*100);const f=document.getElementById(m+'-f');const pt=document.getElementById(m+'-p');if(f)f.style.width=p+'%';if(pt)pt.textContent=p+'%';let c=0;el.querySelectorAll('.les').forEach(l=>{const a=l.querySelectorAll('.cpt').length;const dd=l.querySelectorAll('.cpt.done').length;const n=l.querySelector('.ln');if(a>0&&a===dd){n.classList.add('done');c++}else n.classList.remove('done')});const tp=document.getElementById(m+'-tp');if(tp)tp.textContent=c+'/'+LC[m];uO()}
-function uO(){let td=0;document.querySelectorAll('.cpt.done').forEach(()=>td++);const g=T.aep+T.ajo+T.b2b;const p=Math.round(td/g*100);document.getElementById('oF').style.width=p+'%';document.getElementById('oT').textContent=p+'% Complete';document.getElementById('sT').textContent=td;let fl=0;document.querySelectorAll('.ln.done').forEach(()=>fl++);document.getElementById('sL').textContent=fl+'/11';document.getElementById('sQ').textContent=(QZ.aep+QZ.ajo+QZ.b2b)+'/11'}
-function sQ(el){el.closest('.qz').querySelectorAll('.qo').forEach(o=>o.classList.remove('sel','ok','no'));el.classList.add('sel')}
-function cQ(btn,fid,m){const qz=btn.closest('.qz');const sel=qz.querySelector('.qo.sel');const fb=document.getElementById(fid);if(!sel)return;const ok=sel.dataset.c==='1';qz.querySelectorAll('.qo').forEach(o=>{o.classList.remove('sel');if(o.dataset.c==='1')o.classList.add('ok');else if(o===sel&&!ok)o.classList.add('no')});if(ok){fb.className='qfb sg';fb.textContent='✓ Correct!';if(!btn.dataset.p){btn.dataset.p='1';QZ[m]++;uO()}}else{fb.className='qfb sn';fb.textContent='✗ See correct answer in green.'}btn.disabled=true}
-
-// === ACCREDITATION EXAM ===
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ic=(g,c="")=>`<svg class="ic ${c}" aria-hidden="true"><use href="#${g}"/></svg>`;
+const MODS=[
+{id:"mdp",name:"Meridian Data Platform",short:"Data Platform",days:"Days 1–2",d:"The foundational data layer for the Cordova implementation. Schemas, identity, ingestion, and segmentation.",lessons:[
+{id:"mdp1",t:"XDM Schema Design",s:"Schema design",g:"g-schema",v:[["Schema Building Blocks",8,"mdp-schema-building-blocks.html"],["Create a Schema in the UI",10,"mdp-schema-creation.html"],["Create Custom Field Groups",6,"mdp-custom-field-groups.html"]],
+c:{src:"multibrand-architecture.html",t:"Multi-Brand Schema Architecture",d:"Meridian's tutorials show single-schema creation. For Cordova's B2B + B2C hybrid with 50K profiles across three brands, you need an architecture strategy."},
+ck:"Build your schema",k:["Create schema with Meridian Individual Profile, name \"Loyalty Members Schema\"","Add Demographic Details, Personal Contact Details, Loyalty Details field groups","Create custom \"Brand Affiliation\" field group with brandAffiliation field","Set personalEmail.address as Primary Identity (Email namespace)","Enable for Real-Time Customer Profile and save"],
+q:"Which Meridian class models time-series data like page views?",o:["Meridian Individual Profile","Meridian ExperienceEvent","Meridian Business Account"],a:1},
+{id:"mdp2",t:"Identity Graph Configuration",s:"Identity graph",g:"g-identity",v:[["Identity and Identity Graphs Overview",7,"mdp-identity-overview.html"]],
+c:{src:"hybrid-identity.html",t:"B2B + B2C Hybrid Identity Strategy",d:"Two identity resolution paths that must coexist. This walkthrough covers the three-part solution."},
+ck:"Configure identity",k:["Create custom namespaces: CRM ID, Loyalty ID, Trade Account ID","Configure identity graph linking rules with correct priority","Mark person-level namespaces as unique per graph","Test in Graph Simulator with shared device scenario","Verify identity graph shows correct stitching"],
+q:"What does \"unique per graph\" prevent?",o:["Slow query performance","Unrelated profiles merging (graph collapse)","Namespace duplication across sandboxes"],a:1},
+{id:"mdp3",t:"Data Ingestion Pipeline Development",s:"Data ingestion",g:"g-ingest",v:[],
+c:{src:"data-ingestion.html",t:"Multi-Source Ingestion Architecture",d:"Three ingestion methods, each for a different use case.",kind:"Narrated walkthrough"},
+ck:"Ingest data",k:["Ingest batch dataset of sample profiles, verify in dataset UI","Configure Web SDK streaming and verify ExperienceEvent arrival","Set up one source connector with recurring schedule","Verify profile-enabled datasets populate Real-Time Profile","Monitor ingestion dashboard for errors"],
+q:"How fast does streaming data reach Real-Time Profile?",o:["Immediately; batched to data lake every 15 min","Within 15 minutes for both","After scheduled batch job"],a:0},
+{id:"mdp4",t:"Segment Builder Practice",s:"Segment builder",g:"g-segment",v:[["Create Segments in MDP",8,"mdp-segments.html"]],
+c:{src:"audience-strategy.html",t:"B2B Trade vs B2C Consumer Audience Strategy",d:"Design distinct audience families for both B2C consumers and B2B trade accounts."},
+ck:"Build segments",k:["Build profile attribute segment (loyalty = Platinum + region)","Build behavioral event segment (purchased in last 30 days)","Build sequential segment (browse → cart → no purchase)","Create streaming segment, verify real-time qualification","Estimate audience size and review trends"],
+q:"What captures an ordered event chain (browse → cart → abandon)?",o:["Dynamic segmentation","Sequential segmentation","Edge segmentation"],a:1}]},
+{id:"mj",name:"Meridian Journey",short:"Journey",days:"Days 3–4",d:"Orchestrate personalized journeys for Cordova. Includes the Sendwave-to-Meridian Journey migration framework.",lessons:[
+{id:"mj1",t:"Journey Canvas Design",s:"Journey canvas",g:"g-journey",v:[["Introduction to Building a Journey",8,"mj-journey-intro.html"]],
+c:{src:"flow-mapping.html",t:"Mapping Sendwave Flows to Meridian Journey Types",d:"Welcome series and abandoned cart become unitary event journeys, promotional campaigns become read audience journeys, and win-back becomes an audience qualification journey."},
+ck:"Build your first journeys",k:["Create unitary welcome journey with email action","Build read audience journey with condition split","Configure wait nodes and test timing","Test with test profiles, review execution report"],
+q:"Which journey type for a scheduled weekly newsletter?",o:["Unitary journey","Read audience journey","Audience qualification journey"],a:1},
+{id:"mj2",t:"Email Channel Configuration",s:"Email channel",g:"g-email",v:[],
+c:{src:"email-config.html",t:"Email channel configuration",kind:"Visual walkthrough"},
+ck:"Set up the email channel",k:["Review subdomain delegation, document DNS requirements","Create email channel configuration with from name / reply-to","Design email with Email Designer, send test proof"],
+q:"What must be configured before Meridian Journey can send emails?",o:["Only an email template","Subdomain delegation and a channel configuration (surface)","A connection to Convoy Engine"],a:1},
+{id:"mj3",t:"Audience Entry Conditions",s:"Audience entry",g:"g-entry",v:[],
+c:{src:"audience-entry.html",t:"Audience entry conditions",kind:"Visual walkthrough"},
+ck:"Configure audience entry",k:["Configure read audience journey, observe batch entry","Create audience qualification journey for segment change","Document full Sendwave → Meridian Journey type mapping"],
+q:"Which journey type triggers when a profile enters or exits a segment in real time?",o:["Unitary event journey","Read audience journey","Audience qualification journey"],a:2},
+{id:"mj4",t:"Sendwave-to-Meridian Migration Workflow",s:"Sendwave migration",g:"g-migrate",v:[],
+note:"Built entirely for this engagement. Meridian has no Sendwave migration content.",
+c:{src:"sendwave-migration-training.html",t:"Complete Sendwave-to-Meridian Journey Migration Framework",kind:"Custom video"},
+ph:[["Audit","Catalog every Sendwave flow and campaign. Classify each one: migrate, improve or retire."],["Data migration","Export profiles, engagement history, consent and suppressions. Map to XDM, then batch ingest."],["Infrastructure","Subdomain delegation, DKIM, SPF and DMARC, then IP warming over 2 to 4 weeks."],["Rebuild","Recreate flows as Meridian Journey journeys using the correct journey types."],["Parallel run","Run both systems, shift volume progressively and cut over when metrics match."]],
+ck:"Plan the migration",k:["Create complete Sendwave flow inventory with classification","Map Sendwave profile fields to MDP XDM schema fields","Document IP warming plan with weekly volume ramp","Rebuild welcome series as Meridian Journey unitary journey","Design parallel run strategy with audience splitting"],
+q:"Best approach for first weeks sending from Meridian Journey after Sendwave migration?",o:["Send to full list immediately","Gradually ramp during IP warming, start with most engaged","Only transactional until Sendwave deactivated"],a:1}]},
+{id:"b2b",name:"Meridian Journey B2B",short:"Journey B2B",days:"Day 5",d:"Evaluate buying groups and account journeys for Cordova's B2B trade portal segment.",lessons:[
+{id:"b2b1",t:"Buying Group Orchestration",s:"Buying groups",g:"g-group",v:[],
+c:{src:"cordova-buyinggroups.html",t:"Buying Groups for Cordova Trade Accounts",d:"Four components for buying group orchestration, plus the critical Convoy Engine dependency.",kind:"Custom video"},
+ck:"Build buying groups",k:["Define two solution interests for the Cordova engagement","Create roles template: decision maker, influencer, end user","Build account audience from MDP segments","Create buying group, review AI member assignment"],
+q:"Four components of a buying group in Meridian Journey B2B?",o:["Accounts, contacts, leads, opportunities","Solution interests, roles templates, account audiences, stages model","Segments, journeys, campaigns, offers"],a:1},
+{id:"b2b2",t:"Account Journey Model",s:"Account journeys",g:"g-stages",v:[],
+c:{src:"account-journey.html",t:"Account journey model",kind:"Visual walkthrough"},
+ck:"Design an account journey",k:["Design account journey: awareness → evaluation → purchase","Send different content to different buying group roles","Review engagement dashboard for account insights"],
+q:"In Meridian Journey B2B, what determines when an account progresses from one journey stage to the next?",o:["A single contact clicking an email link","Aggregate buying group engagement across multiple members","Manual sales rep advancement in CRM"],a:1},
+{id:"b2b3",t:"Cordova Trade Account Architecture Decision",s:"Architecture decision",g:"g-decide",v:[],
+note:"Built entirely for this engagement. Evaluate Meridian Journey B2B, standard Meridian Journey and MDP account audiences for the Cordova trade segment, scored on buying process complexity, account volume, CRM integration and the Convoy Engine dependency.",
+c:{src:"cordova-architecture.html",t:"Cordova Architecture Decision Framework",d:"Three architecture options scored against four evaluation criteria.",kind:"Custom video"},
+ck:"Final checkpoint: architecture evaluation",k:["Model 3-5 Cordova trade accounts with buying groups","Build account journey: awareness → evaluation → purchase","Test role-based email orchestration","Evaluate reporting dashboards","Write architecture recommendation memo"],
+q:"What is the critical infrastructure dependency for using Meridian Journey B2B?",o:["Meridian Analytics must be deployed","A dedicated MDP sandbox for B2B only","A connected Convoy Engine instance"],a:2}]}];
 const EQ=[
 {q:"Which Meridian XDM class models time-series data like page views?",o:["Meridian Individual Profile","Meridian ExperienceEvent","Meridian Business Account"],a:1},
 {q:"What does 'unique per graph' do in identity configuration?",o:["Improves query speed","Prevents unrelated profiles from merging","Forces namespace uniqueness across sandboxes"],a:1},
@@ -319,119 +404,243 @@ const EQ=[
 {q:"What's the purpose of a roles template in buying group orchestration?",o:["Define email permissions","Categorize members by decision-making role","Assign sales territories"],a:1},
 {q:"When evaluating Journey B2B vs standard Meridian Journey for a trade segment, the deciding factor is most often:",o:["Email volume","Buying process complexity (multiple stakeholders per deal)","Sandbox quota"],a:1},
 {q:"In a parallel-run cutover from Sendwave to Meridian Journey, what should be measured before full cutover?",o:["Sendwave campaign count only","Engagement metrics matching or exceeding Sendwave baselines","Number of profiles migrated"],a:1},
-{q:"For Cordova's three-brand portfolio, the recommended schema architecture is:",o:["Three separate schemas, one per brand","One shared schema with a Brand Affiliation field group","One schema per customer type (B2B vs B2C)"],a:1}
-];
-let eIdx=0,eScore=0,eSel=-1;
+{q:"For Cordova's three-brand portfolio, the recommended schema architecture is:",o:["Three separate schemas, one per brand","One shared schema with a Brand Affiliation field group","One schema per customer type (B2B vs B2C)"],a:1}];
+const WELCOME="This training portal was built specifically for the Helix team supporting the Cordova & Co. implementation. It combines Meridian's official product tutorials with custom strategy content tailored to your engagement, including the Sendwave migration, multi-brand identity architecture, and buying group evaluation for Cordova's trade account segment. Watch, pause, build in your sandbox, repeat.";
+const ROAD=[["Days 1–2","MDP foundation for Cordova","XDM schemas for multi-brand, B2B+B2C identity architecture, data ingestion, segment builder"],["Days 3–4","Meridian Journey and the Sendwave migration","Journey canvas, email config, audience entry, complete Sendwave-to-Meridian Journey migration framework"],["Day 5","Meridian Journey B2B for Cordova trade","Buying group orchestration, account journeys, Cordova trade account architecture decision"],["Mar 20","Validation","Review all exercises, finalize Cordova architecture recommendation, confirm readiness for client kickoff"]];
 
-function renderQ(){
-const q=EQ[eIdx];
-const area=document.getElementById('examArea');
-document.getElementById('examProgress').textContent='Question '+(eIdx+1)+' of 20';
-document.getElementById('examBar').style.width=((eIdx+1)/20*100)+'%';
-eSel=-1;
-let h='<div style="animation:fadeIn .3s ease"><style>@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}</style>';
-h+='<div style="font-size:10px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Question '+(eIdx+1)+'</div>';
-h+='<div style="font-size:16px;font-weight:600;margin-bottom:16px;line-height:1.5">'+q.q+'</div>';
-q.o.forEach((opt,i)=>{
-h+='<div class="exam-opt" id="eopt-'+i+'" onclick="pickOpt('+i+')" style="padding:12px 16px;border-radius:8px;margin-bottom:8px;cursor:pointer;background:var(--light-gray);border:2px solid transparent;font-size:13px;transition:all .2s;line-height:1.5">'+opt+'</div>';
+const LS=[];MODS.forEach(m=>m.lessons.forEach((l,j)=>{l.m=m;l.n=j+1;LS.push(l)}));
+const BY=Object.fromEntries(LS.map(l=>[l.id,l]));
+const TOTAL=LS.reduce((a,l)=>a+l.k.length,0);
+const S={t:{},q:{},ex:{ph:"intro",i:0,score:0,ans:[],passed:false},welcomed:false,full:false};
+LS.forEach(l=>{S.t[l.id]=l.k.map(()=>false);S.q[l.id]=false});
+const sheet=document.getElementById("sheet"),scrim=document.getElementById("scrim"),shb=document.getElementById("shb"),jc=document.getElementById("jc");
+
+const plural=(n,w)=>n+" "+w+(n===1?"":"s");
+const tDone=l=>S.t[l.id].filter(Boolean).length;
+const lFrac=l=>(tDone(l)+(S.q[l.id]?1:0))/(l.k.length+1);
+const lDone=l=>tDone(l)===l.k.length&&S.q[l.id];
+const allT=()=>LS.reduce((a,l)=>a+tDone(l),0);
+const nL=()=>LS.filter(lDone).length;
+const nQ=()=>LS.filter(l=>S.q[l.id]).length;
+const started=()=>S.welcomed||allT()>0||nQ()>0;
+const cur=()=>LS.find(l=>!lDone(l))||null;
+const pct=()=>Math.round(allT()/TOTAL*100);
+const modT=m=>{const d=m.lessons.reduce((a,l)=>a+tDone(l),0),t=m.lessons.reduce((a,l)=>a+l.k.length,0);return `${m.days}, ${d} of ${t} tasks`};
+const meta=l=>{const p=[];if(l.v.length)p.push(plural(l.v.length,"Meridian video"));p.push((l.c.kind||"Custom walkthrough").toLowerCase());p.push(plural(l.k.length,"task"));p.push("knowledge check");const s=p.join(", ");return s[0].toUpperCase()+s.slice(1)};
+
+/* lesson panel pieces */
+const player=(src,title,sub)=>`<figure class="frm"><div class="pf"><iframe src="${src}" title="${esc(title)}" loading="lazy" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div><figcaption class="cap"><span><b>${esc(title)}</b><span class="sm mut">${esc(sub)}</span></span><a class="lk sm" href="${src}" target="_blank" rel="noopener">Open in a new tab${ic("g-out")}</a></figcaption></figure>`;
+function watchHTML(l,i){
+const v=l.v[i];
+return `<h3 class="t2">Watch</h3>${player(v[2],v[0],`Meridian video, ${v[1]} min`)}${l.v.length>1?`<ol class="vlist">${l.v.map((x,j)=>`<li><button type="button" class="vli" data-video="${l.id}" data-i="${j}" aria-pressed="${j===i}"><span class="pl">${ic("g-play")}</span><span class="vlt">${esc(x[0])}</span><span class="sm mut nw">${j===i?"Now playing":x[1]+" min"}</span></button></li>`).join("")}</ol>`:""}`;
+}
+const roadHTML=()=>ROAD.map(r=>`<li><b class="nw">${r[0]}</b><span><span class="rt">${esc(r[1])}</span><span class="sm mut">${esc(r[2])}</span></span></li>`).join("");
+const linkedin=()=>`<a class="btn pri" href="https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&amp;name=Meridian+Implementation+Accreditation+-+Batch+1&amp;organizationName=Helix+Partners&amp;issueYear=2026&amp;issueMonth=3&amp;certUrl=${encodeURIComponent(location.href)}&amp;certId=HELIX-B1-${Date.now()}" target="_blank" rel="noopener">Add to LinkedIn ${ic("g-out")}</a>`;
+const figs=()=>`<div class="fg"><b>${pct()}<i>%</i></b><span>Sandbox tasks<br>done</span></div><div class="fg"><b>${nL()}<i>/11</i></b><span>Lessons<br>complete</span></div><div class="fg"><b>${nQ()}<i>/11</i></b><span>Knowledge checks<br>passed</span></div>`;
+
+function quizHTML(l){
+const qp=S.q[l.id];
+return `<h3 class="t2">Knowledge check</h3><p class="qq">${esc(l.q)}</p><div class="opts${qp?" locked":""}" role="radiogroup" aria-label="Answers">${l.o.map((o,j)=>`<label class="opt${qp&&j===l.a?" ok":""}"><input class="sr" type="radio" name="q-${l.id}" value="${j}"${qp?" disabled":""}${qp&&j===l.a?" checked":""}><span class="ob"></span><span class="ot">${esc(o)}</span><span class="om">${qp&&j===l.a?ic("g-check"):""}</span></label>`).join("")}</div><div class="qrow">${qp?"":`<button type="button" class="btn pri" data-check="${l.id}">Check answer</button>`}<p class="qfb" aria-live="polite">${qp?"Passed. Nice work.":""}</p></div>`;
+}
+
+function renderLesson(l){
+const d=tDone(l),n=l.k.length,i=LS.indexOf(l),pv=LS[i-1],nx=LS[i+1];
+return `<div class="lesson"><header class="lhd"><h2 class="t1" id="ttl" tabindex="-1">${esc(l.t)}</h2><p class="mut">${esc(l.m.name)}, lesson ${l.n} of ${l.m.lessons.length}. ${esc(meta(l))}.</p><div class="lprog"><span class="sm num nw" id="lpt">${d} of ${n} tasks done</span><span class="pb"><i id="lpb" style="--p:${d/n*100}%"></i></span></div></header>
+${l.note?`<p class="note">${ic("g-spark")}<span>${esc(l.note)}</span></p>`:""}
+${l.v.length?`<section class="ls" data-watch>${watchHTML(l,0)}</section>`:""}
+<section class="ls"><h3 class="t2">${esc(l.c.kind||"Custom walkthrough")}</h3>${l.c.d?`<p class="mut">${esc(l.c.d)}</p>`:""}${player(l.c.src,l.c.t,"Built for the Cordova engagement")}</section>
+${l.ph?`<section class="ls"><h3 class="t2">The five phases</h3><ol class="ph">${l.ph.map((p,j)=>`<li><span class="mut num">${j+1}</span><b>${esc(p[0])}</b><span class="mut">${esc(p[1])}</span></li>`).join("")}</ol></section>`:""}
+<section class="ls"><h3 class="t2">${esc(l.ck)}</h3><p class="mut">Open your sandbox and work through each step.</p><ul class="tasks">${l.k.map((t,j)=>`<li><label class="task"><input class="sr" type="checkbox" data-task="${l.id}" data-j="${j}"${S.t[l.id][j]?" checked":""}><span class="cb">${ic("g-check")}</span><span class="tx">${esc(t)}</span></label></li>`).join("")}</ul></section>
+<section class="ls" data-quiz="${l.id}">${quizHTML(l)}</section>
+<footer class="lnav">${pv?`<button type="button" class="btn" data-open="${pv.id}">${ic("g-left")}${esc(pv.s)}</button>`:"<span></span>"}${nx?`<button type="button" class="btn" data-open="${nx.id}">${esc(nx.s)}${ic("g-right")}</button>`:`<button type="button" class="btn pri" data-open="exam">Accreditation exam</button>`}</footer></div>`;
+}
+
+function renderWelcome(){
+return `<div class="lesson"><header class="lhd"><h2 class="t1" id="ttl" tabindex="-1">Welcome, Helix team</h2><p class="mut">${esc(WELCOME)}</p></header><div class="wel"><div class="pf port"><iframe src="https://app.heygen.com/embeds/660af7bae21f41d29cf2a129864708da" title="Welcome from the Helix team" allow="encrypted-media; fullscreen" allowfullscreen></iframe></div><div><h3 class="t2">The plan</h3><ol class="road">${roadHTML()}</ol></div></div><section class="ls"><h3 class="t2">How each lesson works</h3>${document.querySelector(".low .steps").outerHTML}</section><div class="row"><button type="button" class="btn pri" data-open="mdp1">Start XDM Schema Design</button></div></div>`;
+}
+
+const ticks=()=>`<div class="ticks" aria-hidden="true">${EQ.map((_,i)=>`<i class="${i<S.ex.ans.length?(S.ex.ans[i]?"ok":"no"):(S.ex.ph==="q"&&i===S.ex.i?"now":"")}"></i>`).join("")}</div>`;
+function renderExam(){
+const e=S.ex;
+if(e.ph==="intro"){const left=LS.length-nL();return `<div class="lesson"><header class="lhd"><h2 class="t1" id="ttl" tabindex="-1">Accreditation exam</h2><p class="mut">Batch 1 accreditation exam. 20 questions covering Meridian Data Platform, Meridian Journey and Meridian Journey B2B. You need 16 of 20 (80%) to earn your accreditation. One question at a time, so take your time.</p></header><p class="mut">${left?`Complete all modules before attempting. ${plural(left,"lesson")} still to finish.`:"All 11 lessons are done. You're ready."}</p><div class="row"><button type="button" class="btn pri" data-ex="start">Start the exam</button></div></div>`}
+if(e.ph==="q"){const q=EQ[e.i];return `<div class="lesson"><div class="ls">${ticks()}<p class="sm mut num" id="ttl" tabindex="-1">Question ${e.i+1} of 20, ${e.score} correct so far</p></div><section class="ls" data-exq><p class="eq">${esc(q.q)}</p><div class="opts" role="radiogroup" aria-label="Answers">${q.o.map((o,j)=>`<label class="opt"><input class="sr" type="radio" name="exq" value="${j}"><span class="ob"></span><span class="ot">${esc(o)}</span><span class="om"></span></label>`).join("")}</div><div class="qrow"><button type="button" class="btn pri" data-ex="submit">Submit answer</button><p class="qfb" aria-live="polite"></p></div></section></div>`}
+const p=Math.round(e.score/20*100);
+if(e.score>=16)return `<div class="lesson">${ticks()}<div class="cred">${ic("g-seal","huge")}<h2 class="t1" id="ttl" tabindex="-1">Accreditation earned</h2><p class="score num">${e.score} of 20, ${p}%</p><p class="mut">You have earned the Batch 1 Accreditation for Meridian Data Platform and Meridian Journey.</p><p class="tag">Helix × Cordova, MDP &amp; Meridian Journey Batch 1 Accredited</p><p class="mut">Add this accreditation to your LinkedIn profile:</p><div class="row">${linkedin()}<button type="button" class="btn" data-ex="start">Retake the exam</button></div></div></div>`;
+return `<div class="lesson">${ticks()}<div class="cred"><h2 class="t1" id="ttl" tabindex="-1">Not passed yet</h2><p class="score num">${e.score} of 20, ${p}%</p><p class="mut">You need 16 of 20 (80%) to earn the accreditation. Review the modules where you had trouble and try again when ready.</p><div class="row"><button type="button" class="btn pri" data-ex="start">Retake the exam</button></div></div></div>`;
+}
+
+/* journey canvas */
+const nodeTitle=k=>k==="start"?"Welcome":k==="exam"?"Accreditation exam":k==="end"?"Accredited":BY[k].s;
+const nodeGlyph=k=>k==="start"?"g-welcome":k==="exam"?"g-quiz":k==="end"?"g-seal":BY[k].g;
+function nodeState(k){
+const e=S.ex;
+if(k==="start"){const s=started();return {st:s?"done":"cur",here:s?"":"Start here",sub:s?"Watched":"",p:0}}
+if(k==="exam"){const c=!e.passed&&!cur();return {st:e.passed?"done":c?"cur":"todo",here:c?"You're here":"",sub:e.passed?`Passed, ${e.score} of 20`:"16 of 20 to pass",p:0}}
+if(k==="end")return {st:e.passed?"done":"todo",here:"",sub:e.passed?"Add to LinkedIn":"After the exam",p:0};
+const l=BY[k],d=tDone(l);
+if(lDone(l))return {st:"done",here:"",sub:"Done",p:100};
+const here=started()&&cur()===l;
+return {st:here?"cur":"todo",here:here?"You're here":"",sub:d?`${d} of ${l.k.length} tasks`:plural(l.k.length,"task"),p:Math.round(lFrac(l)*100)};
+}
+const labHTML=(k,s)=>`<b>${esc(nodeTitle(k))}</b>${s.here?`<span class="here">${esc(s.here)}</span>`:""}${s.sub?`<span>${esc(s.sub)}</span>`:""}`;
+const labAria=(k,s)=>[nodeTitle(k),s.here,s.sub].filter(Boolean).join(", ");
+const SEQ=()=>{const o=[{k:"start"}];MODS.forEach(m=>{o.push({h:m});m.lessons.forEach(l=>o.push({k:l.id}))});o.push({k:"exam"},{k:"end"});return o};
+function journeyHTML(){
+let idx=0,prev=false;
+return SEQ().map(n=>{
+if(n.h)return `<li class="jhd" style="--in:${+prev};--out:${+prev}"><i class="tk"></i><i class="tv"></i><b>${esc(n.h.name)}</b><span data-zt="${n.h.id}">${modT(n.h)}</span><span class="jd">${esc(n.h.d)}</span></li>`;
+const k=n.k,s=nodeState(k),inn=+prev,kind=["start","exam","end"].includes(k)?k:"les";
+prev=s.st==="done";idx++;
+return `<li class="jn ${s.st} ${idx%2?"up":"dn"}${idx===1?" first":""}${k==="end"?" last":""} k-${kind}" data-k="${k}" style="--i:${idx};--in:${inn};--out:${+prev};--p:${s.p}%"><i class="tk"></i><i class="tv"></i><button type="button" class="box" data-open="${k}" aria-label="${esc(labAria(k,s))}">${ic(nodeGlyph(k))}</button><span class="lab">${labHTML(k,s)}</span><span class="bar"><i></i></span></li>`;
+}).join("");
+}
+function nextUp(){
+const c=cur();let label,g,k,title,text,btns;
+if(S.ex.passed){label="You're accredited";g="g-seal";k="exam";title="Helix × Cordova, batch 1";text=`Passed the exam with ${S.ex.score} of 20. Add the credential to your profile.`;btns=`${linkedin()}<button type="button" class="btn" data-open="exam">View result</button>`}
+else if(!started()){label="Start here";g="g-welcome";k="start";title="Welcome to the program";text="A short intro from the Helix team, then XDM Schema Design.";btns=`<button type="button" class="btn pri" data-open="start">Watch the welcome</button>`}
+else if(!c){label="Up next";g="g-quiz";k="exam";title="Accreditation exam";text="All 11 lessons are done. 20 questions, 16 to pass.";btns=`<button type="button" class="btn pri" data-open="exam">Start the exam</button>`}
+else{label="Up next";g=c.g;k=c.id;title=c.t;text=`${c.m.name}, lesson ${c.n} of ${c.m.lessons.length}. ${tDone(c)} of ${c.k.length} tasks done.`;btns=`<button type="button" class="btn pri" data-open="${c.id}">Continue lesson</button>`}
+return `<h2 class="h2">${label}</h2><div class="next"><button type="button" class="vf" data-open="${k}" aria-label="Open ${esc(title)}">${ic(g,"big")}<span class="pl">${ic("g-play")}</span></button><div><p class="nx">${esc(title)}</p><p class="mut">${esc(text)}</p><div class="row">${btns}</div></div></div>`;
+}
+function fillSide(){
+document.querySelectorAll("[data-zt]").forEach(e=>{e.textContent=modT(MODS.find(m=>m.id===e.dataset.zt))});
+document.getElementById("figs").innerHTML=figs();
+document.getElementById("next").innerHTML=nextUp();
+}
+function render(){
+jc.innerHTML=journeyHTML();
+fillSide();
+}
+function update(){
+let prev=false;
+[...jc.children].forEach(li=>{
+if(li.classList.contains("jhd")){li.style.setProperty("--in",+prev);li.style.setProperty("--out",+prev);return}
+const k=li.dataset.k,s=nodeState(k);
+li.classList.remove("done","cur","todo");li.classList.add(s.st);
+li.style.setProperty("--in",+prev);prev=s.st==="done";li.style.setProperty("--out",+prev);li.style.setProperty("--p",s.p+"%");
+li.querySelector(".lab").innerHTML=labHTML(k,s);
+li.querySelector(".box").setAttribute("aria-label",labAria(k,s));
 });
-h+='<div id="examFeedback" style="display:none;margin-top:12px;padding:12px 16px;border-radius:8px;font-size:13px;font-weight:600"></div>';
-h+='<div style="text-align:center;margin-top:16px"><button id="examNext" onclick="submitAnswer()" style="padding:10px 28px;border:none;background:var(--purple);color:#fff;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;opacity:.5;pointer-events:none;transition:all .2s">Submit Answer</button></div>';
-h+='</div>';
-area.innerHTML=h;
+fillSide();
 }
 
-function pickOpt(i){
-eSel=i;
-document.querySelectorAll('.exam-opt').forEach((o,idx)=>{
-o.style.border=idx===i?'2px solid var(--purple)':'2px solid transparent';
-o.style.background=idx===i?'var(--purple-light)':'var(--light-gray)';
-});
-const btn=document.getElementById('examNext');
-btn.style.opacity='1';btn.style.pointerEvents='auto';
+/* lesson panel */
+const focusTitle=()=>{const t=document.getElementById("ttl");if(t)t.focus({preventScroll:true})};
+let lastF=null;
+function openSheet(k){
+if(k==="start"&&!S.welcomed){S.welcomed=true;update()}
+shb.innerHTML=k==="start"?renderWelcome():(k==="exam"||k==="end")?renderExam():renderLesson(BY[k]);
+wirePlayers(shb);
+shb.scrollTop=0;
+if(sheet.hidden){lastF=document.activeElement;sheet.hidden=false;scrim.hidden=false;document.body.classList.add("lock");requestAnimationFrame(()=>requestAnimationFrame(()=>{sheet.classList.add("on");scrim.classList.add("on")}))}
+focusTitle();
 }
-
-function submitAnswer(){
-if(eSel<0)return;
-const q=EQ[eIdx];
-const correct=eSel===q.a;
-if(correct)eScore++;
-document.querySelectorAll('.exam-opt').forEach((o,idx)=>{
-o.style.cursor='default';o.onclick=null;
-if(idx===q.a){o.style.border='2px solid #2ECC71';o.style.background='#E8F8F0'}
-else if(idx===eSel&&!correct){o.style.border='2px solid #E74C3C';o.style.background='#FDEDEC'}
-else{o.style.opacity='.5'}
-});
-const fb=document.getElementById('examFeedback');
-fb.style.display='block';
-if(correct){fb.style.background='#E8F8F0';fb.style.color='#1E8449';fb.textContent='✓ Correct! '+eScore+'/'+(eIdx+1)+' so far.'}
-else{fb.style.background='#FDEDEC';fb.style.color='#E74C3C';fb.textContent='✗ Incorrect. The correct answer is highlighted in green. '+eScore+'/'+(eIdx+1)+' so far.'}
-const btn=document.getElementById('examNext');
-if(eIdx<19){btn.textContent='Next Question →';btn.onclick=function(){eIdx++;renderQ()}}
-else{btn.textContent='See Results';btn.onclick=function(){showResults()}}
+function wirePlayers(scope){
+scope.querySelectorAll(".pf:not(.port) iframe").forEach(f=>f.addEventListener("load",()=>{
+const d=f.contentDocument,box=f.parentElement;if(!d||!d.body)return;
+let n=0;
+const fit=()=>{const h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);if(h>box.clientHeight+1&&h<1600&&n++<12)box.style.height=h+2+"px"};
+fit();new f.contentWindow.ResizeObserver(fit).observe(d.body);
+}));
 }
-
-function showResults(){
-const pct=Math.round(eScore/20*100);
-const pass=eScore>=16;
-const area=document.getElementById('examArea');
-area.style.display='none';
-document.getElementById('examProgress').textContent=pass?'PASSED':'NOT PASSED';
-document.getElementById('examBar').style.width='100%';
-document.getElementById('examBar').style.background=pass?'#2ECC71':'#E74C3C';
-const r=document.getElementById('examResult');
-r.style.display='block';
-if(pass){
-r.innerHTML='<div style="text-align:center;padding:32px 20px;animation:fadeIn .5s ease"><style>@keyframes confettiBurst{0%{transform:scale(0);opacity:1}50%{transform:scale(1.2);opacity:1}100%{transform:scale(1);opacity:1}}@keyframes celebrate{0%{transform:rotate(0deg) scale(1)}25%{transform:rotate(-5deg) scale(1.05)}50%{transform:rotate(5deg) scale(1.1)}75%{transform:rotate(-3deg) scale(1.05)}100%{transform:rotate(0deg) scale(1)}}</style>'
-+'<div style="position:relative;display:inline-block;animation:confettiBurst .6s ease both">'
-+'<div style="width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#FFA500);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 8px 32px rgba(255,215,0,.4);animation:celebrate 1s ease .6s both">'
-+'<div style="font-size:36px;color:#fff;font-weight:800">✓</div></div></div>'
-+'<h2 style="font-size:24px;font-weight:700;color:#1E8449;margin-bottom:4px">Accreditation Earned!</h2>'
-+'<p style="font-size:32px;font-weight:800;color:var(--purple);margin-bottom:4px">'+eScore+'/20 ('+pct+'%)</p>'
-+'<p style="font-size:14px;color:#27AE60;margin-bottom:20px">You have earned the Batch 1 Accreditation for Meridian Data Platform and Meridian Journey.</p>'
-+'<div style="display:inline-block;background:linear-gradient(135deg,#FFD700,#FFA500);color:#1A1A1A;padding:12px 24px;border-radius:24px;font-size:14px;font-weight:700;margin-bottom:24px;box-shadow:0 4px 16px rgba(255,215,0,.3)">Helix × Cordova — MDP &amp; Meridian Journey Batch 1 Accredited</div>'
-+'<div style="border-top:1px solid var(--border);padding-top:20px;margin-top:8px">'
-+'<p style="font-size:13px;color:#666;margin-bottom:12px">Add this accreditation to your LinkedIn profile:</p>'
-+'<a href="https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=Meridian+Implementation+Accreditation+-+Batch+1&organizationName=Helix+Partners&issueYear=2026&issueMonth=3&certUrl='+encodeURIComponent(window.location.href)+'&certId=HELIX-B1-'+Date.now()+'" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#0A66C2;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;transition:background .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Add to LinkedIn</a>'
-+'</div>'
-+'<div style="margin-top:16px"><button onclick="resetExam()" style="padding:8px 20px;border:1px solid var(--border);background:none;color:#666;border-radius:6px;font-size:11px;cursor:pointer;font-family:inherit">Retake Exam</button></div>'
-+'</div>';
-document.getElementById('cert-tp').textContent='✓ Pass';
-launchConfetti();
-}else{
-r.innerHTML='<div style="text-align:center;padding:32px 20px;animation:fadeIn .5s ease">'
-+'<div style="width:80px;height:80px;border-radius:50%;background:#FDEDEC;display:flex;align-items:center;justify-content:center;margin:0 auto 16px">'
-+'<div style="font-size:28px;color:#E74C3C;font-weight:700">✗</div></div>'
-+'<h2 style="font-size:22px;font-weight:700;color:#E74C3C;margin-bottom:4px">'+eScore+'/20 ('+pct+'%)</h2>'
-+'<p style="font-size:14px;color:#C0392B;margin-bottom:6px">You need 16/20 (80%) to earn the accreditation.</p>'
-+'<p style="font-size:12px;color:#666;margin-bottom:20px">Review the modules where you had trouble and try again when ready.</p>'
-+'<button onclick="resetExam()" style="padding:10px 24px;border:none;background:var(--purple);color:#fff;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Retake Exam</button>'
-+'</div>';
-document.getElementById('cert-tp').textContent='✗ Retry';
+function closeSheet(){
+if(sheet.hidden)return;
+sheet.classList.remove("on");scrim.classList.remove("on");document.body.classList.remove("lock");
+setTimeout(()=>{if(!sheet.classList.contains("on")){sheet.hidden=true;scrim.hidden=true;shb.innerHTML=""}},400);
+if(lastF&&document.contains(lastF))lastF.focus({preventScroll:true});
 }
+function setFull(f){
+S.full=f;sheet.classList.toggle("full",f);
+const b=sheet.querySelector("[data-full]");
+b.setAttribute("aria-pressed",String(f));
+b.querySelector("use").setAttribute("href",f?"#g-collapse":"#g-expand");
+b.querySelector("span").textContent=f?"Exit full screen":"Full screen";
 }
-
-function resetExam(){eIdx=0;eScore=0;eSel=-1;document.getElementById('examArea').style.display='block';document.getElementById('examResult').style.display='none';document.getElementById('examBar').style.background='var(--purple)';renderQ()}
-
+function check(id){
+const l=BY[id],sec=shb.querySelector(`[data-quiz="${id}"]`),sel=sec.querySelector("input:checked"),fb=sec.querySelector(".qfb");
+if(!sel){fb.textContent="Choose an answer first.";return}
+const j=+sel.value,ok=j===l.a;
+sec.querySelectorAll(".opt").forEach((o,k)=>{o.querySelector("input").disabled=true;if(k===l.a){o.classList.add("ok");o.querySelector(".om").innerHTML=ic("g-check")}else if(k===j){o.classList.add("no");o.querySelector(".om").innerHTML=ic("g-x")}});
+sec.querySelector(".opts").classList.add("locked");
+const b=sec.querySelector("[data-check]");
+if(ok){S.q[id]=true;fb.textContent="Correct. Knowledge check passed.";b.remove();update()}
+else{fb.textContent="Not quite. The correct answer is marked.";b.textContent="Try again";b.removeAttribute("data-check");b.dataset.retry=id}
+}
+function exAct(a){
+const e=S.ex;
+if(a==="submit"){
+const q=EQ[e.i],sec=shb.querySelector("[data-exq]"),sel=sec.querySelector("input:checked"),fb=sec.querySelector(".qfb");
+if(!sel){fb.textContent="Choose an answer first.";return}
+const j=+sel.value,ok=j===q.a;e.ans.push(ok);if(ok)e.score++;
+sec.querySelectorAll(".opt").forEach((o,k)=>{o.querySelector("input").disabled=true;if(k===q.a){o.classList.add("ok");o.querySelector(".om").innerHTML=ic("g-check")}else if(k===j){o.classList.add("no");o.querySelector(".om").innerHTML=ic("g-x")}});
+sec.querySelector(".opts").classList.add("locked");
+fb.textContent=(ok?"Correct. ":"Not quite. The correct answer is marked. ")+`${e.score} of ${e.i+1} so far.`;
+document.getElementById("ttl").textContent=`Question ${e.i+1} of 20, ${e.score} correct so far`;
+const t=shb.querySelectorAll(".ticks i")[e.i];if(t)t.className=ok?"ok":"no";
+const b=sec.querySelector("[data-ex]");b.dataset.ex=e.i<19?"next":"results";b.textContent=e.i<19?"Next question":"See results";
+return;
+}
+if(a==="start"){e.ph="q";e.i=0;e.score=0;e.ans=[]}
+if(a==="next")e.i++;
+if(a==="results"){e.ph="res";if(e.score>=16)e.passed=true}
+shb.innerHTML=renderExam();shb.scrollTop=0;
+focusTitle();
+if(a==="results"){update();if(e.score>=16)launchConfetti()}
+}
 function launchConfetti(){
-const colors=['#FFD700','#FFA500','#6B2FA0','#2ECC71','#3B82F6','#FF6B6B'];
-const container=document.createElement('div');
-container.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden';
-document.body.appendChild(container);
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const colors=["#55d6f9","#7be7fc","#1da6f4","#0e9ac4","#54d5ad","#062b3a"];
+const box=document.createElement("div");
+box.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden";
+document.body.appendChild(box);
 for(let i=0;i<80;i++){
-const c=document.createElement('div');
-const size=Math.random()*8+4;
-c.style.cssText='position:absolute;width:'+size+'px;height:'+size+'px;background:'+colors[Math.floor(Math.random()*colors.length)]+';top:-10px;left:'+Math.random()*100+'%;border-radius:'+(Math.random()>.5?'50%':'2px')+';opacity:'+(.7+Math.random()*.3);
-c.animate([
-{transform:'translateY(0) rotate(0deg)',opacity:1},
-{transform:'translateY('+window.innerHeight+'px) rotate('+(Math.random()*720-360)+'deg)',opacity:0}
-],{duration:2000+Math.random()*2000,delay:Math.random()*500,easing:'cubic-bezier(.25,.46,.45,.94)'});
-container.appendChild(c);
+const c=document.createElement("div"),size=Math.random()*8+4;
+c.style.cssText=`position:absolute;width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};top:-10px;left:${Math.random()*100}%;border-radius:${Math.random()>.5?"50%":"2px"};opacity:0`;
+c.animate([{transform:"translateY(0) rotate(0deg)",opacity:1},{transform:`translateY(${innerHeight}px) rotate(${Math.random()*720-360}deg)`,opacity:0}],{duration:2000+Math.random()*2000,delay:Math.random()*500,easing:"cubic-bezier(.25,.46,.45,.94)"});
+box.appendChild(c);
 }
-setTimeout(()=>container.remove(),5000);
+setTimeout(()=>box.remove(),5000);
 }
 
-if(document.getElementById('examArea'))renderQ();
+/* appearance: follows the device setting until the visitor picks one, then remembers the pick */
+const root=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
+let chosen=null;
+try{const v=localStorage.getItem("hx-mode");if(v==="dark"||v==="light")chosen=v}catch(e){}
+const sysMode=()=>mq.matches?"dark":"light";
+function setMode(m,anim){
+if(anim){root.classList.add("theming");setTimeout(()=>root.classList.remove("theming"),450)}
+root.dataset.mode=m;
+document.querySelectorAll("[data-set-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.setMode===m)));
+}
+mq.addEventListener("change",()=>{if(!chosen)setMode(sysMode(),true)});
+
+document.addEventListener("click",e=>{
+const t=e.target.closest("button");if(!t)return;
+const d=t.dataset;
+if(d.setMode){chosen=d.setMode;try{localStorage.setItem("hx-mode",chosen)}catch(err){}setMode(chosen,true);return}
+if("full" in d){setFull(!S.full);return}
+if("close" in d){closeSheet();return}
+if(d.open){openSheet(d.open);return}
+if(d.video){const sec=shb.querySelector("[data-watch]");sec.innerHTML=watchHTML(BY[d.video],+d.i);wirePlayers(sec);sec.querySelector(`[data-i="${d.i}"]`).focus();return}
+if(d.check){check(d.check);return}
+if(d.retry){const id=d.retry;shb.querySelector(`[data-quiz="${id}"]`).innerHTML=quizHTML(BY[id]);return}
+if(d.ex){exAct(d.ex);return}
+});
+document.addEventListener("change",e=>{
+const t=e.target;
+if(t.dataset.task){
+const l=BY[t.dataset.task];S.t[l.id][+t.dataset.j]=t.checked;
+const n=tDone(l),a=document.getElementById("lpt"),b=document.getElementById("lpb");
+if(a)a.textContent=`${n} of ${l.k.length} tasks done`;if(b)b.style.setProperty("--p",n/l.k.length*100+"%");
+update();
+}else if(t.type==="radio"){const fb=t.closest("section").querySelector(".qfb");if(fb&&fb.textContent==="Choose an answer first.")fb.textContent=""}
+});
+scrim.addEventListener("click",closeSheet);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+
+setMode(chosen||sysMode(),false);
+render();
+}
 </script>
 </body>
 </html>

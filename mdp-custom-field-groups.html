@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Create Custom Field Groups — Meridian Tutorial</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+:root{--bg:#000;--s1:#0F0F18;--s2:#1A1A28;--p:#8B5CF6;--pg:rgba(139,92,246,.12);--pb:#A78BFA;--g:#34D399;--gg:rgba(52,211,153,.12);--o:#FB923C;--og:rgba(251,146,60,.12);--m:#6B2FA0;--mg:rgba(107,47,160,.15);--ml:#A78BFA;--t:#E4E4F0;--d:#8888A0;--b:#2A2A3C}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.player{max-width:100%;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column;position:relative}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:rgba(0,0,0,.6);position:absolute;top:0;left:0;right:0;z-index:5;border-bottom:1px solid rgba(255,255,255,.05)}
+.topbar .vlbl{font-size:9px;font-weight:700;background:var(--m);color:#FFF;padding:3px 9px;border-radius:3px;letter-spacing:.5px}
+.topbar .vt{font-size:11px;color:#CCC;font-weight:500}
+.topbar .vd{font-size:10px;color:var(--d);font-family:'JetBrains Mono',monospace}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 24px 70px;overflow-y:auto;background:radial-gradient(ellipse at center,#0A0A12 0%,#000 100%)}
+.slide{display:none;width:100%;max-width:680px;animation:fu .35s ease}.slide.active{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.title{font-size:22px;font-weight:700;margin-bottom:12px;line-height:1.25;color:#FFF}
+.title span{color:var(--ml)}
+.lede{font-size:13px;color:#BBB;line-height:1.7;margin-bottom:14px}
+.bullets{list-style:none;padding:0;margin:14px 0}
+.bullets li{font-size:12px;color:#CCC;line-height:1.7;padding:5px 0 5px 22px;position:relative}
+.bullets li::before{content:'';position:absolute;left:6px;top:13px;width:7px;height:7px;background:var(--ml);border-radius:2px}
+.diagram{background:linear-gradient(135deg,#0F0F18,#16162A);border:1px solid rgba(167,139,250,.2);border-radius:9px;padding:20px;margin:14px 0}
+.fieldrow{display:flex;align-items:center;gap:10px;padding:8px 11px;background:var(--s2);border:1px solid var(--b);border-radius:6px;margin-bottom:6px;font-family:'JetBrains Mono',monospace;font-size:11px}
+.fname{color:var(--ml);min-width:140px}
+.ftype{color:#999;font-size:10px;flex:1}
+.freq{font-size:9px;padding:2px 7px;border-radius:3px;background:var(--mg);color:var(--ml)}
+.callout{background:var(--mg);border-left:3px solid var(--m);border-radius:0 6px 6px 0;padding:11px 14px;margin:14px 0}
+.callout h4{font-size:12px;font-weight:600;color:var(--ml);margin-bottom:3px}
+.callout p{font-size:11px;color:#BBB;line-height:1.6}
+.chrome{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.9) 30%);padding:18px 16px 10px;z-index:5}
+.tracker{height:3px;background:rgba(255,255,255,.15);border-radius:2px;margin-bottom:9px;cursor:pointer;position:relative}
+.tfill{height:100%;background:var(--ml);border-radius:2px;width:0%;transition:width .3s}
+.controls{display:flex;align-items:center;gap:10px;color:#CCC}
+.cbtn{background:none;border:none;color:#FFF;cursor:pointer;font-size:14px;padding:4px 6px;font-family:inherit}.cbtn:hover{color:var(--ml)}
+.cplay{font-size:18px}
+.ctime{font-size:10px;color:#AAA;font-family:'JetBrains Mono',monospace}
+.cspacer{flex:1}
+.cnav{font-size:10px;color:#AAA;font-family:'JetBrains Mono',monospace}
+@media(max-width:640px){.title{font-size:18px}.stage{padding:50px 14px 70px}.fname{min-width:auto}}
+</style></head><body>
+<div class="player">
+<div class="topbar"><span class="vlbl">MERIDIAN</span><span class="vt">Create Custom Field Groups</span><span class="vd">6:48</span></div>
+
+<div class="stage">
+<div class="slide active" data-s="0">
+<div class="title">When standard <span>field groups aren't enough</span></div>
+<div class="lede">MDP ships with dozens of standard field groups covering common patterns — demographics, contact details, loyalty, commerce. But every implementation has data that's specific to the business. That's what custom field groups are for.</div>
+<div class="diagram">
+<div class="fieldrow"><span class="fname">brandAffiliation</span><span class="ftype">String enum: Home / Trade / Outlet</span><span class="freq">CUSTOM</span></div>
+<div class="fieldrow"><span class="fname">tradeAccountId</span><span class="ftype">String — links to parent trade account</span><span class="freq">CUSTOM</span></div>
+<div class="fieldrow"><span class="fname">customerTier</span><span class="ftype">String enum: Designer / Architect / Hospitality</span><span class="freq">CUSTOM</span></div>
+<div class="fieldrow"><span class="fname">portfolioSize</span><span class="ftype">Integer — number of active projects</span><span class="freq">CUSTOM</span></div>
+</div>
+<div class="callout"><h4>For Cordova</h4><p>The example fields above are real custom additions you'll create for this engagement. None of these are in the standard library — they're specific to Cordova's three-brand portfolio and trade-account model.</p></div>
+</div>
+
+<div class="slide" data-s="1">
+<div class="title">Build it <span>in the field-group editor</span></div>
+<div class="lede">Custom field groups live under <em>Data Management → Schemas → Field Groups → Create field group</em>. The editor is a tree — add fields, set types, group them logically, save the whole thing as a reusable unit.</div>
+<ul class="bullets">
+<li><strong>Use namespace prefixes</strong> like <code>_cordova</code> or <code>_helix</code> on custom fields to distinguish them from standard fields and prevent collisions.</li>
+<li><strong>Group logically, not by use case</strong> — "Trade Account Details" all in one custom group is reusable across multiple schemas. Splitting them up later is painful.</li>
+<li><strong>Field types matter</strong> — String, Integer, Boolean, Date are common. Enums constrain values. Object types let you nest structured data.</li>
+<li><strong>Document the why</strong> — every custom field group should have a description explaining what it's for. Future engineers will thank you.</li>
+</ul>
+</div>
+
+<div class="slide" data-s="2">
+<div class="title">Attach <span>and reuse</span></div>
+<div class="lede">A field group only does work when it's attached to a schema. Once attached, every record that uses that schema gains the fields. Multiple schemas can share the same custom field group.</div>
+<div class="diagram" style="text-align:center">
+<div style="display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap">
+<div style="background:var(--s2);border:1px solid var(--ml);border-radius:7px;padding:10px 14px;font-size:11px;color:var(--ml)">Custom: Brand Affiliation</div>
+<div style="color:#666;font-size:14px">→</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="background:var(--s2);border:1px solid var(--b);border-radius:6px;padding:7px 11px;font-size:10px;color:#CCC">Consumer Profile schema</div>
+<div style="background:var(--s2);border:1px solid var(--b);border-radius:6px;padding:7px 11px;font-size:10px;color:#CCC">Web Events schema</div>
+<div style="background:var(--s2);border:1px solid var(--b);border-radius:6px;padding:7px 11px;font-size:10px;color:#CCC">Offline Purchases schema</div>
+</div>
+</div>
+</div>
+<div class="callout"><h4>The reuse pattern</h4><p>One Brand Affiliation custom field group attached to three schemas means every profile, every web event, and every purchase carries the brand context. That's what makes multi-brand segmentation tractable downstream.</p></div>
+</div>
+
+</div>
+
+<audio id="mainAudio" src="https://prompt-builder-worker.adam-d1a.workers.dev/media/tts/meridian-custom-field-groups.mp3" preload="auto" crossorigin="anonymous"></audio>
+
+<div class="chrome">
+<div class="tracker" id="track" onclick="sk(event)"><div class="tfill" id="tf"></div></div>
+<div class="controls">
+<button class="cbtn" onclick="prev()">◀</button>
+<button class="cbtn cplay" id="pB" onclick="tp()">▶</button>
+<button class="cbtn" onclick="next()">▶</button>
+<span class="ctime" id="ct">0:00</span>
+<div class="cspacer"></div>
+<span class="cnav" id="sC">1 / 3</span>
+</div>
+</div>
+</div>
+
+<script>
+let c=0,au=document.getElementById("mainAudio"),T=document.querySelectorAll(".slide").length;
+function ui(){document.querySelectorAll(".slide").forEach((s,i)=>s.classList.toggle("active",i===c));document.getElementById("sC").textContent=(c+1)+" / "+T;document.getElementById("tf").style.width=(T>1?(c/(T-1)*100):0)+"%"}
+function go(n){if(n<0||n>=T)return;c=n;ui()}
+function next(){go(c+1)}
+function prev(){go(c-1)}
+function tp(){if(!au)return;if(au.paused){au.play().then(()=>{document.getElementById("pB").innerHTML="❚❚"}).catch(e=>console.log(e))}else{au.pause();document.getElementById("pB").innerHTML="▶"}}
+function sk(e){const r=e.currentTarget.getBoundingClientRect();go(Math.round((e.clientX-r.left)/r.width*(T-1)))}
+if(au){au.addEventListener("timeupdate",()=>{const d=au.duration||1;document.getElementById("ct").textContent=fm(Math.floor(au.currentTime))});au.addEventListener("ended",()=>{document.getElementById("pB").innerHTML="▶"})}
+function fm(s){return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60)}
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev();else if(e.key===" "){e.preventDefault();tp()}});
+ui();
+</script></body></html>

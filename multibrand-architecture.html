@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Multi-Brand Schema Architecture</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+:root{--bg:#0E0E14;--s1:#161622;--s2:#1E1E2E;--p:#8B5CF6;--pg:rgba(139,92,246,.12);--pb:#A78BFA;--g:#34D399;--gg:rgba(52,211,153,.12);--o:#FB923C;--og:rgba(251,146,60,.12);--t:#E4E4F0;--d:#8888A0;--b:#2A2A3C}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;display:flex;flex-direction:column}
+.player{max-width:900px;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--b)}
+.topbar .badge{font-size:9px;font-weight:600;background:var(--pg);color:var(--pb);padding:2px 8px;border-radius:10px}
+.topbar .title{font-size:11px;color:var(--d)}
+.slide-area{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 24px;overflow:hidden}
+.slide{display:none;width:100%;max-width:760px;animation:fu .3s ease}.slide.active{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.sh{font-size:24px;font-weight:700;margin-bottom:18px;line-height:1.3}.sh span{color:var(--pb)}
+.sp{font-size:13px;color:var(--d);line-height:1.8;margin-bottom:14px}
+.card{background:var(--s1);border:1px solid var(--b);border-radius:9px;padding:16px 18px;margin-bottom:9px}
+.card h4{font-size:13px;font-weight:600;margin-bottom:5px}.card p{font-size:11px;color:var(--d);line-height:1.7}
+.card.hi{border-color:var(--p);background:var(--pg)}.card.hi h4{color:var(--pb)}
+.card.warn{border-color:var(--o);background:var(--og)}.card.warn h4{color:var(--o)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.gc{background:var(--s1);border:1px solid var(--b);border-radius:9px;padding:14px}
+.gc h4{font-size:12px;font-weight:600;margin-bottom:6px;color:var(--pb)}
+.gc ul{list-style:none}.gc li{font-size:11px;color:var(--d);padding:3px 0 3px 14px;position:relative}.gc li::before{content:'→';position:absolute;left:0;color:var(--d)}
+.flow{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;margin:16px 0}
+.fb{padding:8px 14px;border-radius:7px;font-size:11px;font-weight:600;border:1px solid var(--b);background:var(--s1)}
+.fb.p{border-color:var(--p);color:var(--pb);background:var(--pg)}.fb.g{border-color:var(--g);color:var(--g);background:var(--gg)}
+.fa{color:var(--d);font-size:14px}
+.mr{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.mf,.mt{border-radius:5px;padding:7px 10px;font-size:10px;font-weight:600;min-width:120px;text-align:center}
+.mf{background:var(--og);border:1px solid rgba(251,146,60,.3);color:var(--o)}
+.mt{background:var(--pg);border:1px solid rgba(139,92,246,.3);color:var(--pb)}
+.ma{color:var(--d);font-size:14px}
+.controls{padding:12px 20px;border-top:1px solid var(--b);background:var(--s1)}
+.pr{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.pt{font-size:10px;color:var(--d);font-family:'JetBrains Mono',monospace;min-width:32px}
+.pk{flex:1;height:3px;background:var(--b);border-radius:2px;cursor:pointer}.pf{height:100%;background:var(--p);border-radius:2px;transition:width .3s}
+.br{display:flex;align-items:center;justify-content:center;gap:8px;position:relative}
+.cb{background:0;border:1px solid var(--b);color:var(--t);border-radius:6px;padding:6px 12px;font-size:11px;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit}.cb:hover{border-color:var(--p);color:var(--pb)}
+.cb.play{background:var(--p);border-color:var(--p);color:#fff;padding:8px 20px;font-size:12px;border-radius:8px}.cb.play:hover{background:#7C4FE0}
+.sc{font-size:10px;color:var(--d);font-family:'JetBrains Mono',monospace;position:absolute;right:0}
+.cht{font-size:10px;color:var(--d);cursor:pointer;background:none;border:none;font-family:inherit;position:absolute;left:0}.cht:hover{color:var(--pb)}
+.cp{display:none;background:var(--s1);border-top:1px solid var(--b);padding:10px 20px;max-height:160px;overflow-y:auto}.cp.open{display:block}
+.ci{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:5px;cursor:pointer;font-size:11px;transition:.15s}.ci:hover{background:var(--s2)}.ci.active{background:var(--pg);color:var(--pb)}
+.cn{width:20px;height:20px;border-radius:50%;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;flex-shrink:0}.ci.active .cn{background:var(--p);color:#fff}
+@media(max-width:640px){.sh{font-size:20px}.slide-area{padding:18px 12px}.grid2{grid-template-columns:1fr}}
+</style></head><body>
+<div class="player">
+<div class="topbar"><span class="badge">CUSTOM — Your Engagement</span><span class="title">Lesson 1 • XDM Schema Design</span></div>
+<div class="slide-area">
+<div class="slide active" data-s="0">
+<div class="sh">Multi-Brand <span>Schema Architecture</span></div>
+<div class="sp">Meridian tutorials show how to build a single schema. For your B2B + B2C hybrid with 50K profiles across multiple brands, you need an architecture strategy that scales.</div>
+<div class="card hi"><h4>The #1 Mistake</h4><p>Creating separate schemas per brand — a Cordova Home schema, a Cordova Trade schema, a Cordova Outlet schema — leading to 15+ schemas doing the same thing. This creates a maintenance nightmare and makes cross-brand analytics impossible.</p></div>
+<div class="card"><h4>The Right Approach</h4><p>One set of schemas with a brand identifier field in a custom field group. Filter by brand in segments and journeys. Clean data model, unified identity graph, simple activation.</p></div>
+</div>
+<div class="slide" data-s="1">
+<div class="sh">Minimum Schemas for <span>Your Sandbox</span></div>
+<div class="grid2">
+<div class="gc"><h4>Schema 1: Consumer Profile</h4><ul><li>Class: Meridian Individual Profile</li><li>Demographics, Contact, Loyalty</li><li>Custom: Brand Affiliation</li><li>Custom: Trade Account Status</li><li>Primary ID: Email</li></ul></div>
+<div class="gc"><h4>Schema 2: Web Events</h4><ul><li>Class: Meridian ExperienceEvent</li><li>Meridian Web SDK field group</li><li>Consumer Experience Event</li><li>Identity Map for ECID</li><li>Page views, cart, purchases</li></ul></div>
+<div class="gc"><h4>Schema 3: Offline Purchases</h4><ul><li>Class: Meridian ExperienceEvent</li><li>Commerce Details</li><li>In-store + trade portal orders</li><li>Primary ID: Loyalty/CRM ID</li></ul></div>
+<div class="gc"><h4>Schema 4: Product Catalog</h4><ul><li>Class: Custom class</li><li>Product metadata + attributes</li><li>Primary ID: Product SKU</li><li>Relationship to event schemas</li></ul></div>
+</div>
+</div>
+<div class="slide" data-s="2">
+<div class="sh">Identity Fields <span>Across Schemas</span></div>
+<div class="sp">The key: email, loyalty ID, and CRM ID all participate in the identity graph, stitching web behavior, offline purchases, and profile attributes into a single unified view — across all brands.</div>
+<div class="mr"><div class="mf">Profile Schema</div><div class="ma">→</div><div class="mt">Email (Primary) + Loyalty ID + CRM ID</div></div>
+<div class="mr"><div class="mf">Web Events</div><div class="ma">→</div><div class="mt">Identity Map (ECID + authenticated ID)</div></div>
+<div class="mr"><div class="mf">Offline Events</div><div class="ma">→</div><div class="mt">Loyalty ID (Primary) + CRM ID</div></div>
+<div class="mr"><div class="mf">Product Catalog</div><div class="ma">→</div><div class="mt">Product SKU (Primary) — Relationship link</div></div>
+<div class="card hi"><h4>The Result</h4><p>A single unified customer view connecting who they are, what they did online, what they bought offline, and which products they interacted with — filterable by brand.</p></div>
+</div>
+<div class="slide" data-s="3">
+<div class="sh"><span>Plan First,</span> Build Second</div>
+<div class="sp">Take 30 minutes to map your entire data model on paper before touching the UI. This saves hours of rework once schemas are locked for evolution.</div>
+<div class="card"><h4>Your Planning Checklist</h4><p>✓ List every schema with its class and key field groups<br>✓ Map identity fields and connections between schemas<br>✓ Identify where you need schema relationships (product lookups)<br>✓ Decide which fields need custom field groups vs. standard<br>✓ Document the brand affiliation strategy<br>✓ Review with the team before enabling for Profile</p></div>
+<div class="card warn"><h4>Remember</h4><p>Once a schema is enabled for Profile and receiving data, it's additive only. You can add fields but never remove them or change types. The upfront design work is the most important hour you'll spend.</p></div>
+</div>
+
+</div>
+<audio id="mainAudio" src="https://prompt-builder-worker.adam-d1a.workers.dev/media/tts/custom-multibrand-architecture.mp3" preload="auto" crossorigin="anonymous"></audio>
+<div class="controls">
+<div class="pr"><span class="pt" id="ct">0:00</span><div class="pk" onclick="sk(event)"><div class="pf" id="pf" style="width:0%"></div></div><span class="pt" id="tt">0:00</span></div>
+<div class="br"><button class="cht" onclick="document.getElementById('chP').classList.toggle('open')">☰</button><button class="cb" onclick="rw()">↺ 15s</button><button class="cb" onclick="prev()">◀</button><button class="cb play" id="pB" onclick="tp()">▶ Play</button><button class="cb" onclick="next()">▶</button><span class="sc" id="sC">1/4</span></div>
+</div>
+<div class="cp" id="chP"><div class="ch-item  active" onclick="go(0)"><div class="ch-num">1</div>Why Architecture Matters</div>
+<div class="ch-item" onclick="go(1)"><div class="ch-num">2</div>Your Minimum Schema Set</div>
+<div class="ch-item" onclick="go(2)"><div class="ch-num">3</div>Identity Field Strategy</div>
+<div class="ch-item" onclick="go(3)"><div class="ch-num">4</div>Plan Before You Build</div>
+</div>
+</div>
+<script>
+let c=0,au=document.getElementById("mainAudio"),T=document.querySelectorAll(".S").length||document.querySelectorAll(".slide").length;
+if(!T){var ss=document.querySelectorAll("[data-s]");T=ss.length}
+function ui(){document.querySelectorAll(".S,.slide").forEach((s,i)=>s.classList.toggle("active",i===c));var sc=document.getElementById("sC")||document.getElementById("sc");if(sc)sc.textContent=(c+1)+"/"+T;var pf=document.getElementById("pf");if(pf)pf.style.width=(T>1?(c/(T-1)*100):0)+"%";document.querySelectorAll(".ci,.ch-item").forEach((x,i)=>{x.classList.remove("active","ac");if(i===c)x.classList.add("active","ac")})}
+function go(n){if(n<0||n>=T)return;c=n;ui()}
+function next(){go(c+1)}function prev(){go(c-1)}
+function rw(){if(au&&au.currentTime>15)au.currentTime-=15;else prev()}
+function tp(){if(!au)return;if(au.paused){au.play().then(()=>{var b=document.getElementById("pB");if(b)b.innerHTML="&#9646;&#9646; Pause"}).catch(e=>console.log(e))}else{au.pause();var b=document.getElementById("pB");if(b)b.innerHTML="&#9654; Play"}}
+function sk(e){var r=e.currentTarget.getBoundingClientRect();go(Math.round((e.clientX-r.left)/r.width*(T-1)))}
+if(au){au.addEventListener("timeupdate",function(){var d=au.duration||1;var ct=document.getElementById("ct");var tt=document.getElementById("tt");if(ct)ct.textContent=fm(Math.floor(au.currentTime));if(tt)tt.textContent=fm(Math.floor(d))});au.addEventListener("ended",function(){var b=document.getElementById("pB");if(b)b.innerHTML="&#9654; Play"})}
+function fm(s){return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60)}
+document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev();else if(e.key===" "){e.preventDefault();tp()}});
+ui();
+</script></body></html>

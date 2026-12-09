@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Mapping Sendwave Flows to Meridian Journey Types</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+:root{--bg:#0E0E14;--s1:#161622;--s2:#1E1E2E;--p:#8B5CF6;--pg:rgba(139,92,246,.12);--pb:#A78BFA;--g:#34D399;--gg:rgba(52,211,153,.12);--o:#FB923C;--og:rgba(251,146,60,.12);--t:#E4E4F0;--d:#8888A0;--b:#2A2A3C}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;display:flex;flex-direction:column}
+.player{max-width:900px;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--b)}
+.topbar .badge{font-size:9px;font-weight:600;background:var(--pg);color:var(--pb);padding:2px 8px;border-radius:10px}
+.topbar .title{font-size:11px;color:var(--d)}
+.slide-area{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 24px;overflow:hidden}
+.slide{display:none;width:100%;max-width:760px;animation:fu .3s ease}.slide.active{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.sh{font-size:24px;font-weight:700;margin-bottom:18px;line-height:1.3}.sh span{color:var(--pb)}
+.sp{font-size:13px;color:var(--d);line-height:1.8;margin-bottom:14px}
+.card{background:var(--s1);border:1px solid var(--b);border-radius:9px;padding:16px 18px;margin-bottom:9px}
+.card h4{font-size:13px;font-weight:600;margin-bottom:5px}.card p{font-size:11px;color:var(--d);line-height:1.7}
+.card.hi{border-color:var(--p);background:var(--pg)}.card.hi h4{color:var(--pb)}
+.card.warn{border-color:var(--o);background:var(--og)}.card.warn h4{color:var(--o)}
+.maprow{display:grid;grid-template-columns:1fr 30px 1fr;gap:6px;align-items:center;margin-bottom:6px}
+.mc{background:var(--s1);border:1px solid var(--b);border-radius:7px;padding:9px 12px;font-size:11px;font-weight:600}
+.mc.from{border-color:var(--o);color:var(--o);background:var(--og)}
+.mc.to{border-color:var(--p);color:var(--pb);background:var(--pg)}
+.mc small{display:block;font-size:9px;font-weight:400;color:var(--d);margin-top:2px}
+.mc.from small{color:rgba(251,146,60,.7)}
+.mc.to small{color:rgba(167,139,250,.7)}
+.marrow{color:var(--d);font-size:14px;text-align:center}
+.legend{display:flex;justify-content:center;gap:14px;margin:14px 0;flex-wrap:wrap}
+.lgi{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--d)}
+.lgd{width:10px;height:10px;border-radius:3px}.lgd.from{background:var(--og);border:1px solid var(--o)}.lgd.to{background:var(--pg);border:1px solid var(--p)}
+.controls{padding:12px 20px;border-top:1px solid var(--b);background:var(--s1)}
+.pr{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.pt{font-size:10px;color:var(--d);font-family:'JetBrains Mono',monospace;min-width:32px}
+.pk{flex:1;height:3px;background:var(--b);border-radius:2px;cursor:pointer}.pf{height:100%;background:var(--p);border-radius:2px;transition:width .3s}
+.br{display:flex;align-items:center;justify-content:center;gap:8px;position:relative}
+.cb{background:0;border:1px solid var(--b);color:var(--t);border-radius:6px;padding:6px 12px;font-size:11px;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit}.cb:hover{border-color:var(--p);color:var(--pb)}
+.cb.play{background:var(--p);border-color:var(--p);color:#fff;padding:8px 20px;font-size:12px;border-radius:8px}.cb.play:hover{background:#7C4FE0}
+.sc{font-size:10px;color:var(--d);font-family:'JetBrains Mono',monospace;position:absolute;right:0}
+.cht{font-size:10px;color:var(--d);cursor:pointer;background:none;border:none;font-family:inherit;position:absolute;left:0}.cht:hover{color:var(--pb)}
+.cp{display:none;background:var(--s1);border-top:1px solid var(--b);padding:10px 20px;max-height:160px;overflow-y:auto}.cp.open{display:block}
+.ci{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:5px;cursor:pointer;font-size:11px;transition:.15s}.ci:hover{background:var(--s2)}.ci.active{background:var(--pg);color:var(--pb)}
+.cn{width:20px;height:20px;border-radius:50%;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;flex-shrink:0}.ci.active .cn{background:var(--p);color:#fff}
+@media(max-width:640px){.sh{font-size:20px}.slide-area{padding:18px 12px}.maprow{grid-template-columns:1fr}.marrow{transform:rotate(90deg)}}
+</style></head><body>
+<div class="player">
+<div class="topbar"><span class="badge">CUSTOM</span><span class="title">Lesson MJ-1 • Flow Mapping</span></div>
+<div class="slide-area">
+<div class="slide active" data-s="0">
+<div class="sh">Mapping Sendwave Flows <span>to Journey Types</span></div>
+<div class="sp">Meridian Journey has four entry types. Each Sendwave flow type maps to exactly one of them. Get the mapping right and the journey behaves like the flow it replaced. Get it wrong and journeys fire too often, not often enough, or at the wrong time.</div>
+<div class="legend">
+<div class="lgi"><div class="lgd from"></div>Sendwave (today)</div>
+<div class="lgi"><div class="lgd to"></div>Meridian Journey (target)</div>
+</div>
+</div>
+<div class="slide" data-s="1">
+<div class="sh">Behavioral <span>Triggers</span></div>
+<div class="sp">Real-time response to something the customer just did. One person, one trigger, one journey.</div>
+<div class="maprow"><div class="mc from">Welcome Series<small>Fires on profile creation</small></div><div class="marrow">→</div><div class="mc to">Unitary Event Journey<small>Trigger: profile.created</small></div></div>
+<div class="maprow"><div class="mc from">Abandoned Cart<small>Fires on cart abandon</small></div><div class="marrow">→</div><div class="mc to">Unitary Event Journey<small>Trigger: cart.abandon</small></div></div>
+<div class="maprow"><div class="mc from">Browse Abandon<small>Fires on session end without purchase</small></div><div class="marrow">→</div><div class="mc to">Unitary Event Journey<small>Trigger: session.ended</small></div></div>
+<div class="maprow"><div class="mc from">Post-Purchase<small>Fires on order confirmation</small></div><div class="marrow">→</div><div class="mc to">Unitary Event Journey<small>Trigger: order.confirmed</small></div></div>
+<div class="card hi"><h4>Pattern: behavior → unitary</h4><p>Anything triggered by an individual customer's action becomes a Unitary Event Journey in Meridian Journey. One person at a time, fires in real time, follows them down the canvas.</p></div>
+</div>
+<div class="slide" data-s="2">
+<div class="sh">Scheduled <span>Campaigns</span></div>
+<div class="sp">Batch sends to a defined audience on a clock. Entire segment enters together.</div>
+<div class="maprow"><div class="mc from">Promotional Campaign<small>Weekly newsletter</small></div><div class="marrow">→</div><div class="mc to">Read Audience Journey<small>Scheduled on a recurrence</small></div></div>
+<div class="maprow"><div class="mc from">Flash Sale Blast<small>One-time promo to a list</small></div><div class="marrow">→</div><div class="mc to">Read Audience Journey<small>One-shot scheduled send</small></div></div>
+<div class="maprow"><div class="mc from">Seasonal Campaign<small>Holiday / event blast</small></div><div class="marrow">→</div><div class="mc to">Read Audience Journey<small>Date-anchored read</small></div></div>
+<div class="card hi"><h4>Pattern: schedule → read audience</h4><p>Anything that reads a segment on a schedule and ships to everyone at once becomes a Read Audience Journey. Same behavior as Sendwave campaigns, native to Meridian Journey.</p></div>
+</div>
+<div class="slide" data-s="3">
+<div class="sh">Segment-Change <span>Triggers</span></div>
+<div class="sp">Profile crosses a segment boundary in real time — and that change itself is the trigger.</div>
+<div class="maprow"><div class="mc from">Win-Back<small>Triggered when "lapsed 90 days" reached</small></div><div class="marrow">→</div><div class="mc to">Audience Qualification Journey<small>Fires on segment entry: lapsed90</small></div></div>
+<div class="maprow"><div class="mc from">VIP Tier Change<small>Triggered when loyalty tier upgrades</small></div><div class="marrow">→</div><div class="mc to">Audience Qualification Journey<small>Fires on segment entry: vip_platinum</small></div></div>
+<div class="maprow"><div class="mc from">Reactivation<small>Triggered when re-engagement window</small></div><div class="marrow">→</div><div class="mc to">Audience Qualification Journey<small>Fires on segment entry: reactivated</small></div></div>
+<div class="card hi"><h4>Pattern: state change → qualification</h4><p>If the moment that matters is "they just became X," it's a Qualification Journey. Fires the instant a profile enters or exits the segment — no polling, no batch lag.</p></div>
+</div>
+<div class="slide" data-s="4">
+<div class="sh">External <span>Triggers</span></div>
+<div class="sp">Something outside the marketing system fires the journey. CRM event, in-store purchase posted, support ticket resolved.</div>
+<div class="maprow"><div class="mc from">Webhook-Triggered Flow<small>External system posts an event</small></div><div class="marrow">→</div><div class="mc to">API-Triggered Journey<small>External call kicks off journey</small></div></div>
+<div class="card"><h4>Use sparingly</h4><p>API-triggered journeys are powerful but expensive to maintain — they couple a marketing journey to an external system contract. Use them only when no segment or event signal exists in MDP.</p></div>
+<div class="card warn"><h4>Map every flow before you build anything</h4><p>Wrong entry type = journey behaves nothing like the Sendwave flow it replaced. Document the mapping for every Sendwave flow before you start rebuilding. The audit-classify-map step is what makes Phase 4 (Rebuild) go fast.</p></div>
+</div>
+
+</div>
+<audio id="mainAudio" src="https://prompt-builder-worker.adam-d1a.workers.dev/media/tts/custom-flow-mapping.mp3" preload="auto" crossorigin="anonymous"></audio>
+<div class="controls">
+<div class="pr"><span class="pt" id="ct">0:00</span><div class="pk" onclick="sk(event)"><div class="pf" id="pf" style="width:0%"></div></div><span class="pt" id="tt">0:00</span></div>
+<div class="br"><button class="cht" onclick="document.getElementById('chP').classList.toggle('open')">☰</button><button class="cb" onclick="rw()">↺ 15s</button><button class="cb" onclick="prev()">◀</button><button class="cb play" id="pB" onclick="tp()">▶ Play</button><button class="cb" onclick="next()">▶</button><span class="sc" id="sC">1/5</span></div>
+</div>
+<div class="cp" id="chP"><div class="ch-item active" onclick="go(0)"><div class="ch-num">1</div>The Mapping Rule</div>
+<div class="ch-item" onclick="go(1)"><div class="ch-num">2</div>Behavioral Triggers</div>
+<div class="ch-item" onclick="go(2)"><div class="ch-num">3</div>Scheduled Campaigns</div>
+<div class="ch-item" onclick="go(3)"><div class="ch-num">4</div>Segment-Change Triggers</div>
+<div class="ch-item" onclick="go(4)"><div class="ch-num">5</div>External Triggers</div>
+</div>
+</div>
+<script>
+let c=0,au=document.getElementById("mainAudio"),T=document.querySelectorAll(".S").length||document.querySelectorAll(".slide").length;
+if(!T){var ss=document.querySelectorAll("[data-s]");T=ss.length}
+function ui(){document.querySelectorAll(".S,.slide").forEach((s,i)=>s.classList.toggle("active",i===c));var sc=document.getElementById("sC")||document.getElementById("sc");if(sc)sc.textContent=(c+1)+"/"+T;var pf=document.getElementById("pf");if(pf)pf.style.width=(T>1?(c/(T-1)*100):0)+"%";document.querySelectorAll(".ci,.ch-item").forEach((x,i)=>{x.classList.remove("active","ac");if(i===c)x.classList.add("active","ac")})}
+function go(n){if(n<0||n>=T)return;c=n;ui()}
+function next(){go(c+1)}function prev(){go(c-1)}
+function rw(){if(au&&au.currentTime>15)au.currentTime-=15;else prev()}
+function tp(){if(!au)return;if(au.paused){au.play().then(()=>{var b=document.getElementById("pB");if(b)b.innerHTML="&#9646;&#9646; Pause"}).catch(e=>console.log(e))}else{au.pause();var b=document.getElementById("pB");if(b)b.innerHTML="&#9654; Play"}}
+function sk(e){var r=e.currentTarget.getBoundingClientRect();go(Math.round((e.clientX-r.left)/r.width*(T-1)))}
+if(au){au.addEventListener("timeupdate",function(){var d=au.duration||1;var ct=document.getElementById("ct");var tt=document.getElementById("tt");if(ct)ct.textContent=fm(Math.floor(au.currentTime));if(tt)tt.textContent=fm(Math.floor(d))});au.addEventListener("ended",function(){var b=document.getElementById("pB");if(b)b.innerHTML="&#9654; Play"})}
+function fm(s){return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60)}
+document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev();else if(e.key===" "){e.preventDefault();tp()}});
+ui();
+</script></body></html>

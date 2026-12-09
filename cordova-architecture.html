@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cordova Architecture Decision Framework</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+:root{--bg:#0E0E14;--s1:#161622;--s2:#1E1E2E;--p:#8B5CF6;--pg:rgba(139,92,246,.12);--pb:#A78BFA;--g:#34D399;--gg:rgba(52,211,153,.12);--o:#FB923C;--og:rgba(251,146,60,.12);--t:#E4E4F0;--d:#8888A0;--b:#2A2A3C}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;display:flex;flex-direction:column}
+.player{max-width:900px;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--b)}
+.topbar .badge{font-size:9px;font-weight:600;background:var(--pg);color:var(--pb);padding:2px 8px;border-radius:10px}
+.topbar .title{font-size:11px;color:var(--d)}
+.slide-area{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 24px;overflow:hidden}
+.slide{display:none;width:100%;max-width:760px;animation:fu .3s ease}.slide.active{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.sh{font-size:24px;font-weight:700;margin-bottom:18px;line-height:1.3}.sh span{color:var(--pb)}
+.sp{font-size:13px;color:var(--d);line-height:1.8;margin-bottom:14px}
+.card{background:var(--s1);border:1px solid var(--b);border-radius:9px;padding:16px 18px;margin-bottom:9px}
+.card h4{font-size:13px;font-weight:600;margin-bottom:5px}.card p{font-size:11px;color:var(--d);line-height:1.7}
+.card.hi{border-color:var(--p);background:var(--pg)}.card.hi h4{color:var(--pb)}
+.card.warn{border-color:var(--o);background:var(--og)}.card.warn h4{color:var(--o)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.gc{background:var(--s1);border:1px solid var(--b);border-radius:9px;padding:14px}
+.gc h4{font-size:12px;font-weight:600;margin-bottom:6px;color:var(--pb)}
+.gc ul{list-style:none}.gc li{font-size:11px;color:var(--d);padding:3px 0 3px 14px;position:relative}.gc li::before{content:'→';position:absolute;left:0;color:var(--d)}
+.flow{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;margin:16px 0}
+.fb{padding:8px 14px;border-radius:7px;font-size:11px;font-weight:600;border:1px solid var(--b);background:var(--s1)}
+.fb.p{border-color:var(--p);color:var(--pb);background:var(--pg)}.fb.g{border-color:var(--g);color:var(--g);background:var(--gg)}
+.fa{color:var(--d);font-size:14px}
+.mr{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.mf,.mt{border-radius:5px;padding:7px 10px;font-size:10px;font-weight:600;min-width:120px;text-align:center}
+.mf{background:var(--og);border:1px solid rgba(251,146,60,.3);color:var(--o)}
+.mt{background:var(--pg);border:1px solid rgba(139,92,246,.3);color:var(--pb)}
+.ma{color:var(--d);font-size:14px}
+.controls{padding:12px 20px;border-top:1px solid var(--b);background:var(--s1)}
+.pr{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.pt{font-size:10px;color:var(--d);font-family:'JetBrains Mono',monospace;min-width:32px}
+.pk{flex:1;height:3px;background:var(--b);border-radius:2px;cursor:pointer}.pf{height:100%;background:var(--p);border-radius:2px;transition:width .3s}
+.br{display:flex;align-items:center;justify-content:center;gap:8px;position:relative}
+.cb{background:0;border:1px solid var(--b);color:var(--t);border-radius:6px;padding:6px 12px;font-size:11px;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit}.cb:hover{border-color:var(--p);color:var(--pb)}
+.cb.play{background:var(--p);border-color:var(--p);color:#fff;padding:8px 20px;font-size:12px;border-radius:8px}.cb.play:hover{background:#7C4FE0}
+.sc{font-size:10px;color:var(--d);font-family:'JetBrains Mono',monospace;position:absolute;right:0}
+.cht{font-size:10px;color:var(--d);cursor:pointer;background:none;border:none;font-family:inherit;position:absolute;left:0}.cht:hover{color:var(--pb)}
+.cp{display:none;background:var(--s1);border-top:1px solid var(--b);padding:10px 20px;max-height:160px;overflow-y:auto}.cp.open{display:block}
+.ci{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:5px;cursor:pointer;font-size:11px;transition:.15s}.ci:hover{background:var(--s2)}.ci.active{background:var(--pg);color:var(--pb)}
+.cn{width:20px;height:20px;border-radius:50%;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;flex-shrink:0}.ci.active .cn{background:var(--p);color:#fff}
+@media(max-width:640px){.sh{font-size:20px}.slide-area{padding:18px 12px}.grid2{grid-template-columns:1fr}}
+</style></head><body>
+<div class="player">
+<div class="topbar"><span class="badge">ENGAGEMENT-SPECIFIC</span><span class="title">Lesson B2B-3 • Architecture Decision</span></div>
+<div class="slide-area">
+<div class="slide active" data-s="0">
+<div class="sh">Cordova Architecture <span>Decision Framework</span></div>
+<div class="sp">The most important strategic decision in the B2B portion of this engagement. Three options on the table:</div>
+<div class="flow">
+<div class="fb p">Option A: Full B2B Edition</div>
+<div class="fb">Option B: Standard Meridian Journey</div>
+<div class="fb g">Option C: Hybrid</div>
+</div>
+</div>
+<div class="slide" data-s="1">
+<div class="sh">Option A: <span>Full B2B Edition</span></div>
+<div class="grid2">
+<div class="gc"><h4>Upsides</h4><ul><li>Purpose-built B2B capabilities</li><li>AI-assisted member assignment</li><li>Account-level journey progression</li><li>In-CRM buying group visibility</li><li>Role-based content orchestration</li></ul></div>
+<div class="gc"><h4>Downsides</h4><ul><li>Convoy Engine dependency</li><li>Additional licensing cost</li><li>Added architectural complexity</li><li>Longer implementation timeline</li><li>Steeper learning curve for team</li></ul></div>
+</div>
+<div class="card hi"><h4>Best for</h4><p>Enterprise trade accounts with complex, multi-stakeholder buying processes involving 3-5+ decision makers. High account volume where manual orchestration doesn't scale.</p></div>
+</div>
+<div class="slide" data-s="2">
+<div class="sh">Option B: <span>Standard Meridian Journey + Manual Segmentation</span></div>
+<div class="grid2">
+<div class="gc"><h4>Upsides</h4><ul><li>No Convoy Engine dependency</li><li>No additional licensing</li><li>Team already knows standard Meridian Journey</li><li>Simpler architecture</li><li>Faster to implement</li></ul></div>
+<div class="gc"><h4>Downsides</h4><ul><li>No native buying group modeling</li><li>No account-level journey progression</li><li>Manual stakeholder coordination</li><li>More work to maintain at scale</li><li>Limited role-based orchestration</li></ul></div>
+</div>
+<div class="card"><h4>Best for</h4><p>Smaller trade accounts where a single contact typically makes the purchasing decision. Lower account volume where manual segmentation is manageable.</p></div>
+</div>
+<div class="slide" data-s="3">
+<div class="sh">Option C: <span>Hybrid Approach</span></div>
+<div class="card hi"><h4>Often the Most Practical Choice</h4><p>Use Meridian Journey B2B for your highest-value enterprise trade accounts where buying groups are complex and multi-stakeholder. Use standard Meridian Journey for smaller trade accounts where a single contact makes the decision.</p></div>
+<div class="card"><h4>How to Split</h4><p>Define a threshold — accounts above $X annual revenue or with 3+ known contacts get Meridian Journey B2B treatment. Everyone else gets standard Meridian Journey journeys. This maximizes ROI on the Meridian Journey B2B investment while keeping the simpler accounts simple.</p></div>
+</div>
+<div class="slide" data-s="4">
+<div class="sh">Four Evaluation <span>Criteria</span></div>
+<div class="card"><h4>1. Buying Process Complexity</h4><p>How many stakeholders in a typical Cordova trade purchase? If usually 1 person → Meridian Journey B2B is overkill. If 3-5 decision makers → it adds real value.</p></div>
+<div class="card"><h4>2. Trade Account Volume</h4><p>Is buying group management overhead justified by account count? B2B Edition shines at scale with hundreds of accounts.</p></div>
+<div class="card"><h4>3. Sales Team CRM Integration</h4><p>Does sales need in-CRM visibility into buying group status? B2B Edition provides Salesforce/Dynamics 365 integration for this.</p></div>
+<div class="card"><h4>4. Convoy Engine Dependency</h4><p>Does the client already have Convoy Engine?? If not, adding it solely for B2B Edition significantly increases scope.</p></div>
+</div>
+<div class="slide" data-s="5">
+<div class="sh">What to Do <span>in Your Sandbox</span></div>
+<div class="sp">Score each option against the four criteria, then validate with hands-on testing:</div>
+<div class="card hi"><h4>Evaluation Steps</h4><p>1. Model 3-5 representative Cordova accounts with realistic buying groups<br>2. Build a simple account journey through awareness → evaluation → purchase<br>3. Test role-based email orchestration (different content per role)<br>4. Review reporting dashboards for engagement visibility<br>5. Document findings in a recommendation memo scoring all three options</p></div>
+<div class="card"><h4>The Memo Is Your Deliverable</h4><p>Your architecture recommendation memo becomes a key input for the client discussion. Score each option against the four criteria, include what you learned from sandbox testing, and make a clear recommendation with rationale.</p></div>
+</div>
+
+</div>
+<audio id="mainAudio" src="https://prompt-builder-worker.adam-d1a.workers.dev/media/tts/custom-cordova-architecture.mp3" preload="auto" crossorigin="anonymous"></audio>
+<div class="controls">
+<div class="pr"><span class="pt" id="ct">0:00</span><div class="pk" onclick="sk(event)"><div class="pf" id="pf" style="width:0%"></div></div><span class="pt" id="tt">0:00</span></div>
+<div class="br"><button class="cht" onclick="document.getElementById('chP').classList.toggle('open')">☰</button><button class="cb" onclick="rw()">↺ 15s</button><button class="cb" onclick="prev()">◀</button><button class="cb play" id="pB" onclick="tp()">▶ Play</button><button class="cb" onclick="next()">▶</button><span class="sc" id="sC">1/6</span></div>
+</div>
+<div class="cp" id="chP"><div class="ch-item  active" onclick="go(0)"><div class="ch-num">1</div>Three Options</div>
+<div class="ch-item" onclick="go(1)"><div class="ch-num">2</div>Option A: Full B2B Edition</div>
+<div class="ch-item" onclick="go(2)"><div class="ch-num">3</div>Option B: Standard Meridian Journey</div>
+<div class="ch-item" onclick="go(3)"><div class="ch-num">4</div>Option C: Hybrid</div>
+<div class="ch-item" onclick="go(4)"><div class="ch-num">5</div>Decision Criteria</div>
+<div class="ch-item" onclick="go(5)"><div class="ch-num">6</div>Your Sandbox Evaluation</div>
+</div>
+</div>
+<script>
+let c=0,au=document.getElementById("mainAudio"),T=document.querySelectorAll(".S").length||document.querySelectorAll(".slide").length;
+if(!T){var ss=document.querySelectorAll("[data-s]");T=ss.length}
+function ui(){document.querySelectorAll(".S,.slide").forEach((s,i)=>s.classList.toggle("active",i===c));var sc=document.getElementById("sC")||document.getElementById("sc");if(sc)sc.textContent=(c+1)+"/"+T;var pf=document.getElementById("pf");if(pf)pf.style.width=(T>1?(c/(T-1)*100):0)+"%";document.querySelectorAll(".ci,.ch-item").forEach((x,i)=>{x.classList.remove("active","ac");if(i===c)x.classList.add("active","ac")})}
+function go(n){if(n<0||n>=T)return;c=n;ui()}
+function next(){go(c+1)}function prev(){go(c-1)}
+function rw(){if(au&&au.currentTime>15)au.currentTime-=15;else prev()}
+function tp(){if(!au)return;if(au.paused){au.play().then(()=>{var b=document.getElementById("pB");if(b)b.innerHTML="&#9646;&#9646; Pause"}).catch(e=>console.log(e))}else{au.pause();var b=document.getElementById("pB");if(b)b.innerHTML="&#9654; Play"}}
+function sk(e){var r=e.currentTarget.getBoundingClientRect();go(Math.round((e.clientX-r.left)/r.width*(T-1)))}
+if(au){au.addEventListener("timeupdate",function(){var d=au.duration||1;var ct=document.getElementById("ct");var tt=document.getElementById("tt");if(ct)ct.textContent=fm(Math.floor(au.currentTime));if(tt)tt.textContent=fm(Math.floor(d))});au.addEventListener("ended",function(){var b=document.getElementById("pB");if(b)b.innerHTML="&#9654; Play"})}
+function fm(s){return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60)}
+document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev();else if(e.key===" "){e.preventDefault();tp()}});
+ui();
+</script></body></html>

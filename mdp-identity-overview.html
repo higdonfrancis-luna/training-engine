@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Identity and Identity Graphs Overview — Meridian Tutorial</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+:root{--bg:#000;--s1:#0F0F18;--s2:#1A1A28;--p:#8B5CF6;--pg:rgba(139,92,246,.12);--pb:#A78BFA;--g:#34D399;--gg:rgba(52,211,153,.12);--o:#FB923C;--og:rgba(251,146,60,.12);--m:#6B2FA0;--mg:rgba(107,47,160,.15);--ml:#A78BFA;--t:#E4E4F0;--d:#8888A0;--b:#2A2A3C}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.player{max-width:100%;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column;position:relative}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:rgba(0,0,0,.6);position:absolute;top:0;left:0;right:0;z-index:5;border-bottom:1px solid rgba(255,255,255,.05)}
+.topbar .vlbl{font-size:9px;font-weight:700;background:var(--m);color:#FFF;padding:3px 9px;border-radius:3px;letter-spacing:.5px}
+.topbar .vt{font-size:11px;color:#CCC;font-weight:500}
+.topbar .vd{font-size:10px;color:var(--d);font-family:'JetBrains Mono',monospace}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 24px 70px;overflow-y:auto;background:radial-gradient(ellipse at center,#0A0A12 0%,#000 100%)}
+.slide{display:none;width:100%;max-width:680px;animation:fu .35s ease}.slide.active{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.title{font-size:22px;font-weight:700;margin-bottom:12px;line-height:1.25;color:#FFF}
+.title span{color:var(--ml)}
+.lede{font-size:13px;color:#BBB;line-height:1.7;margin-bottom:14px}
+.bullets{list-style:none;padding:0;margin:14px 0}
+.bullets li{font-size:12px;color:#CCC;line-height:1.7;padding:5px 0 5px 22px;position:relative}
+.bullets li::before{content:'';position:absolute;left:6px;top:13px;width:7px;height:7px;background:var(--ml);border-radius:2px}
+.diagram{background:linear-gradient(135deg,#0F0F18,#16162A);border:1px solid rgba(167,139,250,.2);border-radius:9px;padding:20px;margin:14px 0}
+.idnode{display:inline-block;background:var(--s2);border:1px solid var(--ml);border-radius:7px;padding:8px 12px;margin:4px;font-size:11px;color:var(--ml);font-family:'JetBrains Mono',monospace}
+.idnode.dev{border-color:var(--b);color:#999}
+.idedge{display:inline-block;color:#666;font-size:14px;margin:0 4px}
+.callout{background:var(--mg);border-left:3px solid var(--m);border-radius:0 6px 6px 0;padding:11px 14px;margin:14px 0}
+.callout h4{font-size:12px;font-weight:600;color:var(--ml);margin-bottom:3px}
+.callout p{font-size:11px;color:#BBB;line-height:1.6}
+.chrome{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.9) 30%);padding:18px 16px 10px;z-index:5}
+.tracker{height:3px;background:rgba(255,255,255,.15);border-radius:2px;margin-bottom:9px;cursor:pointer;position:relative}
+.tfill{height:100%;background:var(--ml);border-radius:2px;width:0%;transition:width .3s}
+.controls{display:flex;align-items:center;gap:10px;color:#CCC}
+.cbtn{background:none;border:none;color:#FFF;cursor:pointer;font-size:14px;padding:4px 6px;font-family:inherit}.cbtn:hover{color:var(--ml)}
+.cplay{font-size:18px}
+.ctime{font-size:10px;color:#AAA;font-family:'JetBrains Mono',monospace}
+.cspacer{flex:1}
+.cnav{font-size:10px;color:#AAA;font-family:'JetBrains Mono',monospace}
+@media(max-width:640px){.title{font-size:18px}.stage{padding:50px 14px 70px}}
+</style></head><body>
+<div class="player">
+<div class="topbar"><span class="vlbl">MERIDIAN</span><span class="vt">Identity and Identity Graphs Overview</span><span class="vd">7:36</span></div>
+
+<div class="stage">
+<div class="slide active" data-s="0">
+<div class="title">The identity <span>problem</span></div>
+<div class="lede">The same person looks like different "people" across channels. Anonymous on the website. Authenticated in the app. CRM record with a different email. Loyalty card scanned in store. The identity graph stitches these views into a single profile.</div>
+<div class="diagram" style="text-align:center">
+<div style="margin-bottom:12px">
+<div class="idnode dev">ECID: a8f2…</div><div class="idedge">+</div>
+<div class="idnode">Email: jane@…</div><div class="idedge">+</div>
+<div class="idnode">CRM: c-9924</div><div class="idedge">+</div>
+<div class="idnode">Loyalty: L-3381</div>
+</div>
+<div style="color:#666;font-size:11px">↓ stitched into</div>
+<div style="margin-top:12px"><div class="idnode" style="background:var(--mg);font-size:13px;padding:10px 18px">Jane Doe — Unified Profile</div></div>
+</div>
+</div>
+
+<div class="slide" data-s="1">
+<div class="title">Namespaces and <span>identifiers</span></div>
+<div class="lede">Every identifier in MDP belongs to a namespace. Namespaces are how MDP knows that <em>email:jane@</em> and <em>CRM:c-9924</em> are different kinds of things even when both are strings.</div>
+<ul class="bullets">
+<li><strong>Standard namespaces</strong> ship with MDP — Email, Phone, ECID, AAID, IDFA, and others.</li>
+<li><strong>Custom namespaces</strong> are what you create for engagement-specific identifiers — Loyalty ID, Trade Account ID, CRM ID.</li>
+<li><strong>Identity type matters</strong> — namespaces are tagged as Cross-Channel (person-level, like email) or Device (like ECID). Person-level can be marked unique per graph; device-level usually shouldn't be.</li>
+<li><strong>Priority order</strong> determines which identifier "wins" when graphs need to merge. Email and CRM ID typically top the list.</li>
+</ul>
+</div>
+
+<div class="slide" data-s="2">
+<div class="title">Graph stitching <span>and graph collapse</span></div>
+<div class="lede">MDP automatically stitches identifiers together when they appear on the same record. But aggressive stitching can cause "graph collapse" — unrelated people getting merged into a single profile because they shared a device, a browser cookie, or a household IP.</div>
+<div class="diagram">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div style="background:var(--s2);border:1px solid var(--b);border-radius:7px;padding:11px"><h4 style="color:var(--ml);font-size:11px;margin-bottom:5px">Healthy graph</h4><p style="font-size:10px;color:#999;line-height:1.55">Email is unique per graph. Two different emails on the same device stay in two separate graphs. Each person keeps their own profile.</p></div>
+<div style="background:var(--s2);border:1px solid var(--o);border-radius:7px;padding:11px"><h4 style="color:var(--o);font-size:11px;margin-bottom:5px">Graph collapse</h4><p style="font-size:10px;color:#999;line-height:1.55">Email NOT unique per graph. Two emails on the same device get merged into one profile. Personalization, suppression, and consent all break.</p></div>
+</div>
+</div>
+<div class="callout"><h4>The rule</h4><p>Mark person-level namespaces (Email, CRM ID, Loyalty ID) as <em>unique per graph</em>. Leave device-level namespaces (ECID) as not unique. This protects against collapse while keeping device-to-person stitching working.</p></div>
+</div>
+
+</div>
+
+<audio id="mainAudio" src="https://prompt-builder-worker.adam-d1a.workers.dev/media/tts/meridian-identity-overview.mp3" preload="auto" crossorigin="anonymous"></audio>
+
+<div class="chrome">
+<div class="tracker" id="track" onclick="sk(event)"><div class="tfill" id="tf"></div></div>
+<div class="controls">
+<button class="cbtn" onclick="prev()">◀</button>
+<button class="cbtn cplay" id="pB" onclick="tp()">▶</button>
+<button class="cbtn" onclick="next()">▶</button>
+<span class="ctime" id="ct">0:00</span>
+<div class="cspacer"></div>
+<span class="cnav" id="sC">1 / 3</span>
+</div>
+</div>
+</div>
+
+<script>
+let c=0,au=document.getElementById("mainAudio"),T=document.querySelectorAll(".slide").length;
+function ui(){document.querySelectorAll(".slide").forEach((s,i)=>s.classList.toggle("active",i===c));document.getElementById("sC").textContent=(c+1)+" / "+T;document.getElementById("tf").style.width=(T>1?(c/(T-1)*100):0)+"%"}
+function go(n){if(n<0||n>=T)return;c=n;ui()}
+function next(){go(c+1)}
+function prev(){go(c-1)}
+function tp(){if(!au)return;if(au.paused){au.play().then(()=>{document.getElementById("pB").innerHTML="❚❚"}).catch(e=>console.log(e))}else{au.pause();document.getElementById("pB").innerHTML="▶"}}
+function sk(e){const r=e.currentTarget.getBoundingClientRect();go(Math.round((e.clientX-r.left)/r.width*(T-1)))}
+if(au){au.addEventListener("timeupdate",()=>{const d=au.duration||1;document.getElementById("ct").textContent=fm(Math.floor(au.currentTime))});au.addEventListener("ended",()=>{document.getElementById("pB").innerHTML="▶"})}
+function fm(s){return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60)}
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev();else if(e.key===" "){e.preventDefault();tp()}});
+ui();
+</script></body></html>

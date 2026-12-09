@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Schema Building Blocks — Meridian Tutorial</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+:root{--bg:#000;--s1:#0F0F18;--s2:#1A1A28;--p:#8B5CF6;--pg:rgba(139,92,246,.12);--pb:#A78BFA;--g:#34D399;--gg:rgba(52,211,153,.12);--o:#FB923C;--og:rgba(251,146,60,.12);--m:#6B2FA0;--mg:rgba(107,47,160,.15);--ml:#A78BFA;--t:#E4E4F0;--d:#8888A0;--b:#2A2A3C}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.player{max-width:100%;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column;position:relative}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:rgba(0,0,0,.6);position:absolute;top:0;left:0;right:0;z-index:5;border-bottom:1px solid rgba(255,255,255,.05)}
+.topbar .vlbl{font-size:9px;font-weight:700;background:var(--m);color:#FFF;padding:3px 9px;border-radius:3px;letter-spacing:.5px}
+.topbar .vt{font-size:11px;color:#CCC;font-weight:500}
+.topbar .vd{font-size:10px;color:var(--d);font-family:'JetBrains Mono',monospace}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 24px 70px;overflow-y:auto;background:radial-gradient(ellipse at center,#0A0A12 0%,#000 100%)}
+.slide{display:none;width:100%;max-width:680px;animation:fu .35s ease}.slide.active{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.title{font-size:22px;font-weight:700;margin-bottom:12px;line-height:1.25;color:#FFF}
+.title span{color:var(--ml)}
+.lede{font-size:13px;color:#BBB;line-height:1.7;margin-bottom:14px}
+.bullets{list-style:none;padding:0;margin:14px 0}
+.bullets li{font-size:12px;color:#CCC;line-height:1.7;padding:5px 0 5px 22px;position:relative}
+.bullets li::before{content:'';position:absolute;left:6px;top:13px;width:7px;height:7px;background:var(--ml);border-radius:2px}
+.diagram{background:linear-gradient(135deg,#0F0F18,#16162A);border:1px solid rgba(167,139,250,.2);border-radius:9px;padding:20px;margin:14px 0}
+.dgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.dbox{background:var(--s2);border:1px solid var(--b);border-radius:7px;padding:11px;text-align:center}
+.dbox h4{font-size:11px;font-weight:600;color:var(--ml);margin-bottom:4px}
+.dbox p{font-size:10px;color:#999;line-height:1.55}
+.callout{background:var(--mg);border-left:3px solid var(--m);border-radius:0 6px 6px 0;padding:11px 14px;margin:14px 0}
+.callout h4{font-size:12px;font-weight:600;color:var(--ml);margin-bottom:3px}
+.callout p{font-size:11px;color:#BBB;line-height:1.6}
+/* Bottom video-player chrome */
+.chrome{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.9) 30%);padding:18px 16px 10px;z-index:5}
+.tracker{height:3px;background:rgba(255,255,255,.15);border-radius:2px;margin-bottom:9px;cursor:pointer;position:relative}
+.tfill{height:100%;background:var(--ml);border-radius:2px;width:0%;transition:width .3s}
+.controls{display:flex;align-items:center;gap:10px;color:#CCC}
+.cbtn{background:none;border:none;color:#FFF;cursor:pointer;font-size:14px;padding:4px 6px;font-family:inherit}.cbtn:hover{color:var(--ml)}
+.cplay{font-size:18px}
+.ctime{font-size:10px;color:#AAA;font-family:'JetBrains Mono',monospace}
+.cspacer{flex:1}
+.cnav{font-size:10px;color:#AAA;font-family:'JetBrains Mono',monospace}
+@media(max-width:640px){.title{font-size:18px}.dgrid{grid-template-columns:1fr}.stage{padding:50px 14px 70px}}
+</style></head><body>
+<div class="player">
+<div class="topbar"><span class="vlbl">MERIDIAN</span><span class="vt">Schema Building Blocks</span><span class="vd">8:14</span></div>
+
+<div class="stage">
+<div class="slide active" data-s="0">
+<div class="title">What is an <span>XDM schema?</span></div>
+<div class="lede">In Meridian Data Platform, every piece of customer data lives in a schema. A schema defines the shape of one kind of record — what fields exist, what type each field holds, and how that record relates to others.</div>
+<div class="diagram">
+<div class="dgrid">
+<div class="dbox"><h4>Class</h4><p>The foundation of the schema. Defines what kind of record it is — a profile, an event, an account.</p></div>
+<div class="dbox"><h4>Field Groups</h4><p>Reusable bundles of fields. Demographic details. Contact details. Loyalty details. Mix and match as needed.</p></div>
+<div class="dbox"><h4>Identifiers</h4><p>Which fields are used to identify and stitch records together. Email is the most common.</p></div>
+</div>
+</div>
+<div class="callout"><h4>Why this matters</h4><p>Every customer interaction in MDP — a page view, a purchase, a loyalty enrollment — gets validated against a schema before it lands. Bad schema design now is expensive to undo later.</p></div>
+</div>
+
+<div class="slide" data-s="1">
+<div class="title">The two classes <span>you'll use most</span></div>
+<div class="lede">MDP ships with a library of standard classes. Two cover the vast majority of customer data use cases.</div>
+<div class="diagram">
+<div class="dbox" style="margin-bottom:10px"><h4>Meridian Individual Profile</h4><p>For data that describes a person and persists across time. Name, email, loyalty tier, lifetime value. One record per person.</p></div>
+<div class="dbox"><h4>Meridian ExperienceEvent</h4><p>For time-series data about what a person did. Page views, button clicks, purchases. Many records per person, one per event.</p></div>
+</div>
+<div class="callout"><h4>Quick test</h4><p>If the data is "who they are" → Individual Profile. If the data is "what they did" → ExperienceEvent. Two classes, two purposes, two schemas. That's the foundation.</p></div>
+</div>
+
+<div class="slide" data-s="2">
+<div class="title">Field groups <span>and reuse</span></div>
+<div class="lede">Field groups are the magic of XDM. Define "Demographic Details" once and attach it to any Individual Profile schema across your tenant — every schema gets the same fields, the same types, the same governance.</div>
+<ul class="bullets">
+<li><strong>Standard field groups</strong> ship with MDP — Demographic Details, Personal Contact Details, Loyalty Details, IdentityMap, and dozens more.</li>
+<li><strong>Custom field groups</strong> capture engagement-specific data — for Cordova, "Brand Affiliation" and "Trade Account Status" are custom groups not in the standard library.</li>
+<li><strong>Mix freely</strong> — a single schema typically combines 4–8 field groups (standard + custom).</li>
+</ul>
+<div class="callout"><h4>Coming up next</h4><p>In the next tutorial, you'll build your first schema in the MDP UI — picking a class, adding field groups, and enabling it for Real-Time Customer Profile.</p></div>
+</div>
+
+</div>
+
+<audio id="mainAudio" src="https://prompt-builder-worker.adam-d1a.workers.dev/media/tts/meridian-schema-building-blocks.mp3" preload="auto" crossorigin="anonymous"></audio>
+
+<div class="chrome">
+<div class="tracker" id="track" onclick="sk(event)"><div class="tfill" id="tf"></div></div>
+<div class="controls">
+<button class="cbtn" onclick="prev()">◀</button>
+<button class="cbtn cplay" id="pB" onclick="tp()">▶</button>
+<button class="cbtn" onclick="next()">▶</button>
+<span class="ctime" id="ct">0:00</span>
+<div class="cspacer"></div>
+<span class="cnav" id="sC">1 / 3</span>
+</div>
+</div>
+</div>
+
+<script>
+let c=0,au=document.getElementById("mainAudio"),T=document.querySelectorAll(".slide").length;
+function ui(){document.querySelectorAll(".slide").forEach((s,i)=>s.classList.toggle("active",i===c));document.getElementById("sC").textContent=(c+1)+" / "+T;document.getElementById("tf").style.width=(T>1?(c/(T-1)*100):0)+"%"}
+function go(n){if(n<0||n>=T)return;c=n;ui()}
+function next(){go(c+1)}
+function prev(){go(c-1)}
+function tp(){if(!au)return;if(au.paused){au.play().then(()=>{document.getElementById("pB").innerHTML="❚❚"}).catch(e=>console.log(e))}else{au.pause();document.getElementById("pB").innerHTML="▶"}}
+function sk(e){const r=e.currentTarget.getBoundingClientRect();go(Math.round((e.clientX-r.left)/r.width*(T-1)))}
+if(au){au.addEventListener("timeupdate",()=>{const d=au.duration||1;document.getElementById("ct").textContent=fm(Math.floor(au.currentTime))});au.addEventListener("ended",()=>{document.getElementById("pB").innerHTML="▶"})}
+function fm(s){return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60)}
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev();else if(e.key===" "){e.preventDefault();tp()}});
+ui();
+</script></body></html>

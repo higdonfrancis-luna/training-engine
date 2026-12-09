@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Buying Groups for Cordova Trade Accounts</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+:root{--bg:#0E0E14;--s1:#161622;--s2:#1E1E2E;--p:#8B5CF6;--pg:rgba(139,92,246,.12);--pb:#A78BFA;--g:#34D399;--gg:rgba(52,211,153,.12);--o:#FB923C;--og:rgba(251,146,60,.12);--t:#E4E4F0;--d:#8888A0;--b:#2A2A3C}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;display:flex;flex-direction:column}
+.player{max-width:900px;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--b)}
+.topbar .badge{font-size:9px;font-weight:600;background:var(--pg);color:var(--pb);padding:2px 8px;border-radius:10px}
+.topbar .title{font-size:11px;color:var(--d)}
+.slide-area{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 24px;overflow:hidden}
+.slide{display:none;width:100%;max-width:760px;animation:fu .3s ease}.slide.active{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.sh{font-size:24px;font-weight:700;margin-bottom:18px;line-height:1.3}.sh span{color:var(--pb)}
+.sp{font-size:13px;color:var(--d);line-height:1.8;margin-bottom:14px}
+.card{background:var(--s1);border:1px solid var(--b);border-radius:9px;padding:16px 18px;margin-bottom:9px}
+.card h4{font-size:13px;font-weight:600;margin-bottom:5px}.card p{font-size:11px;color:var(--d);line-height:1.7}
+.card.hi{border-color:var(--p);background:var(--pg)}.card.hi h4{color:var(--pb)}
+.card.warn{border-color:var(--o);background:var(--og)}.card.warn h4{color:var(--o)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.gc{background:var(--s1);border:1px solid var(--b);border-radius:9px;padding:14px}
+.gc h4{font-size:12px;font-weight:600;margin-bottom:6px;color:var(--pb)}
+.gc ul{list-style:none}.gc li{font-size:11px;color:var(--d);padding:3px 0 3px 14px;position:relative}.gc li::before{content:'→';position:absolute;left:0;color:var(--d)}
+.flow{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;margin:16px 0}
+.fb{padding:8px 14px;border-radius:7px;font-size:11px;font-weight:600;border:1px solid var(--b);background:var(--s1)}
+.fb.p{border-color:var(--p);color:var(--pb);background:var(--pg)}.fb.g{border-color:var(--g);color:var(--g);background:var(--gg)}
+.fa{color:var(--d);font-size:14px}
+.mr{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.mf,.mt{border-radius:5px;padding:7px 10px;font-size:10px;font-weight:600;min-width:120px;text-align:center}
+.mf{background:var(--og);border:1px solid rgba(251,146,60,.3);color:var(--o)}
+.mt{background:var(--pg);border:1px solid rgba(139,92,246,.3);color:var(--pb)}
+.ma{color:var(--d);font-size:14px}
+.controls{padding:12px 20px;border-top:1px solid var(--b);background:var(--s1)}
+.pr{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.pt{font-size:10px;color:var(--d);font-family:'JetBrains Mono',monospace;min-width:32px}
+.pk{flex:1;height:3px;background:var(--b);border-radius:2px;cursor:pointer}.pf{height:100%;background:var(--p);border-radius:2px;transition:width .3s}
+.br{display:flex;align-items:center;justify-content:center;gap:8px;position:relative}
+.cb{background:0;border:1px solid var(--b);color:var(--t);border-radius:6px;padding:6px 12px;font-size:11px;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit}.cb:hover{border-color:var(--p);color:var(--pb)}
+.cb.play{background:var(--p);border-color:var(--p);color:#fff;padding:8px 20px;font-size:12px;border-radius:8px}.cb.play:hover{background:#7C4FE0}
+.sc{font-size:10px;color:var(--d);font-family:'JetBrains Mono',monospace;position:absolute;right:0}
+.cht{font-size:10px;color:var(--d);cursor:pointer;background:none;border:none;font-family:inherit;position:absolute;left:0}.cht:hover{color:var(--pb)}
+.cp{display:none;background:var(--s1);border-top:1px solid var(--b);padding:10px 20px;max-height:160px;overflow-y:auto}.cp.open{display:block}
+.ci{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:5px;cursor:pointer;font-size:11px;transition:.15s}.ci:hover{background:var(--s2)}.ci.active{background:var(--pg);color:var(--pb)}
+.cn{width:20px;height:20px;border-radius:50%;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;flex-shrink:0}.ci.active .cn{background:var(--p);color:#fff}
+@media(max-width:640px){.sh{font-size:20px}.slide-area{padding:18px 12px}.grid2{grid-template-columns:1fr}}
+</style></head><body>
+<div class="player">
+<div class="topbar"><span class="badge">CUSTOM</span><span class="title">Lesson B2B-1 • Buying Group Orchestration</span></div>
+<div class="slide-area">
+<div class="slide active" data-s="0">
+<div class="sh">Buying Groups for <span>Cordova Trade Accounts</span></div>
+<div class="sp">In B2B, purchase decisions aren't made by individuals — they're made by groups of stakeholders. Meridian Journey B2B lets you model these groups and orchestrate engagement across all of them simultaneously.</div>
+<div class="card"><h4>The Reality of B2B Purchasing</h4><p>A Cordova trade account decision involves a budget holder, a merchandising lead, a procurement contact, and end users who interact with the products. Sending the same email to all of them is a waste. Meridian Journey B2B lets you send the right message to each role.</p></div>
+</div>
+<div class="slide" data-s="1">
+<div class="sh">Four Components to <span>Configure</span></div>
+<div class="card hi"><h4>1. Solution Interests</h4><p>The products/solutions being evaluated. For Cordova: trade account onboarding, B2B commerce platform activation, enterprise volume licensing. Each gets its own buying group.</p></div>
+<div class="card hi"><h4>2. Roles Templates</h4><p>Stakeholder types: Decision Maker (budget authority), Influencer (shapes evaluation), Champion (internal advocate), End User (works with product). Map to person attributes — job title, department, seniority.</p></div>
+<div class="card hi"><h4>3. Account Audiences</h4><p>Target accounts built from MDP segment definitions. Define which accounts should have buying groups created. Can filter by account size, industry, region, or engagement level.</p></div>
+<div class="card hi"><h4>4. Stages Model</h4><p>Qualification lifecycle: New → Engaged (members interacting with content) → Qualified (enough engagement signals) → Closed. Progression based on collective group behavior, not individual actions.</p></div>
+</div>
+<div class="slide" data-s="2">
+<div class="sh">Critical: <span>Convoy Engine Dependency</span></div>
+<div class="card warn"><h4>Meridian Journey B2B runs on Convoy Engine infrastructure</h4><p>Journey definitions are authored in the Meridian Journey B2B UI but stored and executed in your connected Convoy Engine instance. Data flows between MDP and Convoy Engine via the source connector.</p></div>
+<div class="card"><h4>What This Means for Your Engagement</h4><p>You need a Convoy Engine instance to use Meridian Journey B2B. If the client doesn't have one or doesn't plan to deploy one, this significantly changes the architecture decision. Confirm this dependency early — it's the most common surprise in Meridian Journey B2B evaluations.</p></div>
+<div class="card hi"><h4>AI-Assisted Member Assignment</h4><p>The system auto-populates buying group roles based on person attributes and engagement signals. But sales teams can also manually assign or override members. Test both paths in your sandbox.</p></div>
+</div>
+
+</div>
+<audio id="mainAudio" src="https://prompt-builder-worker.adam-d1a.workers.dev/media/tts/custom-cordova-buyinggroups.mp3" preload="auto" crossorigin="anonymous"></audio>
+<div class="controls">
+<div class="pr"><span class="pt" id="ct">0:00</span><div class="pk" onclick="sk(event)"><div class="pf" id="pf" style="width:0%"></div></div><span class="pt" id="tt">0:00</span></div>
+<div class="br"><button class="cht" onclick="document.getElementById('chP').classList.toggle('open')">☰</button><button class="cb" onclick="rw()">↺ 15s</button><button class="cb" onclick="prev()">◀</button><button class="cb play" id="pB" onclick="tp()">▶ Play</button><button class="cb" onclick="next()">▶</button><span class="sc" id="sC">1/3</span></div>
+</div>
+<div class="cp" id="chP"><div class="ch-item  active" onclick="go(0)"><div class="ch-num">1</div>Why Buying Groups</div>
+<div class="ch-item" onclick="go(1)"><div class="ch-num">2</div>Four Components</div>
+<div class="ch-item" onclick="go(2)"><div class="ch-num">3</div>Convoy Engine Dependency</div>
+</div>
+</div>
+<script>
+let c=0,au=document.getElementById("mainAudio"),T=document.querySelectorAll(".S").length||document.querySelectorAll(".slide").length;
+if(!T){var ss=document.querySelectorAll("[data-s]");T=ss.length}
+function ui(){document.querySelectorAll(".S,.slide").forEach((s,i)=>s.classList.toggle("active",i===c));var sc=document.getElementById("sC")||document.getElementById("sc");if(sc)sc.textContent=(c+1)+"/"+T;var pf=document.getElementById("pf");if(pf)pf.style.width=(T>1?(c/(T-1)*100):0)+"%";document.querySelectorAll(".ci,.ch-item").forEach((x,i)=>{x.classList.remove("active","ac");if(i===c)x.classList.add("active","ac")})}
+function go(n){if(n<0||n>=T)return;c=n;ui()}
+function next(){go(c+1)}function prev(){go(c-1)}
+function rw(){if(au&&au.currentTime>15)au.currentTime-=15;else prev()}
+function tp(){if(!au)return;if(au.paused){au.play().then(()=>{var b=document.getElementById("pB");if(b)b.innerHTML="&#9646;&#9646; Pause"}).catch(e=>console.log(e))}else{au.pause();var b=document.getElementById("pB");if(b)b.innerHTML="&#9654; Play"}}
+function sk(e){var r=e.currentTarget.getBoundingClientRect();go(Math.round((e.clientX-r.left)/r.width*(T-1)))}
+if(au){au.addEventListener("timeupdate",function(){var d=au.duration||1;var ct=document.getElementById("ct");var tt=document.getElementById("tt");if(ct)ct.textContent=fm(Math.floor(au.currentTime));if(tt)tt.textContent=fm(Math.floor(d))});au.addEventListener("ended",function(){var b=document.getElementById("pB");if(b)b.innerHTML="&#9654; Play"})}
+function fm(s){return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60)}
+document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev();else if(e.key===" "){e.preventDefault();tp()}});
+ui();
+</script></body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Create Segments in MDP — Meridian Tutorial</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+:root{--bg:#000;--s1:#0F0F18;--s2:#1A1A28;--p:#8B5CF6;--pg:rgba(139,92,246,.12);--pb:#A78BFA;--g:#34D399;--gg:rgba(52,211,153,.12);--o:#FB923C;--og:rgba(251,146,60,.12);--m:#6B2FA0;--mg:rgba(107,47,160,.15);--ml:#A78BFA;--t:#E4E4F0;--d:#8888A0;--b:#2A2A3C}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.player{max-width:100%;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column;position:relative}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:rgba(0,0,0,.6);position:absolute;top:0;left:0;right:0;z-index:5;border-bottom:1px solid rgba(255,255,255,.05)}
+.topbar .vlbl{font-size:9px;font-weight:700;background:var(--m);color:#FFF;padding:3px 9px;border-radius:3px;letter-spacing:.5px}
+.topbar .vt{font-size:11px;color:#CCC;font-weight:500}
+.topbar .vd{font-size:10px;color:var(--d);font-family:'JetBrains Mono',monospace}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 24px 70px;overflow-y:auto;background:radial-gradient(ellipse at center,#0A0A12 0%,#000 100%)}
+.slide{display:none;width:100%;max-width:680px;animation:fu .35s ease}.slide.active{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.title{font-size:22px;font-weight:700;margin-bottom:12px;line-height:1.25;color:#FFF}
+.title span{color:var(--ml)}
+.lede{font-size:13px;color:#BBB;line-height:1.7;margin-bottom:14px}
+.bullets{list-style:none;padding:0;margin:14px 0}
+.bullets li{font-size:12px;color:#CCC;line-height:1.7;padding:5px 0 5px 22px;position:relative}
+.bullets li::before{content:'';position:absolute;left:6px;top:13px;width:7px;height:7px;background:var(--ml);border-radius:2px}
+.diagram{background:linear-gradient(135deg,#0F0F18,#16162A);border:1px solid rgba(167,139,250,.2);border-radius:9px;padding:20px;margin:14px 0}
+.segrow{background:var(--s2);border:1px solid var(--b);border-radius:7px;padding:11px 13px;margin-bottom:7px}
+.segtype{display:inline-block;font-size:9px;font-weight:700;padding:2px 8px;border-radius:3px;letter-spacing:.4px;margin-bottom:6px}
+.segtype.attr{background:rgba(107,47,160,.25);color:var(--ml)}
+.segtype.event{background:rgba(52,211,153,.2);color:var(--g)}
+.segtype.seq{background:rgba(251,146,60,.2);color:var(--o)}
+.segdef{font-family:'JetBrains Mono',monospace;font-size:10px;color:#BBB;line-height:1.7}
+.segdef .op{color:var(--ml)}
+.segdef .v{color:var(--g)}
+.callout{background:var(--mg);border-left:3px solid var(--m);border-radius:0 6px 6px 0;padding:11px 14px;margin:14px 0}
+.callout h4{font-size:12px;font-weight:600;color:var(--ml);margin-bottom:3px}
+.callout p{font-size:11px;color:#BBB;line-height:1.6}
+.chrome{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.9) 30%);padding:18px 16px 10px;z-index:5}
+.tracker{height:3px;background:rgba(255,255,255,.15);border-radius:2px;margin-bottom:9px;cursor:pointer;position:relative}
+.tfill{height:100%;background:var(--ml);border-radius:2px;width:0%;transition:width .3s}
+.controls{display:flex;align-items:center;gap:10px;color:#CCC}
+.cbtn{background:none;border:none;color:#FFF;cursor:pointer;font-size:14px;padding:4px 6px;font-family:inherit}.cbtn:hover{color:var(--ml)}
+.cplay{font-size:18px}
+.ctime{font-size:10px;color:#AAA;font-family:'JetBrains Mono',monospace}
+.cspacer{flex:1}
+.cnav{font-size:10px;color:#AAA;font-family:'JetBrains Mono',monospace}
+@media(max-width:640px){.title{font-size:18px}.stage{padding:50px 14px 70px}}
+</style></head><body>
+<div class="player">
+<div class="topbar"><span class="vlbl">MERIDIAN</span><span class="vt">Create Segments in MDP</span><span class="vd">8:02</span></div>
+
+<div class="stage">
+<div class="slide active" data-s="0">
+<div class="title">Three kinds of <span>segments</span></div>
+<div class="lede">A segment is a saved query against the unified profile. MDP's Segment Builder gives you three patterns. Each answers a different question about your customers.</div>
+<div class="diagram">
+<div class="segrow"><span class="segtype attr">PROFILE ATTRIBUTE</span><div class="segdef">loyaltyTier <span class="op">equals</span> <span class="v">"Platinum"</span> <span class="op">AND</span> region <span class="op">equals</span> <span class="v">"US-East"</span></div></div>
+<div class="segrow"><span class="segtype event">BEHAVIORAL EVENT</span><div class="segdef">purchased <span class="op">in last</span> <span class="v">30</span> days <span class="op">where</span> orderValue <span class="op">&gt;</span> <span class="v">200</span></div></div>
+<div class="segrow"><span class="segtype seq">SEQUENTIAL</span><div class="segdef">viewed product <span class="op">then</span> added to cart <span class="op">then NOT</span> purchased <span class="op">within</span> <span class="v">7</span> days</div></div>
+</div>
+<div class="callout"><h4>Which one when</h4><p>Attribute → "who they are" (loyalty tier, region, brand). Event → "what they did" (purchased, browsed, opened). Sequential → "what they did in what order" (browse → cart → no purchase). Most real segments combine attribute + event.</p></div>
+</div>
+
+<div class="slide" data-s="1">
+<div class="title">Streaming vs <span>batch evaluation</span></div>
+<div class="lede">Every segment has an evaluation mode. The choice affects how quickly a profile qualifies — and how downstream journeys behave.</div>
+<ul class="bullets">
+<li><strong>Streaming</strong> — segment is re-evaluated in real time as new events land. Profile enters and exits the segment instantly. Use for journey triggers and real-time personalization.</li>
+<li><strong>Batch</strong> — segment is re-evaluated on a daily schedule. Slower, cheaper to compute. Use for stable audiences (loyalty tier, lifetime value) that don't need real-time accuracy.</li>
+<li><strong>Edge</strong> — segment is evaluated at the edge (CDN level) for ultra-low-latency personalization decisions. Reserved for high-traffic web personalization.</li>
+</ul>
+<div class="callout"><h4>Default to streaming</h4><p>Unless you have a reason to use batch, streaming gives you the most flexibility. The cost difference is small. The behavioral difference is enormous — batch segments lag the customer experience by up to 24 hours.</p></div>
+</div>
+
+<div class="slide" data-s="2">
+<div class="title">Activating <span>a segment</span></div>
+<div class="lede">A segment by itself does nothing. It becomes useful when activated — connected to a downstream system that will act on it.</div>
+<div class="diagram">
+<div style="display:flex;justify-content:center;gap:14px;align-items:center;flex-wrap:wrap">
+<div style="background:var(--s2);border:1px solid var(--ml);border-radius:7px;padding:10px 14px;font-size:11px;color:var(--ml)">Segment in MDP</div>
+<div style="color:#666;font-size:14px">→</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="background:var(--s2);border:1px solid var(--b);border-radius:6px;padding:7px 11px;font-size:10px;color:#CCC">Meridian Journey (entry condition)</div>
+<div style="background:var(--s2);border:1px solid var(--b);border-radius:6px;padding:7px 11px;font-size:10px;color:#CCC">Personalize (audience)</div>
+<div style="background:var(--s2);border:1px solid var(--b);border-radius:6px;padding:7px 11px;font-size:10px;color:#CCC">External destinations (paid media)</div>
+</div>
+</div>
+</div>
+<div class="callout"><h4>Sandbox first</h4><p>Estimate the audience size before activating. A segment that matches three profiles is broken. A segment that matches three million might be too broad. Use the size estimator in the Segment Builder before you send the segment anywhere downstream.</p></div>
+</div>
+
+</div>
+
+<audio id="mainAudio" src="https://prompt-builder-worker.adam-d1a.workers.dev/media/tts/meridian-segments.mp3" preload="auto" crossorigin="anonymous"></audio>
+
+<div class="chrome">
+<div class="tracker" id="track" onclick="sk(event)"><div class="tfill" id="tf"></div></div>
+<div class="controls">
+<button class="cbtn" onclick="prev()">◀</button>
+<button class="cbtn cplay" id="pB" onclick="tp()">▶</button>
+<button class="cbtn" onclick="next()">▶</button>
+<span class="ctime" id="ct">0:00</span>
+<div class="cspacer"></div>
+<span class="cnav" id="sC">1 / 3</span>
+</div>
+</div>
+</div>
+
+<script>
+let c=0,au=document.getElementById("mainAudio"),T=document.querySelectorAll(".slide").length;
+function ui(){document.querySelectorAll(".slide").forEach((s,i)=>s.classList.toggle("active",i===c));document.getElementById("sC").textContent=(c+1)+" / "+T;document.getElementById("tf").style.width=(T>1?(c/(T-1)*100):0)+"%"}
+function go(n){if(n<0||n>=T)return;c=n;ui()}
+function next(){go(c+1)}
+function prev(){go(c-1)}
+function tp(){if(!au)return;if(au.paused){au.play().then(()=>{document.getElementById("pB").innerHTML="❚❚"}).catch(e=>console.log(e))}else{au.pause();document.getElementById("pB").innerHTML="▶"}}
+function sk(e){const r=e.currentTarget.getBoundingClientRect();go(Math.round((e.clientX-r.left)/r.width*(T-1)))}
+if(au){au.addEventListener("timeupdate",()=>{const d=au.duration||1;document.getElementById("ct").textContent=fm(Math.floor(au.currentTime))});au.addEventListener("ended",()=>{document.getElementById("pB").innerHTML="▶"})}
+function fm(s){return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60)}
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev();else if(e.key===" "){e.preventDefault();tp()}});
+ui();
+</script></body></html>

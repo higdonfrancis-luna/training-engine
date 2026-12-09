@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sendwave-to-Meridian Journey Migration — Visual Training</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+:root{--bg:#0E0E14;--s1:#161622;--s2:#1E1E2E;--p:#8B5CF6;--pg:rgba(139,92,246,.12);--pb:#A78BFA;--g:#34D399;--gg:rgba(52,211,153,.12);--o:#FB923C;--og:rgba(251,146,60,.12);--r:#EF4444;--rg:rgba(239,68,68,.12);--t:#E4E4F0;--d:#8888A0;--b:#2A2A3C;--kg:#2BC48A;--ab:#1473E6}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;display:flex;flex-direction:column}
+.P{max-width:920px;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column}
+.tb{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--b)}
+.tb .bd{font-size:9px;font-weight:600;background:var(--rg);color:var(--r);padding:2px 8px;border-radius:10px}
+.tb .ti{font-size:11px;color:var(--d)}
+.SA{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 18px;overflow-y:auto}
+.S{display:none;width:100%;max-width:840px;animation:fu .3s ease}.S.active{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.sh{font-size:21px;font-weight:700;margin-bottom:14px;line-height:1.3}.sh span{color:var(--pb)}
+.sp{font-size:12px;color:var(--d);line-height:1.7;margin-bottom:10px}
+.mk{border-radius:9px;overflow:hidden;margin:10px 0;border:1px solid var(--b);box-shadow:0 3px 15px rgba(0,0,0,.25)}
+.mb{height:24px;display:flex;align-items:center;padding:0 8px;gap:5px;border-bottom:1px solid var(--b)}.mb.k{background:#2D2D2D}.mb.a{background:#1B2A3D}.mb.j{background:#1A0A2E}
+.md{width:7px;height:7px;border-radius:50%}.md.r{background:#FF5F57}.md.y{background:#FEBC2E}.md.g{background:#28C840}
+.mt{font-size:8px;color:var(--d);margin-left:6px}
+.mi{padding:12px}.mi.k{background:#1A1A1A}.mi.a{background:#0F1923}.mi.j{background:#120820}
+.kn{display:flex;gap:10px;padding:6px 0;margin-bottom:8px;border-bottom:1px solid #333}.kn span{font-size:8px;color:#666}.kn .ac{color:var(--kg);border-bottom:2px solid var(--kg);padding-bottom:4px}
+.kf{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #222;font-size:9px}.kf .l{color:#777}.kf .v{color:#bbb;font-family:'JetBrains Mono',monospace;font-size:8px}
+.fn{border-radius:5px;padding:6px 10px;font-size:9px;width:150px;text-align:center;margin:3px auto;font-weight:500}
+.fn.tr{background:#1A2A1A;border:1px solid #2A4A2A;color:var(--kg)}
+.fn.em{background:#1A1A2A;border:1px solid #3A3A6A;color:#7A8ADA}
+.fn.dl{background:#1A1A1A;border:1px dashed #444;color:#888}
+.fn.sp2{background:#2A1A10;border:1px solid #4A3A2A;color:var(--o)}
+.fn.ac{background:#0A2A1A;border:1px solid #2A6A4A;color:var(--g)}
+.fw{color:#444;font-size:10px;text-align:center;margin:2px 0}
+.af{font-size:8px;margin-bottom:3px}.af .tt{color:#5A8AB0;font-weight:600}.af .id{color:var(--ab);font-weight:600}
+.af .id::before{content:"\01F511 ";font-size:7px}.af .nm{color:#7A9AB0;font-family:'JetBrains Mono',monospace;font-size:8px;padding-left:6px;border-left:1px solid #2A3A4A;margin-left:2px}
+.vs{display:grid;grid-template-columns:1fr 36px 1fr;gap:0;margin:10px 0;align-items:start}
+.vd{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 4px}.va{color:var(--pb);font-size:16px;margin:6px 0}
+.mr{display:flex;align-items:center;gap:5px;margin-bottom:4px}.mf,.mtt{border-radius:4px;padding:5px 8px;font-size:9px;font-weight:600;text-align:center;font-family:'JetBrains Mono',monospace}
+.mf{flex:1;background:#2A2020;border:1px solid #3A2A2A;color:var(--o);text-align:right}
+.mtt{flex:1;background:#1A1A2A;border:1px solid #2A2A4A;color:var(--pb);text-align:left}
+.mm{width:30px;text-align:center;color:var(--pb);font-size:12px}
+.mh{font-weight:600;font-size:8px;text-transform:uppercase;letter-spacing:.5px;background:transparent!important;border:none!important}
+.mf.mh{color:#AA6A3A}.mtt.mh{color:#6A6AAA}
+.wb{display:flex;gap:6px;align-items:flex-end;height:100px;margin:12px 0;padding:0 8px}
+.wc{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.wr{width:100%;border-radius:3px 3px 0 0}
+.wl{font-size:7px;color:var(--d);text-align:center;line-height:1.3}.wv{font-size:8px;font-weight:600}
+.mc{display:flex;gap:6px;margin:8px 0}.me{flex:1;background:var(--s1);border:1px solid var(--b);border-radius:6px;padding:8px;text-align:center}
+.me .v{font-size:16px;font-weight:700;margin-bottom:1px}.me .v.gn{color:var(--g)}.me .v.rd{color:var(--r)}.me .v.bl{color:var(--ab)}
+.me .lb{font-size:8px;color:var(--d)}
+.cd{background:var(--s1);border:1px solid var(--b);border-radius:8px;padding:12px 14px;margin-bottom:7px}
+.cd h4{font-size:11px;font-weight:600;margin-bottom:3px}.cd p{font-size:10px;color:var(--d);line-height:1.6}
+.cd.hi{border-color:var(--p);background:var(--pg)}.cd.hi h4{color:var(--pb)}
+.cd.wn{border-color:var(--o);background:var(--og)}.cd.wn h4{color:var(--o)}
+.fl{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;margin:12px 0}
+.fb{padding:6px 10px;border-radius:5px;font-size:9px;font-weight:600;border:1px solid var(--b);background:var(--s1)}
+.fb.p{border-color:var(--p);color:var(--pb);background:var(--pg)}.fb.g{border-color:var(--g);color:var(--g);background:var(--gg)}.fb.o{border-color:var(--o);color:var(--o);background:var(--og)}
+.fa{color:var(--d);font-size:12px}
+.ctrl{padding:10px 18px;border-top:1px solid var(--b);background:var(--s1)}
+.pr{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.pt{font-size:9px;color:var(--d);font-family:'JetBrains Mono',monospace;min-width:28px}
+.pk{flex:1;height:3px;background:var(--b);border-radius:2px;cursor:pointer}.pf{height:100%;background:var(--p);border-radius:2px;transition:width .3s}
+.br{display:flex;align-items:center;justify-content:center;gap:7px;position:relative}
+.cb{background:0;border:1px solid var(--b);color:var(--t);border-radius:5px;padding:5px 10px;font-size:10px;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit}.cb:hover{border-color:var(--p);color:var(--pb)}
+.cb.pl{background:var(--p);border-color:var(--p);color:#fff;padding:7px 18px;font-size:11px;border-radius:7px}.cb.pl:hover{background:#7C4FE0}
+.sc{font-size:9px;color:var(--d);font-family:'JetBrains Mono',monospace;position:absolute;right:0}
+.cht{font-size:9px;color:var(--d);cursor:pointer;background:none;border:none;font-family:inherit;position:absolute;left:0}.cht:hover{color:var(--pb)}
+.chp{display:none;background:var(--s1);border-top:1px solid var(--b);padding:8px 18px;max-height:160px;overflow-y:auto}.chp.open{display:block}
+.ci{display:flex;align-items:center;gap:6px;padding:4px 7px;border-radius:4px;cursor:pointer;font-size:10px;transition:.15s}.ci:hover{background:var(--s2)}.ci.ac{background:var(--pg);color:var(--pb)}
+.cn{width:18px;height:18px;border-radius:50%;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:600;flex-shrink:0}.ci.ac .cn{background:var(--p);color:#fff}
+@media(max-width:640px){.sh{font-size:17px}.SA{padding:14px 8px}.vs{grid-template-columns:1fr}.vd{display:none}.mr{flex-direction:column;gap:2px}.mm{display:none}}
+</style>
+</head>
+<body>
+<div class="P">
+<div class="tb"><span class="bd">CUSTOM TRAINING</span><span class="ti">Lesson 4 &bull; Sendwave-to-Meridian Journey Migration</span></div>
+<div class="SA">
+
+<div class="S active" data-s="0">
+<div class="sh">Sendwave to Meridian Journey<br><span>Complete Migration Framework</span></div>
+<div class="sp">Five phases. Meridian covers none of this. We built it for your engagement.</div>
+<div class="fl"><div class="fb o">1. Audit</div><div class="fa">&rarr;</div><div class="fb p">2. Data</div><div class="fa">&rarr;</div><div class="fb">3. Infra</div><div class="fa">&rarr;</div><div class="fb p">4. Rebuild</div><div class="fa">&rarr;</div><div class="fb g">5. Cutover</div></div>
+<div class="vs">
+<div class="mk"><div class="mb k"><div class="md r"></div><div class="md y"></div><div class="md g"></div><div class="mt">Sendwave &mdash; Current ESP</div></div><div class="mi k"><div class="kn"><span class="ac">Flows</span><span>Campaigns</span><span>Profiles</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div class="fn tr">&lt;lightning&gt; Placed Order</div><div class="fw">&darr;</div><div class="fn dl">Wait 2 hours</div><div class="fw">&darr;</div><div class="fn em">Post-Purchase Email</div></div></div></div>
+<div class="vd"><div class="va">&rarr;</div><div style="font-size:7px;color:var(--d);writing-mode:vertical-rl;transform:rotate(180deg)">MIGRATE</div><div class="va">&rarr;</div></div>
+<div class="mk"><div class="mb j"><div class="md r"></div><div class="md y"></div><div class="md g"></div><div class="mt">Meridian Journey</div></div><div class="mi j"><div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0"><div class="fn tr">Event: order.confirmation</div><div class="fw">&darr;</div><div class="fn dl">Wait 2 hours</div><div class="fw">&darr;</div><div class="fn em">Email: Post-Purchase</div><div class="fw">&darr;</div><div class="fn ac">Push: Rate Purchase</div></div></div></div>
+</div>
+</div>
+
+<div class="S" data-s="1">
+<div class="sh">Why This Isn&rsquo;t <span>&ldquo;Copy to New Tool&rdquo;</span></div>
+<div class="vs">
+<div class="mk"><div class="mb k"><div class="md r"></div><div class="md y"></div><div class="md g"></div><div class="mt">Sendwave Model</div></div><div class="mi k" style="text-align:center;padding:10px"><div style="background:#333;border-radius:6px;padding:10px;margin:4px auto;width:120px;font-size:9px;color:var(--kg);font-weight:600;border:1px solid #444">SENDWAVE</div><div style="font-size:8px;color:#666;margin:3px 0">Data lives inside ESP &uarr;</div><div style="display:flex;justify-content:center;gap:4px;margin-top:6px"><div style="background:#2A2A2A;border-radius:3px;padding:4px 6px;font-size:7px;color:#777">Profiles</div><div style="background:#2A2A2A;border-radius:3px;padding:4px 6px;font-size:7px;color:#777">Segments</div><div style="background:#2A2A2A;border-radius:3px;padding:4px 6px;font-size:7px;color:#777">Flows</div></div><div style="font-size:7px;color:#444;margin-top:6px">Email + SMS only</div></div></div>
+<div class="vd"><div class="va">&ne;</div></div>
+<div class="mk"><div class="mb a"><div class="md r"></div><div class="md y"></div><div class="md g"></div><div class="mt">Meridian Model</div></div><div class="mi a" style="text-align:center;padding:10px"><div style="background:#162230;border-radius:6px;padding:8px;margin:4px auto;width:160px;font-size:9px;color:var(--ab);font-weight:600;border:1px solid #2A4A6A">MDP &mdash; Unified Profile</div><div style="font-size:8px;color:#5A7A9A;margin:3px 0">Data lives in Platform &uarr;</div><div style="display:flex;justify-content:center;gap:3px;margin-top:6px"><div style="background:#1A0A2E;border-radius:3px;padding:3px 5px;font-size:7px;color:var(--pb)">Journey</div><div style="background:#1A2A20;border-radius:3px;padding:3px 5px;font-size:7px;color:var(--g)">Analytics</div><div style="background:#2A1A1A;border-radius:3px;padding:3px 5px;font-size:7px;color:var(--o)">Personalize</div><div style="background:#1A1A2A;border-radius:3px;padding:3px 5px;font-size:7px;color:#8888CC">RT-CDP</div></div><div style="font-size:7px;color:#4A6A8A;margin-top:6px">Email, SMS, Push, Web, App, In-App</div></div></div>
+</div>
+<div class="cd hi"><h4>The fundamental shift</h4><p>Sendwave owns your data. Meridian&rsquo;s platform owns it and Meridian Journey reads from it. More powerful, but requires MDP schemas/identity/ingestion to be complete first.</p></div>
+</div>
+
+<div class="S" data-s="2">
+<div class="sh">Phase 1: <span>Audit &amp; Inventory</span></div>
+<div class="sp">Catalog every flow and campaign. Classify each: migrate, improve, or retire.</div>
+<div class="mk"><div class="mb k"><div class="md r"></div><div class="md y"></div><div class="md g"></div><div class="mt">Sendwave &rarr; Flows Audit</div></div><div class="mi k" style="padding:8px"><table style="width:100%;font-size:8px;border-collapse:collapse"><tr style="border-bottom:1px solid #333"><td style="padding:4px;color:var(--kg)">&#9989; Welcome Series</td><td style="color:#777">Signup</td><td style="color:#bbb">32% open</td><td><span style="background:#1A3A2A;color:var(--g);padding:1px 5px;border-radius:3px;font-size:7px">Migrate</span></td></tr><tr style="border-bottom:1px solid #333"><td style="padding:4px;color:var(--kg)">&#9989; Abandoned Cart</td><td style="color:#777">Cart</td><td style="color:#bbb">28% open</td><td><span style="background:var(--pg);color:var(--pb);padding:1px 5px;border-radius:3px;font-size:7px">Improve</span></td></tr><tr style="border-bottom:1px solid #333"><td style="padding:4px;color:var(--kg)">&#9989; Post-Purchase</td><td style="color:#777">Order</td><td style="color:#bbb">41% open</td><td><span style="background:#1A3A2A;color:var(--g);padding:1px 5px;border-radius:3px;font-size:7px">Migrate</span></td></tr><tr style="border-bottom:1px solid #333"><td style="padding:4px;color:#666">&#9888; Old A/B Test v2</td><td style="color:#444">Browse</td><td style="color:#555">8% open</td><td><span style="background:var(--rg);color:var(--r);padding:1px 5px;border-radius:3px;font-size:7px">Retire</span></td></tr><tr><td style="padding:4px;color:#666">&#9888; Holiday 2023</td><td style="color:#444">Segment</td><td style="color:#555">12% open</td><td><span style="background:var(--rg);color:var(--r);padding:1px 5px;border-radius:3px;font-size:7px">Retire</span></td></tr></table></div></div>
+<div class="cd wn"><h4>Typically 20-30% can be retired</h4><p>Old tests, expired campaigns, low-engagement flows. This is your chance to clean house.</p></div>
+</div>
+
+<div class="S" data-s="3">
+<div class="sh">Phase 2: <span>Profile Data Mapping</span></div>
+<div class="vs">
+<div class="mk"><div class="mb k"><div class="md r"></div><div class="md y"></div><div class="md g"></div><div class="mt">Sendwave Profile</div></div><div class="mi k" style="padding:8px"><div style="display:flex;gap:8px;align-items:start"><div style="width:30px;height:30px;border-radius:50%;background:#333;display:flex;align-items:center;justify-content:center;font-size:12px;color:#666;flex-shrink:0">JD</div><div style="flex:1"><div class="kf"><span class="l">$email</span><span class="v"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="88e2e9e6edc8edf0e9e5f8e4eda6ebe7e5">[email&#160;protected]</a></span></div><div class="kf"><span class="l">$first_name</span><span class="v">Jane</span></div><div class="kf"><span class="l">$last_name</span><span class="v">Doe</span></div><div class="kf"><span class="l">$consent</span><span class="v">SUBSCRIBED</span></div><div class="kf"><span class="l">loyalty_tier</span><span class="v">Platinum</span></div><div class="kf"><span class="l">total_orders</span><span class="v">47</span></div></div></div></div></div>
+<div class="vd"><div class="va">&rarr;</div><div style="font-size:7px;color:var(--d)">MAP</div><div class="va">&rarr;</div></div>
+<div class="mk"><div class="mb a"><div class="md r"></div><div class="md y"></div><div class="md g"></div><div class="mt">MDP Unified Profile</div></div><div class="mi a" style="padding:8px"><div class="af"><span class="tt">Personal Contact</span></div><div class="af"><span class="id">personalEmail.address: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c8a2a9a6ad88adb0a9a5b8a4ade6aba7a5">[email&#160;protected]</a></span></div><div class="af" style="margin-top:4px"><span class="tt">Demographics</span></div><div class="af"><span class="nm">person.name.firstName: Jane</span></div><div class="af"><span class="nm">person.name.lastName: Doe</span></div><div class="af" style="margin-top:4px"><span class="tt">Consents</span></div><div class="af"><span class="nm">marketing.email.val: y</span></div><div class="af" style="margin-top:4px"><span class="tt">Loyalty Details</span></div><div class="af"><span class="nm">loyaltyTier: Platinum</span></div></div></div>
+</div>
+<div class="cd hi"><h4>Don&rsquo;t forget suppression data</h4><p>Bounces, spam complaints, unsubscribes &mdash; load BEFORE first send. Missing this destroys reputation.</p></div>
+</div>
+
+<div class="S" data-s="4">
+<div class="sh">Complete <span>Field Mapping</span></div>
+<div class="mr"><div class="mf mh">SENDWAVE</div><div class="mm"></div><div class="mtt mh">MDP</div></div>
+<div class="mr"><div class="mf">$email</div><div class="mm">&rarr;</div><div class="mtt">personalEmail.address &#x1F511;</div></div>
+<div class="mr"><div class="mf">$first_name</div><div class="mm">&rarr;</div><div class="mtt">person.name.firstName</div></div>
+<div class="mr"><div class="mf">$last_name</div><div class="mm">&rarr;</div><div class="mtt">person.name.lastName</div></div>
+<div class="mr"><div class="mf">$phone_number</div><div class="mm">&rarr;</div><div class="mtt">mobilePhone.number</div></div>
+<div class="mr"><div class="mf">$consent</div><div class="mm">&rarr;</div><div class="mtt">consents.marketing.email.val</div></div>
+<div class="mr"><div class="mf">$address1, $city, $zip</div><div class="mm">&rarr;</div><div class="mtt">homeAddress.{street1, city, postalCode}</div></div>
+<div class="mr"><div class="mf">loyalty_tier</div><div class="mm">&rarr;</div><div class="mtt">Custom: loyaltyTier</div></div>
+<div class="mr"><div class="mf">total_orders</div><div class="mm">&rarr;</div><div class="mtt">Custom: lifetimeOrders</div></div>
+<div class="cd"><h4>&#x1F511; = Primary Identity</h4><p>Email connects this profile to web events, offline purchases, and trade account activity through the identity graph.</p></div>
+</div>
+
+<div class="S" data-s="5">
+<div class="sh">Phase 3: <span>Infrastructure &amp; IP Warming</span></div>
+<div class="fl"><div class="fb">Subdomain</div><div class="fa">&rarr;</div><div class="fb">IP Pool</div><div class="fa">&rarr;</div><div class="fb">Channel Config</div><div class="fa">&rarr;</div><div class="fb p">IP Warming</div></div>
+<div class="wb"><div class="wc"><div class="wr" style="height:20%;background:linear-gradient(to top,#1A3A2A,var(--g))"></div><div class="wv">5-10K</div><div class="wl">Week 1<br>30-day engaged</div></div><div class="wc"><div class="wr" style="height:40%;background:linear-gradient(to top,#1A2A3A,var(--ab))"></div><div class="wv">15-25K</div><div class="wl">Week 2<br>60-day engaged</div></div><div class="wc"><div class="wr" style="height:70%;background:linear-gradient(to top,#2A2A1A,var(--o))"></div><div class="wv">40-60K</div><div class="wl">Week 3<br>90-day engaged</div></div><div class="wc"><div class="wr" style="height:100%;background:linear-gradient(to top,#2A1A2A,var(--p))"></div><div class="wv">Full</div><div class="wl">Week 4<br>Full list</div></div></div>
+<div class="mc"><div class="me"><div class="v rd">&lt;2%</div><div class="lb">Max Bounce</div></div><div class="me"><div class="v rd">&lt;0.1%</div><div class="lb">Max Spam</div></div><div class="me"><div class="v gn">&gt;95%</div><div class="lb">Delivery Rate</div></div><div class="me"><div class="v bl">Track</div><div class="lb">Inbox Place</div></div></div>
+</div>
+
+<div class="S" data-s="6">
+<div class="sh">Phase 4: <span>Flow &rarr; Journey Mapping</span></div>
+<div class="vs">
+<div><div style="font-size:9px;font-weight:600;color:var(--o);margin-bottom:6px;text-align:center">SENDWAVE FLOWS</div><div class="mk"><div class="mb k"><div class="md r"></div><div class="md y"></div><div class="md g"></div><div class="mt">Flows</div></div><div class="mi k" style="padding:6px;font-size:8px"><div style="padding:3px 5px;border-bottom:1px solid #2A2A2A;color:var(--kg)">&#9889; Welcome Series</div><div style="padding:3px 5px;border-bottom:1px solid #2A2A2A;color:var(--kg)">&#x1F6D2; Abandoned Cart</div><div style="padding:3px 5px;border-bottom:1px solid #2A2A2A;color:var(--kg)">&#x1F4E6; Post-Purchase</div><div style="padding:3px 5px;border-bottom:1px solid #2A2A2A;color:var(--kg)">&#x1F440; Browse Abandon</div><div style="padding:3px 5px;border-bottom:1px solid #2A2A2A;color:#777">&#x1F4E2; Promo Campaign</div><div style="padding:3px 5px;border-bottom:1px solid #2A2A2A;color:#777">&#x1F494; Win-Back</div><div style="padding:3px 5px;color:#777">&#x2B50; VIP Tier Change</div></div></div></div>
+<div class="vd"><div class="va">&rarr;</div><div class="va">&rarr;</div></div>
+<div><div style="font-size:9px;font-weight:600;color:var(--pb);margin-bottom:6px;text-align:center">MERIDIAN JOURNEY</div><div class="mk"><div class="mb j"><div class="md r"></div><div class="md y"></div><div class="md g"></div><div class="mt">Meridian Journey</div></div><div class="mi j" style="padding:6px;font-size:8px"><div style="padding:3px 5px;border-bottom:1px solid #2A2A3A;color:#7A8ADA">&#9889; Unitary: profile.created</div><div style="padding:3px 5px;border-bottom:1px solid #2A2A3A;color:#7A8ADA">&#9889; Unitary: cart.abandon</div><div style="padding:3px 5px;border-bottom:1px solid #2A2A3A;color:#7A8ADA">&#9889; Unitary: order.confirm</div><div style="padding:3px 5px;border-bottom:1px solid #2A2A3A;color:#7A8ADA">&#9889; Unitary: page.view</div><div style="padding:3px 5px;border-bottom:1px solid #2A2A3A;color:var(--pb)">&#x1F4CB; Read Audience / Campaign</div><div style="padding:3px 5px;border-bottom:1px solid #2A2A3A;color:var(--g)">&#x1F504; Audience Qualification</div><div style="padding:3px 5px;color:var(--g)">&#x1F504; Audience Qualification</div></div></div></div>
+</div>
+<div class="cd hi"><h4>Don&rsquo;t just copy &mdash; improve</h4><p>Meridian Journey adds cross-channel orchestration, real-time profile personalization, and send-time optimization.</p></div>
+</div>
+
+<div class="S" data-s="7">
+<div class="sh">Phase 5: <span>Parallel Run &amp; Cutover</span></div>
+<div class="sp">Never send to the same person from both. Split and shift weekly.</div>
+<div class="wb" style="height:70px"><div class="wc"><div class="wr" style="height:80%;background:var(--o);border-radius:3px 3px 0 0"></div><div class="wv" style="font-size:7px">80%</div><div class="wl" style="color:var(--o)">Send</div></div><div class="wc"><div class="wr" style="height:20%;background:var(--p);border-radius:3px 3px 0 0"></div><div class="wv" style="font-size:7px">20%</div><div class="wl" style="color:var(--pb)">MJ</div></div><div class="wc" style="opacity:.5;justify-content:center"><div style="font-size:14px;color:var(--d)">&rarr;</div></div><div class="wc"><div class="wr" style="height:40%;background:var(--o);border-radius:3px 3px 0 0"></div><div class="wv" style="font-size:7px">40%</div><div class="wl" style="color:var(--o)">Send</div></div><div class="wc"><div class="wr" style="height:60%;background:var(--p);border-radius:3px 3px 0 0"></div><div class="wv" style="font-size:7px">60%</div><div class="wl" style="color:var(--pb)">MJ</div></div><div class="wc" style="opacity:.5;justify-content:center"><div style="font-size:14px;color:var(--d)">&rarr;</div></div><div class="wc"><div class="wr" style="height:100%;background:var(--p);border-radius:3px 3px 0 0"></div><div class="wv" style="font-size:7px">100%</div><div class="wl" style="color:var(--g)">MJ &#10003;</div></div></div>
+<div class="mc"><div class="me"><div class="v gn">Compare</div><div class="lb">Open Rate</div></div><div class="me"><div class="v gn">Compare</div><div class="lb">Click Rate</div></div><div class="me"><div class="v bl">Compare</div><div class="lb">Conversion</div></div><div class="me"><div class="v bl">Compare</div><div class="lb">Rev/Send</div></div></div>
+<div class="cd"><h4>Cutover Checklist</h4><p>&#10003; Meridian Journey metrics match Sendwave &bull; &#10003; Reputation stabilized &bull; &#10003; Forms point to MDP &bull; &#10003; Sendwave deactivated &bull; &#10003; Export saved 90 days</p></div>
+</div>
+
+<div class="S" data-s="8">
+<div class="sh">Migration <span>Summary</span></div>
+<div class="fl"><div class="fb o">Audit<div style="font-size:7px;color:var(--d)">1 wk</div></div><div class="fa">&rarr;</div><div class="fb p">Data<div style="font-size:7px;color:var(--d)">1-2 wks</div></div><div class="fa">&rarr;</div><div class="fb">Infra<div style="font-size:7px;color:var(--d)">3-4 wks</div></div><div class="fa">&rarr;</div><div class="fb p">Rebuild<div style="font-size:7px;color:var(--d)">2-3 wks</div></div><div class="fa">&rarr;</div><div class="fb g">Cutover<div style="font-size:7px;color:var(--d)">3-4 wks</div></div></div>
+<div class="cd"><h4>Total: 8-12 weeks end to end</h4><p>Phases 3 &amp; 4 run in parallel. Warming happens while rebuilding journeys.</p></div>
+<div class="cd hi"><h4>Key Success Factors</h4><p>&#10003; MDP data layer complete first &bull; &#10003; IP warming &mdash; no shortcuts &bull; &#10003; Suppression data before first send &bull; &#10003; Retire dead flows &bull; &#10003; Compare metrics weekly</p></div>
+<div class="cd" style="text-align:center"><h4>Next: Sandbox Checkpoint</h4><p>Build inventory, map fields, document warming plan, rebuild first journey.</p></div>
+</div>
+
+</div>
+<audio id="mainAudio" src="https://prompt-builder-worker.adam-d1a.workers.dev/media/tts/sendwave-migration-00.mp3" preload="auto" crossorigin="anonymous"></audio>
+<div class="ctrl">
+<div class="pr"><span class="pt" id="ct">0:00</span><div class="pk" onclick="sk(event)"><div class="pf" id="pf" style="width:0%"></div></div><span class="pt" id="tt">0:00</span></div>
+<div class="br"><button class="cht" onclick="document.getElementById('chP').classList.toggle('open')">&#9776;</button><button class="cb" onclick="rw()">&#8634; 15s</button><button class="cb" onclick="prev()">&#9664;</button><button class="cb pl" id="pB" onclick="tp()">&#9654; Play</button><button class="cb" onclick="next()">&#9654;</button><span class="sc" id="sC">1/9</span></div>
+</div>
+<div class="chp" id="chP">
+<div class="ci ac" onclick="go(0)"><div class="cn">1</div>Overview &amp; Side-by-Side</div>
+<div class="ci" onclick="go(1)"><div class="cn">2</div>Sendwave vs Meridian Architecture</div>
+<div class="ci" onclick="go(2)"><div class="cn">3</div>Phase 1: Audit &amp; Classify</div>
+<div class="ci" onclick="go(3)"><div class="cn">4</div>Phase 2: Profile Data Mapping</div>
+<div class="ci" onclick="go(4)"><div class="cn">5</div>Phase 2: Field Mapping Table</div>
+<div class="ci" onclick="go(5)"><div class="cn">6</div>Phase 3: Infrastructure &amp; Warming</div>
+<div class="ci" onclick="go(6)"><div class="cn">7</div>Phase 4: Flow &rarr; Journey Map</div>
+<div class="ci" onclick="go(7)"><div class="cn">8</div>Phase 5: Parallel Run</div>
+<div class="ci" onclick="go(8)"><div class="cn">9</div>Summary</div>
+</div>
+</div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+<script>
+let c=0,T=9,au=document.getElementById("mainAudio");
+const AF=[
+"https://prompt-builder-worker.adam-d1a.workers.dev/media/tts/sendwave-migration-00.mp3",
+"https://prompt-builder-worker.adam-d1a.workers.dev/media/tts/sendwave-migration-01.mp3",
+"https://prompt-builder-worker.adam-d1a.workers.dev/media/tts/sendwave-migration-02.mp3",
+"https://prompt-builder-worker.adam-d1a.workers.dev/media/tts/sendwave-migration-03.mp3",
+"https://prompt-builder-worker.adam-d1a.workers.dev/media/tts/sendwave-migration-03.mp3",
+"https://prompt-builder-worker.adam-d1a.workers.dev/media/tts/sendwave-migration-04.mp3",
+"https://prompt-builder-worker.adam-d1a.workers.dev/media/tts/sendwave-migration-06.mp3",
+"https://prompt-builder-worker.adam-d1a.workers.dev/media/tts/sendwave-migration-07.mp3",
+"https://prompt-builder-worker.adam-d1a.workers.dev/media/tts/sendwave-migration-08.mp3"
+];
+function ui(){document.querySelectorAll(".S").forEach(function(s,i){s.classList.toggle("active",i===c)});var sc=document.getElementById("sC");if(sc)sc.textContent=(c+1)+"/"+T;var pf=document.getElementById("pf");if(pf)pf.style.width=(c/(T-1)*100)+"%";document.querySelectorAll(".ci").forEach(function(x,i){x.classList.remove("active","ac");if(i===c)x.classList.add("active","ac")})}
+function go(n){if(n<0||n>=T)return;c=n;ui()}
+function next(){go(c+1)}function prev(){go(c-1)}
+function rw(){if(au&&au.currentTime>15)au.currentTime-=15;else prev()}
+function tp(){if(!au)return;if(au.paused){au.src=AF[c];au.play().then(function(){document.getElementById("pB").innerHTML="&#9646;&#9646; Pause"}).catch(function(e){console.log(e)});au.onended=function(){if(c<T-1){c++;au.src=AF[c];au.play();ui()}else{document.getElementById("pB").innerHTML="&#9654; Play"}}}else{au.pause();document.getElementById("pB").innerHTML="&#9654; Play"}}
+function sk(e){var r=e.currentTarget.getBoundingClientRect();go(Math.round((e.clientX-r.left)/r.width*(T-1)))}
+if(au){au.addEventListener("timeupdate",function(){var d=au.duration||1;document.getElementById("ct").textContent=fm(Math.floor(au.currentTime));document.getElementById("tt").textContent=fm(Math.floor(d))});au.addEventListener("ended",function(){document.getElementById("pB").innerHTML="&#9654; Play"})}
+function fm(s){return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60)}
+document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev();else if(e.key===" "){e.preventDefault();tp()}});
+ui();
+</script>
+</body></html>

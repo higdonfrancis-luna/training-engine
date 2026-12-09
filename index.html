@@ -125,6 +125,8 @@ symbol *{vector-effect:non-scaling-stroke}
 .box{width:var(--bx);height:var(--bx);border:1.5px solid var(--ln2);border-radius:15px;background:var(--node);color:var(--ink2);display:grid;place-items:center;z-index:1;flex:none;transition:border-color .2s,filter .2s}
 .box:hover{border-color:var(--teal)}
 .k-start .box,.k-end .box{border-radius:50%}
+.jn.k-start .box{background:#fff url(welcome-avatar.jpg) 50% 16%/160% auto no-repeat}
+.jn.k-start.done .box{border:2px solid var(--path)}
 .k-exam .box{transform:rotate(45deg) scale(.84);border-radius:10px}
 .k-exam .box .ic{transform:rotate(-45deg)}
 .done .box{background:linear-gradient(145deg,#7be7fc,#44cbf8);border-color:transparent;color:var(--navy)}
@@ -211,6 +213,8 @@ symbol *{vector-effect:non-scaling-stroke}
 .vf{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/10;border:1px solid var(--ln2);border-radius:14px;background:var(--stage);color:var(--ink);transition:border-color .2s}
 button.vf:hover{border-color:var(--teal)}
 .vf .big{width:34%;height:auto;aspect-ratio:1;stroke-width:1.5}
+.vf.pic{aspect-ratio:4/5;overflow:hidden;background:#fff}
+.vf.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%}
 .pl{position:absolute;left:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:var(--cyan);color:var(--navy);display:grid;place-items:center}
 .pl .ic{width:15px;height:15px;margin-left:2px;fill:currentColor;stroke:none}
 .nx{font-size:clamp(28px,2.7vw,38px);line-height:1.04;letter-spacing:-.05em;font-weight:600;text-wrap:balance}
@@ -471,7 +475,7 @@ return `<div class="lesson">${ticks()}<div class="cred"><h2 class="t1" id="ttl" 
 
 /* journey canvas */
 const nodeTitle=k=>k==="start"?"Welcome":k==="exam"?"Accreditation exam":k==="end"?"Accredited":BY[k].s;
-const nodeGlyph=k=>k==="start"?"g-welcome":k==="exam"?"g-quiz":k==="end"?"g-seal":BY[k].g;
+const nodeGlyph=k=>k==="exam"?"g-quiz":k==="end"?"g-seal":BY[k].g;
 function nodeState(k){
 const e=S.ex;
 if(k==="start"){const s=started();return {st:s?"done":"cur",here:s?"":"Start here",sub:s?"Watched":"",p:0}}
@@ -491,16 +495,16 @@ return SEQ().map(n=>{
 if(n.h)return `<li class="jhd" style="--in:${+prev};--out:${+prev}"><i class="tk"></i><i class="tv"></i><b>${esc(n.h.name)}</b><span data-zt="${n.h.id}">${modT(n.h)}</span><span class="jd">${esc(n.h.d)}</span></li>`;
 const k=n.k,s=nodeState(k),inn=+prev,kind=["start","exam","end"].includes(k)?k:"les";
 prev=s.st==="done";idx++;
-return `<li class="jn ${s.st} ${idx%2?"up":"dn"}${idx===1?" first":""}${k==="end"?" last":""} k-${kind}" data-k="${k}" style="--i:${idx};--in:${inn};--out:${+prev};--p:${s.p}%"><i class="tk"></i><i class="tv"></i><button type="button" class="box" data-open="${k}" aria-label="${esc(labAria(k,s))}">${ic(nodeGlyph(k))}</button><span class="lab">${labHTML(k,s)}</span><span class="bar"><i></i></span></li>`;
+return `<li class="jn ${s.st} ${idx%2?"up":"dn"}${idx===1?" first":""}${k==="end"?" last":""} k-${kind}" data-k="${k}" style="--i:${idx};--in:${inn};--out:${+prev};--p:${s.p}%"><i class="tk"></i><i class="tv"></i><button type="button" class="box" data-open="${k}" aria-label="${esc(labAria(k,s))}">${k==="start"?"":ic(nodeGlyph(k))}</button><span class="lab">${labHTML(k,s)}</span><span class="bar"><i></i></span></li>`;
 }).join("");
 }
 function nextUp(){
 const c=cur();let label,g,k,title,text,btns;
 if(S.ex.passed){label="You're accredited";g="g-seal";k="exam";title="Helix × Cordova, batch 1";text=`Passed the exam with ${S.ex.score} of 20. Add the credential to your profile.`;btns=`${linkedin()}<button type="button" class="btn" data-open="exam">View result</button>`}
-else if(!started()){label="Start here";g="g-welcome";k="start";title="Welcome to the program";text="A short intro from the Helix team, then XDM Schema Design.";btns=`<button type="button" class="btn pri" data-open="start">Watch the welcome</button>`}
+else if(!started()){label="Start here";k="start";title="Welcome to the program";text="A short intro from the Helix team, then XDM Schema Design.";btns=`<button type="button" class="btn pri" data-open="start">Watch the welcome</button>`}
 else if(!c){label="Up next";g="g-quiz";k="exam";title="Accreditation exam";text="All 11 lessons are done. 20 questions, 16 to pass.";btns=`<button type="button" class="btn pri" data-open="exam">Start the exam</button>`}
 else{label="Up next";g=c.g;k=c.id;title=c.t;text=`${c.m.name}, lesson ${c.n} of ${c.m.lessons.length}. ${tDone(c)} of ${c.k.length} tasks done.`;btns=`<button type="button" class="btn pri" data-open="${c.id}">Continue lesson</button>`}
-return `<h2 class="h2">${label}</h2><div class="next"><button type="button" class="vf" data-open="${k}" aria-label="Open ${esc(title)}">${ic(g,"big")}<span class="pl">${ic("g-play")}</span></button><div><p class="nx">${esc(title)}</p><p class="mut">${esc(text)}</p><div class="row">${btns}</div></div></div>`;
+return `<h2 class="h2">${label}</h2><div class="next"><button type="button" class="vf${k==="start"?" pic":""}" data-open="${k}" aria-label="Open ${esc(title)}">${k==="start"?`<img src="welcome-avatar.jpg" alt="">`:ic(g,"big")}<span class="pl">${ic("g-play")}</span></button><div><p class="nx">${esc(title)}</p><p class="mut">${esc(text)}</p><div class="row">${btns}</div></div></div>`;
 }
 function fillSide(){
 document.querySelectorAll("[data-zt]").forEach(e=>{e.textContent=modT(MODS.find(m=>m.id===e.dataset.zt))});

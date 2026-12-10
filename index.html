@@ -268,8 +268,8 @@ button.vf:hover{border-color:var(--teal)}
 .frm{display:grid;gap:10px}
 .frm{container-type:inline-size}
 .pf{position:relative;height:max(420px,56.25cqi);border:1px solid var(--ln2);border-radius:14px;overflow:hidden;background:#000}
-.pf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.pf.port{height:auto;aspect-ratio:3/4}
+.pf iframe,.pf video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pf.port{height:auto;aspect-ratio:9/16}
 .cap{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 20px;flex-wrap:wrap}
 .cap>span{display:grid;gap:2px}
 .cap b{font-weight:550;letter-spacing:-.01em}
@@ -461,7 +461,7 @@ ${l.ph?`<section class="ls"><h3 class="t2">The five phases</h3><ol class="ph">${
 }
 
 function renderWelcome(){
-return `<div class="lesson"><header class="lhd"><h2 class="t1" id="ttl" tabindex="-1">Welcome, Helix team</h2><p class="mut">${esc(WELCOME)}</p></header><div class="wel"><div class="pf port"><iframe src="https://app.heygen.com/embeds/660af7bae21f41d29cf2a129864708da" title="Welcome from the Helix team" allow="encrypted-media; fullscreen" allowfullscreen></iframe></div><div><h3 class="t2">The plan</h3><ol class="road">${roadHTML()}</ol></div></div><section class="ls"><h3 class="t2">How each lesson works</h3>${document.querySelector(".low .steps").outerHTML}</section><div class="row"><button type="button" class="btn pri" data-open="mdp1">Start XDM Schema Design</button></div></div>`;
+return `<div class="lesson"><header class="lhd"><h2 class="t1" id="ttl" tabindex="-1">Welcome, Helix team</h2><p class="mut">${esc(WELCOME)}</p></header><div class="wel"><div class="pf port"><video src="welcome.mp4" poster="welcome-poster.jpg" controls playsinline preload="metadata" aria-label="Welcome from the Helix team"></video></div><div><h3 class="t2">The plan</h3><ol class="road">${roadHTML()}</ol></div></div><section class="ls"><h3 class="t2">How each lesson works</h3>${document.querySelector(".low .steps").outerHTML}</section><div class="row"><button type="button" class="btn pri" data-open="mdp1">Start Schema Design</button></div></div>`;
 }
 
 const ticks=()=>`<div class="ticks" aria-hidden="true">${EQ.map((_,i)=>`<i class="${i<S.ex.ans.length?(S.ex.ans[i]?"ok":"no"):(S.ex.ph==="q"&&i===S.ex.i?"now":"")}"></i>`).join("")}</div>`;
@@ -541,7 +541,7 @@ if(sheet.hidden){lastF=document.activeElement;sheet.hidden=false;scrim.hidden=fa
 focusTitle();
 }
 function wirePlayers(scope){
-scope.querySelectorAll(".pf:not(.port) iframe").forEach(f=>f.addEventListener("load",()=>{
+scope.querySelectorAll(".pf iframe").forEach(f=>f.addEventListener("load",()=>{
 const d=f.contentDocument,box=f.parentElement;if(!d||!d.body)return;
 let n=0;
 const fit=()=>{const h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);if(h>box.clientHeight+1&&h<1600&&n++<12)box.style.height=h+2+"px"};

@@ -460,7 +460,7 @@ ${l.ph?`<section class="ls"><h3 class="t2">The five phases</h3><ol class="ph">${
 }
 
 function renderWelcome(){
-return `<div class="lesson"><header class="lhd"><h2 class="t1" id="ttl" tabindex="-1">Welcome, Helix team</h2><p class="mut">${esc(WELCOME)}</p></header><div class="wel"><div class="pf wide"><video src="welcome.mp4" poster="welcome-poster.jpg" controls playsinline preload="metadata" aria-label="Welcome from the Helix team"></video></div><div><h3 class="t2">The plan</h3><ol class="road">${roadHTML()}</ol></div></div><section class="ls"><h3 class="t2">How each lesson works</h3>${document.querySelector(".low .steps").outerHTML}</section><div class="row"><button type="button" class="btn pri" data-open="mdp1">Start XDM Schema Design</button></div></div>`;
+return `<div class="lesson"><header class="lhd"><h2 class="t1" id="ttl" tabindex="-1">Welcome, Helix team</h2><p class="mut">${esc(WELCOME)}</p></header><div class="wel"><div class="pf wide"><video src="welcome.mp4" poster="welcome-poster.jpg" controls playsinline preload="metadata" aria-label="Welcome from the Helix team"></video></div><div><h3 class="t2">The plan</h3><ol class="road">${roadHTML()}</ol></div></div><section class="ls"><h3 class="t2">How each lesson works</h3>${document.querySelector(".low .steps").outerHTML}</section><div class="row"><button type="button" class="btn pri" data-open="mdp1">Start Schema Design</button></div></div>`;
 }
 
 const ticks=()=>`<div class="ticks" aria-hidden="true">${EQ.map((_,i)=>`<i class="${i<S.ex.ans.length?(S.ex.ans[i]?"ok":"no"):(S.ex.ph==="q"&&i===S.ex.i?"now":"")}"></i>`).join("")}</div>`;

@@ -502,7 +502,7 @@ return `<li class="jn ${s.st} ${idx%2?"up":"dn"}${idx===1?" first":""}${k==="end
 function nextUp(){
 const c=cur();let label,g,k,title,text,btns;
 if(S.ex.passed){label="You're accredited";g="g-seal";k="exam";title="Helix × Cordova, batch 1";text=`Passed the exam with ${S.ex.score} of 20. Add the credential to your profile.`;btns=`${linkedin()}<button type="button" class="btn" data-open="exam">View result</button>`}
-else if(!started()){label="Start here";k="start";title="Welcome to the program";text="A short intro from the Helix team, then XDM Schema Design.";btns=`<button type="button" class="btn pri" data-open="start">Watch the welcome</button>`}
+else if(!started()){label="Start here";k="start";title="Welcome to the program";text="A short intro from the Helix team, then Schema Design.";btns=`<button type="button" class="btn pri" data-open="start">Watch the welcome</button>`}
 else if(!c){label="Up next";g="g-quiz";k="exam";title="Accreditation exam";text="All 11 lessons are done. 20 questions, 16 to pass.";btns=`<button type="button" class="btn pri" data-open="exam">Start the exam</button>`}
 else{label="Up next";g=c.g;k=c.id;title=c.t;text=`${c.m.name}, lesson ${c.n} of ${c.m.lessons.length}. ${tDone(c)} of ${c.k.length} tasks done.`;btns=`<button type="button" class="btn pri" data-open="${c.id}">Continue lesson</button>`}
 return `<h2 class="h2">${label}</h2><div class="next"><button type="button" class="vf${k==="start"?" pic":""}" data-open="${k}" aria-label="Open ${esc(title)}">${k==="start"?`<img src="welcome-avatar.jpg" alt="">`:ic(g,"big")}<span class="pl">${ic("g-play")}</span></button><div><p class="nx">${esc(title)}</p><p class="mut">${esc(text)}</p><div class="row">${btns}</div></div></div>`;
